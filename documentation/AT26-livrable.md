@@ -1,5 +1,7 @@
 # AT26 — Optimisation dynamique et réseau AI-native (Closed-Loop MAPE-K / OODA)
 
+> **Requalification du 2026-12-03 (audit).** Dans `closed_loop_ai.py`, la latence est **calculée par une formule** et non mesurée, et `tc` agit sur une interface `dummy` sans trafic : les gains « +93,6 % » sont ceux d'une **simulation**. **Boucle fermée réelle de remplacement** : le contrôleur dynamique de l'AT6-bis (télémétrie réelle des agents à 1 s, puis allocation, puis HTB sur la cellule de l'UPF). En crise, avec 3 exécutions : 7/8 slices sous leur SLA (p95 médian) contre 4/8 en statique et 0/8 sans slicing, avec 2 à 3 s de réaction. Voir `AT6bis-livrable.md`. La démonstration intégrée (jumeau, QUBO, sécurité) est décrite dans `AT28-livrable.md`.
+
 **Date** : 19/11/2026  
 **Atelier** : AT26  
 **Statut** : Terminé (preuves : `/home/ubuntu/at26/captures/at26_results.txt`, `/home/ubuntu/at26/closed_loop_metrics.csv`)

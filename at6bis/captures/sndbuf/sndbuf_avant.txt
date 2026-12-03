@@ -1,0 +1,10 @@
+Thu Dec  3 11:12:52 UTC 2026
+vm-upf
+net.core.wmem_default = 212992
+net.core.wmem_max = 4194304
+#kernel
+UdpOutDatagrams                 17485839           0.0
+UdpSndbufErrors                 668492             0.0
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+UNCONN 0      179712 172.31.38.166:2152      0.0.0.0:*    users:(("open5gs-upfd",pid=6708,fd=9))
+	 skmem:(r0,rb212992,t179712,tb212992,f4096,w0,o0,bl0,d0)

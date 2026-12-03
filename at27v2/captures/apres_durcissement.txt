@@ -1,0 +1,40 @@
+# AT27 v2 - etat APRES durcissement (2026-12-03T11:24:41Z)
+## 1. vmran -> MongoDB (test de connexion TCP, non intrusif)
+vmran -> 6g:27017 BLOQUE (timeout)
+## 2. clients MongoDB legitimes toujours connectes
+      2 10.10.10.11
+     11 127.0.0.1
+      2 172.31.47.81
+db_access 172.31.34.222 connexion TCP vers le port protege 27017 depuis une source non autorisee
+mitigation - db_acl active 
+db_access 172.31.34.222 connexion TCP vers le port protege 27017 depuis une source non autorisee
+db_access 172.31.34.222 connexion TCP vers le port protege 27017 depuis une source non autorisee
+## 3. re-enregistrement d'un UE (AMF->AUSF->UDM->UDR->MongoDB) : ue-mmtc
+[2026-12-03 11:24:57.237] [nas] [debug] Selected integrity[2] ciphering[2]
+[2026-12-03 11:24:57.244] [nas] [debug] Registration accept received
+[2026-12-03 11:24:57.467] [nas] [info] PDU Session establishment is successful PSI[1]
+suci-0-999-70-0000-1-1-eca65e73078eabe30d22e306b5998710db28e81e2533f1133b55580276e4a70e1c808dbc286b108fb55288152a
+## 4. verification des 8 slices
+RESUME 11/11 sessions OK ; slices couvertes : 8/8
+## 5. regles et compteurs
+vm-upf
+table inet sec6g {
+  chain input { type filter hook input priority -20; policy accept;
+    udp dport 8805 ip saddr != { 172.31.47.81 } counter drop comment "n4_acl"
+    udp dport 2152 ip saddr != { 172.31.34.222 } counter drop comment "n3_acl"
+  }
+}
+{'n4_acl': 0, 'n3_acl': 0}
+6G-team
+table inet sec6g {
+  chain input { type filter hook input priority -20; policy accept;
+    tcp dport 27017 ip saddr != { 172.31.47.81, 10.10.10.0/24, 127.0.0.1, 172.31.41.25 } counter drop comment "db_acl"
+  }
+}
+{'db_acl': 3}
+## 6. persistance : redemarrage du service sur 6g
+		tcp dport 27017 ip saddr != { 10.10.10.0/24, 127.0.0.1, 172.31.41.25, 172.31.47.81 } counter packets 0 bytes 0 drop comment "db_acl"
+## 7. MongoDB bindIp (AGENTS.md)
+LISTEN 0      4096      10.10.10.1:27017      0.0.0.0:*                                      
+LISTEN 0      4096    172.31.41.25:27017      0.0.0.0:*                                      
+LISTEN 0      4096       127.0.0.1:27017      0.0.0.0:*                                      

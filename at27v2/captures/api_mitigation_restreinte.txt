@@ -1,0 +1,6 @@
+# AT27 v2 - restriction de l API de mitigation (2026-12-03T11:30:13Z)
+## depuis vmran (non autorise)
+{"error": "source non autorisee"}
+## depuis 6g (orchestrateur, lecture des regles toujours actives)
+{'n4_acl': True, 'n3_acl': True, 'slice_policer': {}}
+api_refused 172.31.34.222

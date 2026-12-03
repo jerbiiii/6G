@@ -24,3 +24,33 @@
 - Flask AT23 : 0.0.0.0:8023 (tmux session at23)
 - Flask version : 3.1.3 (commande: python3 -c "import flask; print(flask.__version__)")
 | 2026-11-22 | AT27 Cybersécurité | Interfaces 3GPP en clair sans IPsec/TLS (score D), 5G-AKA fonctionnel (rejet rogue), cœur stable sous rafale 476k pps, dashboard :8027 actif | at27_robustness.py, journalctl |
+
+## AT6-bis / AT20 v3 / AT22 v2 / AT27 v2 (2026-12-03)
+
+| Fait | Valeur | Commande source | Date |
+|------|--------|-----------------|------|
+| Interface de toutes les VM | enp39s0 | ip -br a (6g, vmcp, vmran, vmupf) | 2026-12-03 |
+| Hostnames | 6G-team, vm-cp, vm-ran, vm-upf | hostname | 2026-12-03 |
+| IP privees | 6g 172.31.41.25, vmcp 172.31.47.81, vmran 172.31.34.222, vmupf 172.31.38.166 | ip.txt + ip -br a | 2026-12-03 |
+| Catalogue des 8 slices | /etc/6g/slices.yaml (4 VM) : eMBB 10.45, URLLC 10.46, mMTC 10.47, V2X 10.48, HMTC 10.49, HDLLC 10.50, XR 10.51 (SST1/SD2), ISAC 10.52 (SST2/SD2) | cat | 2026-12-03 |
+| Capacite cellule emulee | 100 Mbit/s (HTB sur enp39s0 de vmupf) | agent_upf /cell | 2026-12-03 |
+| Capacite radio seule (UERANSIM) | TCP 224 et 187 Mbit/s | at6bis/captures/capacite_base.txt | 2026-12-03 |
+| Agents | port 9100 (service 6g-agent) ; agents.yaml /etc/6g/agents.yaml | systemctl, ss | 2026-12-03 |
+| Jumeau | 6g-twin.service, 127.0.0.1:8090, data/twin3_YYYYMMDD.csv | systemctl | 2026-12-03 |
+| Capteur securite | 6g-sec.service, port 9101, table nft inet sec6g (vmupf, 6g) | systemctl, nft list tables | 2026-12-03 |
+| UPF wmem | net.core.wmem_default=16777216 (sysctl.d/90-6g-upf-sndbuf.conf) ; socket N3 tb=16777216 | ss -uampn sport :2152 | 2026-12-03 |
+| Chiffrement NAS | integrity[2] ciphering[2] (NIA2/NEA2) | log UE ~/6g/logs/ue-*.log (vmran) | 2026-12-03 |
+| SUCI | profil A, PKI 1, cle publique e421686f...7d3d | amf.log, openssl pkey -pubout | 2026-12-03 |
+| UE configs | vmran ~/UERANSIM/config/slices/ue-*.yaml (9) ; lancement ~/6g/start-ran-6g.sh | ls | 2026-12-03 |
+| Clients MongoDB | 127.0.0.1, 10.10.10.11 (LXD AT7), 172.31.47.81 (vmcp) | ss -tn sport :27017 | 2026-12-03 |
+| MongoDB ecoute | 10.10.10.1, 172.31.41.25, 127.0.0.1 :27017 | ss -tlnp | 2026-12-03 |
+| Paquet moyen file N3 | 1350 o (83748 o / 62 paquets) | tc -s class show dev enp39s0 | 2026-12-03 |
+| IP publique 6g (apres redemarrage du 03/12 soir) | 13.49.241.132 | ip.txt (mis a jour par l utilisateur) | 2026-12-04 |
+| Services persistants au redemarrage | 6g-agent, 6g-sec, 6g-twin, 6g-slices-tun, open5gs-*, mongod ; RAN a relancer (start-ran-6g.sh) | systemctl is-active apres reboot | 2026-12-04 |
+| Calibration jumeau | ~/6G/at20v2/data/calib.json | ls | 2026-12-04 |
+
+## AT17 v2 / AT28 (2026-12-03/04)
+- vmran : interface N3 = enp39s0, MTU 9001 (`ip route get <IP UPF>`, `ip link`), qdisc par defaut mq + fq_codel (`tc qdisc show dev enp39s0`)
+- vmran : tcp_rmem max 33554432, tcp_wmem max 4194304, rmem_max 4194304 (`sysctl`, 2026-12-03)
+- vmupf : cellule emulee en mode `none` hors experiences (agent UPF /state, champ cell.mode)
+- AT28 : allocation QUBO de crise = eMBB 5, URLLC 5, mMTC 5, V2X 25, HMTC 5, HDLLC 25, XR 20, ISAC 10 Mbit/s (resume.md des 4 executions)

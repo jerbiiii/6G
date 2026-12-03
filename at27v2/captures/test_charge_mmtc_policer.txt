@@ -1,0 +1,20 @@
+# AT27 v2 - test de charge montante mMTC (profil 5 Mbit/s) : detection puis limitation (2026-12-03T11:26:03Z)
+{"slice": "mMTC", "dev": "uesimtun4", "ip": "10.47.0.4", "proto": "udp", "direction": "ul", "target_mbps": 12.0, "started": 1796297166.583513, "duration": 40.0}
+## t+12 s, sans limitation
+UL mesure N3 (Mbit/s): 5.004
+slice_flood mMTC debit montant 6.35 Mbit/s > profil 5 Mbit/s (slice mMTC)
+slice_flood mMTC debit montant 5.003 Mbit/s > profil 5 Mbit/s (slice mMTC)
+UL recu par l UPF (puits): 4.999
+## t+22 s, limiteur mMTC 4 Mbit/s actif
+UL recu par l UPF (puits): 3.959
+table inet sec6g {
+  chain input { type filter hook input priority -20; policy accept;
+    udp dport 8805 ip saddr != { 172.31.47.81 } counter drop comment "n4_acl"
+    udp dport 2152 ip saddr != { 172.31.34.222 } counter drop comment "n3_acl"
+    udp dport 2152 @nh,448,16 0xa2f limit rate over 500 kbytes/second counter drop comment "policer_mMTC"
+  }
+}
+{'n4_acl': 0, 'n3_acl': 0, 'policer_mMTC': 671}
+{"stopped": "mMTC_ul"}
+autres slices pendant le test (RTT ms): {'eMBB': 0.508, 'URLLC': 0.516, 'mMTC': 0.445, 'V2X': 0.72, 'HMTC': 0.509, 'HDLLC': 0.453, 'XR': 0.506, 'ISAC': 0.466}
+{"active": {"n4_acl": true, "n3_acl": true, "slice_policer": {}}, "counters": {"n4_acl": 0, "n3_acl": 0}}

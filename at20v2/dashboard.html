@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jumeau numérique 6G — temps réel</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#dfe6f3;--mut:#8b97b0;--ok:#3ccf91;--ko:#ff5d6c;--warn:#ffb547}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:18px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:16px;margin:0 12px 0 0}.pill{padding:3px 9px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+main{display:grid;grid-template-columns:minmax(560px,1.25fr) minmax(420px,1fr);gap:12px;padding:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+h2{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:3px 5px;text-align:right;border-bottom:1px solid #222c42;white-space:nowrap}
+th{color:var(--mut);font-weight:500}td:first-child,th:first-child{text-align:left}
+.ok{color:var(--ok)}.ko{color:var(--ko)}.mut{color:var(--mut)}canvas{width:100%;display:block}
+button,select,input{background:#0f1626;color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font:inherit}
+button{cursor:pointer}button.primary{background:#2457d6;border-color:#2457d6}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px}
+.grid4 label{display:flex;justify-content:space-between;gap:4px;align-items:center}.grid4 input{width:64px}
+.full{grid-column:1/-1}small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jumeau numérique 6G — réseau réel, 8 slices</h1>
+  <span class="pill" id="sync">connexion…</span>
+  <span class="pill">Horloge réseau : <b id="clock">–</b></span>
+  <span class="pill">Cellule : <b id="cell">–</b></span>
+  <span class="pill">gNB : <b id="gnb">–</b> · UE (sessions) : <b id="ues">–</b></span>
+  <span class="pill">CPU RAN <b id="cran">–</b> · UPF <b id="cupf">–</b> · CP <b id="ccp">–</b></span>
+  <span class="pill">Fidélité modèle (MAPE RTT, 60 s) : <b id="fid">–</b> · régime établi : <b id="fids">–</b> · estimation d'état : <b id="fidn">–</b></span>
+</header>
+<main>
+  <section>
+    <h2>Topologie synchronisée (épaisseur = débit servi, couleur = SLA)</h2>
+    <canvas id="topo" height="330"></canvas>
+  </section>
+  <section>
+    <h2>Mesuré (agents réels) vs prédit (jumeau), par slice</h2>
+    <table id="tbl"><thead><tr><th>Slice</th><th>S-NSSAI</th><th>Sess.</th><th>Offert</th><th>Servi</th><th>Reçu UE</th>
+      <th>RTT mes.</th><th>RTT préd.</th><th>RTT état</th><th>p95</th><th>Pertes</th><th>SLA</th><th>Alloc.</th><th>MAPE</th></tr></thead><tbody></tbody></table>
+    <small>Débits en Mbit/s, RTT en ms (sonde 5 Hz UE → passerelle UPF de la slice, fenêtre 5 s). RTT préd. = modèle (moyenné sur la fenêtre de la sonde) ; RTT état = base + file mesurée / débit (loi de Little). MAPE = erreur moyenne du modèle sur 60 s.</small>
+  </section>
+  <section>
+    <h2>Série temporelle — <select id="sel"></select> <small>RTT mesuré (plein) / prédit (pointillé) ; débit servi</small></h2>
+    <canvas id="chart" height="220"></canvas>
+    <canvas id="chart2" height="110"></canvas>
+  </section>
+  <section>
+    <h2>What-if : prédire avant d'appliquer</h2>
+    <div class="row"><select id="scen"></select>
+      <label>Mode <select id="mode"><option value="fifo">fifo (sans slicing)</option><option value="sliced">sliced (HTB)</option><option value="none">none</option></select></label>
+      <label>Allocation <select id="rates"><option value="catalog">garanties + emprunt</option><option value="static">statique (rate = ceil)</option></select></label>
+      <label>Capacité <input id="cap" type="number" value="100" style="width:64px"> Mbit/s</label></div>
+    <div class="grid4" id="loads"></div>
+    <div class="row" style="margin-top:8px"><button id="bpred">Prédire</button>
+      <button id="bapply" class="primary">Appliquer au réseau réel (30 s) et comparer</button><span id="appst" class="mut"></span></div>
+    <table id="wtbl"><thead><tr><th>Slice</th><th>Charge</th><th>RTT prédit</th><th>RTT mesuré</th><th>Écart</th><th>Servi prédit</th><th>Servi mesuré</th><th>SLA prévu</th><th>SLA mesuré</th></tr></thead><tbody></tbody></table>
+    <div id="wsum" class="mut"></div>
+  </section>
+  <section class="full" style="grid-column:1/-1">
+    <h2>Historique des validations jumeau ↔ réseau réel</h2>
+    <table id="vtbl"><thead><tr><th>Heure</th><th>Scénario</th><th>Mode</th><th>Capacité</th><th>MAPE RTT</th><th>MAPE débit</th><th>Accord décision SLA</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script>
+const COL={eMBB:'#4ea1ff',URLLC:'#ff5d6c',mMTC:'#a0a0a0',V2X:'#ffb547',HMTC:'#b07cff',HDLLC:'#3ccf91',XR:'#ff7bd5',ISAC:'#4fe0e0'};
+let CAT=null,LAST=null,HIST=[],SEL='URLLC',parts=[];
+const $=id=>document.getElementById(id), f=(v,d=1)=>v==null||isNaN(v)?'–':(+v).toFixed(d);
+fetch('/api/catalog').then(r=>r.json()).then(c=>{CAT=c;init();});
+function init(){
+  const s=$('sel');CAT.slices.forEach(x=>{s.add(new Option(x.name,x.name));});s.value=SEL;s.onchange=()=>SEL=s.value;
+  const L=$('loads');CAT.slices.forEach(x=>{L.insertAdjacentHTML('beforeend',`<label><span><i class="dot" style="background:${COL[x.name]}"></i>${x.name}</span><input id="ld_${x.name}" type="number" step="0.5" value="0"></label>`)});
+  fetch('/api/scenarios').then(r=>r.json()).then(sc=>{const e=$('scen');e.add(new Option('— scénario —',''));sc.forEach((x,i)=>e.add(new Option(x.name,i)));
+    e.onchange=()=>{const x=sc[e.value];if(!x)return;$('mode').value=x.mode;$('rates').value=x.rates||'catalog';$('cap').value=x.capacity_mbps||CAT.capacity_mbps;
+      CAT.slices.forEach(s=>$('ld_'+s.name).value=x.loads[s.name]??0);window._scname=x.name;}});
+  fetch('/api/history?s=180').then(r=>r.json()).then(h=>{HIST=h.filter(x=>x.meas);});
+  const es=new EventSource('/stream');es.onmessage=e=>{const d=JSON.parse(e.data);onState(d);};es.onerror=()=>{$('sync').innerHTML='<span class="ko">flux interrompu</span>';};
+  $('bpred').onclick=()=>run('/api/whatif');$('bapply').onclick=()=>run('/api/apply');
+  loadVal();setInterval(loadVal,5000);requestAnimationFrame(anim);
+}
+function scen(){const o={mode:$('mode').value,rates:$('rates').value,capacity_mbps:+$('cap').value,loads:{},duration:30,name:window._scname||'manuel'};CAT.slices.forEach(s=>o.loads[s.name]=+$('ld_'+s.name).value);return o;}
+function run(url){fetch(url,{method:'POST',body:JSON.stringify(scen())}).then(r=>r.json()).then(r=>{if(r.error){$('wsum').textContent='Erreur : '+r.error;return;}
+  const p=r.prediction||r;showPred(p);if(url.endsWith('apply')){$('appst').textContent='application en cours sur le réseau réel…';}});}
+function showPred(p,meas){const tb=$('wtbl').tBodies[0];tb.innerHTML='';CAT.slices.forEach(s=>{const x=p.pred[s.name],m=meas?meas[s.name]:null;
+  tb.insertAdjacentHTML('beforeend',`<tr><td><i class="dot" style="background:${COL[s.name]}"></i>${s.name}</td><td>${f(p.inputs?p.inputs.loads[s.name]:m&&m.load,1)}</td><td>${f(x?x.pred_rtt_ms:m.pred_rtt_ms,2)}</td><td>${m?f(m.meas_rtt_ms,2):'–'}</td><td>${m?f(m.err_rtt_pct,0)+' %':'–'}</td>
+  <td>${f(x?x.pred_served_mbps:m.pred_served_mbps,1)}</td><td>${m?f(m.meas_served_mbps,1):'–'}</td><td class="${(x?x.sla_ok:m.pred_sla_ok)?'ok':'ko'}">${(x?x.sla_ok:m.pred_sla_ok)?'OK':'violé'}</td><td class="${m&&m.meas_sla_ok!=null?(m.meas_sla_ok?'ok':'ko'):'mut'}">${m&&m.meas_sla_ok!=null?(m.meas_sla_ok?'OK':'violé'):'–'}</td></tr>`);});
+  if(p.sla_violations)$('wsum').textContent='Slices dont le SLA serait violé : '+(p.sla_violations.join(', ')||'aucune');}
+function loadVal(){fetch('/api/validations').then(r=>r.json()).then(v=>{const tb=$('vtbl').tBodies[0];tb.innerHTML='';v.all.slice().reverse().forEach(x=>{if(x.error)return;
+  tb.insertAdjacentHTML('beforeend',`<tr><td>${new Date(x.ts*1000).toLocaleTimeString()}</td><td>${x.name}</td><td>${x.cell.mode}</td><td>${x.cell.capacity_mbps}</td><td>${f(x.mape_rtt_pct,1)} %</td><td>${f(x.mape_served_pct,1)} %</td><td>${f(x.sla_decision_agreement_pct,0)} %</td></tr>`)});
+  if(!v.running&&v.last&&window._waiting){window._waiting=false;}
+  if(v.running){$('appst').textContent='validation en cours…';window._waiting=true;}else if(v.last&&v.last.per_slice&&$('appst').textContent.includes('cours')){$('appst').textContent=`terminé : MAPE RTT ${f(v.last.mape_rtt_pct)} %, débit ${f(v.last.mape_served_pct)} %, accord SLA ${f(v.last.sla_decision_agreement_pct,0)} %`;
+    const ps=v.last.per_slice;Object.keys(ps).forEach(k=>ps[k].load=v.last.loads[k]);showPred({pred:null,inputs:null},ps);}});}
+function onState(d){LAST=d;if(!d.meas){$('sync').innerHTML='<span class="ko">'+d.sync+'</span>';return;}
+  HIST.push(d);if(HIST.length>300)HIST.shift();
+  $('sync').innerHTML='<span class="ok">● synchronisé 1 Hz</span>';$('clock').textContent=new Date(d.ts*1000).toLocaleTimeString();
+  $('cell').textContent=d.cell.mode+(d.cell.capacity_mbps?' · '+d.cell.capacity_mbps+' Mbit/s':'');
+  const I=d.infra;$('gnb').innerHTML=I.gnb_up&&I.gnb_amf?'<span class="ok">UP (N2 OK)</span>':'<span class="ko">DOWN</span>';$('ues').textContent=(I.ues_active??'–')+' ('+(I.ue_ifaces??'–')+')';
+  $('cran').textContent=f(I.cpu_ran,0)+'%';$('cupf').textContent=f(I.cpu_upf,0)+'%';$('ccp').textContent=f(I.cpu_cp,0)+'%';
+  $('fid').innerHTML=d.fidelity_global==null?'–':`<span class="${d.fidelity_global<25?'ok':d.fidelity_global<50?'':'ko'}">${f(d.fidelity_global,1)} %</span>`;
+  const pc=v=>v==null?'–':`<span class="${v<25?'ok':v<50?'':'ko'}">${f(v,1)} %</span>`; $('fids').innerHTML=pc(d.fidelity_steady_global); $('fidn').innerHTML=pc(d.nowcast_global);
+  const tb=$('tbl').tBodies[0];tb.innerHTML='';CAT.slices.forEach(s=>{const m=d.meas[s.name],p=d.pred[s.name],ok=m.rtt_p95_ms!=null&&m.rtt_p95_ms<=s.lat_sla_ms;
+    tb.insertAdjacentHTML('beforeend',`<tr><td><i class="dot" style="background:${COL[s.name]}"></i>${s.name}</td><td class="mut">${s.sst}${s.sd?'/'+s.sd:''}</td><td>${m.sessions??'–'}</td><td>${f(m.offered_mbps)}</td><td>${f(m.served_mbps)}</td><td>${f(m.rx_ue_mbps)}</td>
+    <td>${f(m.rtt_ms,2)}</td><td class="mut">${f(p.pred_rtt_ms,2)}</td><td class="mut">${f(p.now_rtt_ms,2)}</td><td>${f(m.rtt_p95_ms,2)}</td><td>${f(m.loss_pct,1)}</td><td class="${ok?'ok':'ko'}">${ok?'OK':'violé'} (${s.lat_sla_ms})</td><td>${m.alloc?f(m.alloc.rate,0)+'/'+f(m.alloc.ceil,0):'–'}</td><td>${f(d.fidelity_mape_60s[s.name],0)}%</td></tr>`);});
+  drawChart();}
+function drawChart(){const c=$('chart'),x=c.getContext('2d'),W=c.width=c.clientWidth*devicePixelRatio,H=c.height=220*devicePixelRatio;x.clearRect(0,0,W,H);
+  const h=HIST.slice(-120),sla=CAT.slices.find(s=>s.name===SEL).lat_sla_ms;if(h.length<2)return;
+  const mv=h.map(r=>r.meas[SEL].rtt_ms),pv=h.map(r=>r.pred[SEL].pred_rtt_ms);const ymax=Math.max(sla*1.2,...mv.filter(v=>v!=null),...pv)*1.1;
+  const X=i=>40*devicePixelRatio+i*(W-50*devicePixelRatio)/(h.length-1),Y=v=>H-20*devicePixelRatio-(v/ymax)*(H-30*devicePixelRatio);
+  x.strokeStyle='#2a3550';x.fillStyle='#8b97b0';x.font=(10*devicePixelRatio)+'px sans-serif';for(let k=0;k<=4;k++){const v=ymax*k/4;x.beginPath();x.moveTo(X(0),Y(v));x.lineTo(W,Y(v));x.stroke();x.fillText(v.toFixed(1),2,Y(v)+3);}
+  x.strokeStyle='#ff5d6c';x.setLineDash([2,4]);x.beginPath();x.moveTo(X(0),Y(sla));x.lineTo(W,Y(sla));x.stroke();x.fillText('SLA '+sla+' ms',X(0)+4,Y(sla)-3);
+  const line=(v,dash,col)=>{x.setLineDash(dash);x.strokeStyle=col;x.lineWidth=2*devicePixelRatio;x.beginPath();let st=false;v.forEach((y,i)=>{if(y==null){st=false;return;}st?x.lineTo(X(i),Y(y)):x.moveTo(X(i),Y(y));st=true;});x.stroke();x.lineWidth=1;};
+  line(mv,[],COL[SEL]);line(pv,[6,4],'#ffffff');x.setLineDash([]);x.fillText('RTT (ms), 120 dernières secondes',X(0)+4,12*devicePixelRatio);
+  const c2=$('chart2'),y=c2.getContext('2d'),W2=c2.width=c2.clientWidth*devicePixelRatio,H2=c2.height=110*devicePixelRatio;y.clearRect(0,0,W2,H2);
+  const sv=h.map(r=>r.meas[SEL].served_mbps||0),ov=h.map(r=>r.meas[SEL].offered_mbps||0),m2=Math.max(1,...sv,...ov)*1.1;
+  const Y2=v=>H2-12*devicePixelRatio-(v/m2)*(H2-20*devicePixelRatio);y.fillStyle='#8b97b0';y.font=(10*devicePixelRatio)+'px sans-serif';y.fillText('débit offert (gris) / servi (couleur), max '+m2.toFixed(0)+' Mbit/s',X(0)+4,11*devicePixelRatio);
+  [[ov,'#5b6680'],[sv,COL[SEL]]].forEach(([v,col])=>{y.strokeStyle=col;y.lineWidth=2*devicePixelRatio;y.beginPath();v.forEach((q,i)=>i?y.lineTo(X(i),Y2(q)):y.moveTo(X(i),Y2(q)));y.stroke();});}
+function anim(){const c=$('topo'),x=c.getContext('2d'),W=c.width=c.clientWidth*devicePixelRatio,H=c.height=330*devicePixelRatio,k=devicePixelRatio;x.clearRect(0,0,W,H);
+  if(!LAST||!LAST.meas||!CAT){requestAnimationFrame(anim);return;}
+  const n=CAT.slices.length,gx=W*0.36,gy=H*0.5,ux=W*0.06,upx=W*0.68,nx=W*0.94,top=24*k,step=(H-40*k)/(n-1);
+  const box=(cx,cy,w,h,t,col)=>{x.fillStyle='#0f1626';x.strokeStyle=col;x.lineWidth=2*k;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,6*k);x.fill();x.stroke();x.fillStyle='#dfe6f3';x.font=(11*k)+'px sans-serif';x.textAlign='center';t.split('\n').forEach((l,i)=>x.fillText(l,cx,cy+(i-(t.split('\n').length-1)/2)*13*k+4*k));x.textAlign='left';};
+  const I=LAST.infra;
+  CAT.slices.forEach((s,i)=>{const y=top+i*step,m=LAST.meas[s.name],ok=m.rtt_p95_ms!=null&&m.rtt_p95_ms<=s.lat_sla_ms,w=Math.max(1.5,Math.min(14,(m.served_mbps||0)/5))*k;
+    x.strokeStyle=COL[s.name];x.globalAlpha=.35;x.lineWidth=w;x.beginPath();x.moveTo(ux+14*k,y);x.lineTo(gx-30*k,gy);x.stroke();x.globalAlpha=1;
+    x.strokeStyle=ok?COL[s.name]:'#ff5d6c';x.lineWidth=w;x.beginPath();x.moveTo(gx+30*k,gy);x.bezierCurveTo(gx+120*k,gy,upx-120*k,y,upx-34*k,y);x.stroke();
+    x.fillStyle=COL[s.name];const ns=Math.max(0,m.sessions||0);for(let j=0;j<Math.min(ns,4);j++){x.beginPath();x.arc(ux-j*9*k,y,5*k,0,7);x.fill();}
+    x.font=(10*k)+'px sans-serif';x.fillText(`${s.name} ${f(m.rtt_ms,1)}ms ${f(m.served_mbps,0)}M`,upx+40*k,y+4*k);
+    if(Math.random()<Math.min(.9,(m.served_mbps||0)/40+.05))parts.push({i,t:0,v:.006+Math.random()*.004});});
+  parts=parts.filter(p=>p.t<1);parts.forEach(p=>{p.t+=p.v;const y=top+p.i*step,t=p.t,s=CAT.slices[p.i];
+    const px=(1-t)**3*(upx-34*k)+3*(1-t)**2*t*(upx-120*k)+3*(1-t)*t*t*(gx+120*k)+t**3*(gx+30*k),py=(1-t)**3*y+3*(1-t)**2*t*y+3*(1-t)*t*t*gy+t**3*gy;
+    x.fillStyle='#ffffff';x.beginPath();x.arc(px,py,2*k,0,7);x.fill();});
+  box(gx,gy,64*k,48*k,'gNB\n'+(I.gnb_up?'UP':'DOWN'),I.gnb_up?'#3ccf91':'#ff5d6c');
+  box(upx,gy,64*k,H-30*k,'UPF\n'+(LAST.cell.mode||'')+'\nCPU '+f(I.cpu_upf,0)+'%','#4ea1ff');
+  box(gx,36*k,150*k,40*k,'Cœur 5GC (vm-cp)\nAMF SMF NRF … '+(I.services?Object.values(I.services).filter(v=>v==='active').length+'/'+Object.keys(I.services).length:''),'#b07cff');
+  x.strokeStyle='#b07cff';x.setLineDash([4,4]);x.lineWidth=1.5*k;x.beginPath();x.moveTo(gx,56*k);x.lineTo(gx,gy-24*k);x.moveTo(gx+75*k,36*k);x.lineTo(upx-32*k,36*k);x.stroke();x.setLineDash([]);
+  x.fillStyle='#8b97b0';x.font=(10*k)+'px sans-serif';x.fillText('N2',gx+4*k,(56*k+gy-24*k)/2);x.fillText('N4 (PFCP)',(gx+upx)/2-20*k,30*k);x.fillText('N3 (GTP-U) · cellule',gx+40*k,gy+28*k);x.fillText('UE',ux-8*k,14*k);
+  requestAnimationFrame(anim);}
+</script>
+</body>
+</html>

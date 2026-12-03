@@ -1,0 +1,4 @@
+# Points d acces des agents 6G (IP privees issues de ip.txt, port 9100)
+ran: http://172.31.34.222:9100
+upf: http://172.31.38.166:9100
+cp: http://172.31.47.81:9100

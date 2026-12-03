@@ -1,7 +1,7 @@
-# Projet fédérateur 3 : réseau 6G simulé — Suivi d'avancement
+﻿# Projet fédérateur 3 : réseau 6G simulé — Suivi d'avancement
 
 **Période :** 16 → 27 novembre 2026 (point d'étape le 20/11, validation le 27/11)
-**Dernière mise à jour :** 19/11/2026 (AT20 : Digital Twin marqué non terminé à la demande de l'utilisateur — à revoir)
+**Dernière mise à jour :** 04/12/2026 (audit du 03/12 : `AUDIT_PROJET_2026-12-03.md` ; AT6-bis 8 slices, AT20 v3, AT22 v2, AT27 v2, AT17 v2, AT28 terminés ; AT15, AT19 à refaire ; AT16, AT18, AT26 requalifiés)
 
 Statuts : À commencer · En cours · Bloqué · Terminé · Validé
 
@@ -103,12 +103,22 @@ Statuts : À commencer · En cours · Bloqué · Terminé · Validé
 | 80 | 19/11 | AT19 — Optimisation mobilité : Conception du contrôleur proactif d'allocation des tranches 6G (pré-réservation de bande passante tc et réallocation anticipée de tranches URLLC/eMBB) | Terminé | Contrôleur d'adaptation prédictif en Python stdlib sans dépendance externe |
 | 81 | 19/11 | AT19 — Optimisation mobilité : Benchmark quantitatif comparatif Réactif vs Prédictif sur 3 runs réels (Réactif: latence moy=84.95ms, pic=171.26ms, perte=3.92%, SLA violation=18.79% ; Prédictif: latence moy=17.92ms, pic=21.49ms, perte=0.07%, SLA violation=0.49%) | Terminé | at19_results.txt sauvegardé sur VM principale ; gains majeurs confirmés 3/3 |
 | 82 | 19/11 | AT19 — Optimisation mobilité : Analyse de continuité de service (gain latence +78.9%, pic +87.5%, conformité SLA < 1%) et finalisation du livrable AT19 | Terminé | AT19-livrable.md rédigé et committé dans le dépôt Git ; commit 53d7d92 |
-| 83 | 19/11 | AT20 — Digital Twin : Étape 1 Collecte continue (`at20/collector.py`) toutes les 5s dans `data/metrics.csv` (ping réel via `uesimtun0` vers UPF 10.45.0.1, débit iperf3, CPU/RAM `kubectl top nodes`, trajectoires mobilité étiquetées `GENERATED`) | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
-| 84 | 19/11 | AT20 — Digital Twin : Étape 2 Modèle hybride M/M/1 ($W = 1 / (\mu - \lambda)$) + régression Ridge Scikit-Learn calibrée sur `metrics.csv` (`at20/twin.py`) avec détection des violations SLA | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
-| 85 | 19/11 | AT20 — Digital Twin : Étape 3 Scénarios What-If paramétrables (S1 burst eMBB +250 Mbps, S2 charge URLLC 80 Mbps, S3 panne gNB-B et reroutage, S4 réduction CPU UPF 35%) | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
-| 86 | 19/11 | AT20 — Digital Twin : Étape 4 Validation physique sur banc AWS EC2 (`at20/validate.py`), injection réelle des 4 scénarios, rétablissement nominal de l'état réseau, calcul MAPE (Débit: 5.40%, Latence: 77.66%) et RMSE | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
-| 87 | 19/11 | AT20 — Digital Twin : Étape 5 Dashboard Web visuel et animé (`at20/app.py` & `at20/dashboard.html` sur port 8090 sans CDN) : topologie Canvas animée, flux de particules, jauges CPU, graphes live, simulateur What-If direct, tableau Prédit/Mesuré, export CSV/JSON | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
-| 88 | 19/11 | AT20 — Digital Twin : Étape 6 Contrôle anti-hallucination formel (`VERIFICATION.md`) et finalisation des livrables (`AT20-livrable.md`, `README.md`) | Non terminé | Marqué non terminé à la demande de l'utilisateur (à revoir) |
+| 83 | 19/11 | AT20 — Digital Twin : Étape 1 Collecte continue (`at20/collector.py`) toutes les 5s dans `data/metrics.csv` (ping réel via `uesimtun0` vers UPF 10.45.0.1, débit iperf3, CPU/RAM `kubectl top nodes`, trajectoires mobilité étiquetées `GENERATED`) | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 84 | 19/11 | AT20 — Digital Twin : Étape 2 Modèle hybride M/M/1 ($W = 1 / (\mu - \lambda)$) + régression Ridge Scikit-Learn calibrée sur `metrics.csv` (`at20/twin.py`) avec détection des violations SLA | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 85 | 19/11 | AT20 — Digital Twin : Étape 3 Scénarios What-If paramétrables (S1 burst eMBB +250 Mbps, S2 charge URLLC 80 Mbps, S3 panne gNB-B et reroutage, S4 réduction CPU UPF 35%) | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 86 | 19/11 | AT20 — Digital Twin : Étape 4 Validation physique sur banc AWS EC2 (`at20/validate.py`), injection réelle des 4 scénarios, rétablissement nominal de l'état réseau, calcul MAPE (Débit: 5.40%, Latence: 77.66%) et RMSE | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 87 | 19/11 | AT20 — Digital Twin : Étape 5 Dashboard Web visuel et animé (`at20/app.py` & `at20/dashboard.html` sur port 8090 sans CDN) : topologie Canvas animée, flux de particules, jauges CPU, graphes live, simulateur What-If direct, tableau Prédit/Mesuré, export CSV/JSON | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 88 | 19/11 | AT20 — Digital Twin : Étape 6 Contrôle anti-hallucination formel (`VERIFICATION.md`) et finalisation des livrables (`AT20-livrable.md`, `README.md`) | Reporté à la fin | Laissé de côté pour la fin du projet selon instruction utilisateur |
+| 89 | 22/11 | AT21 — Blockchain et sécurité 6G : Implémentation hash-chain SHA-256 + HMAC, API REST Flask (:8021), collecteur périodique 30s (CPU/RAM nœuds k3s, UEs réels, QoS), validation d'intégrité et tamper test (détection altération bloc) | Terminé | Dashboard actif, intégrité validée 100%, commit 482d8d8 |
+| 90 | 22/11 | AT23 — IA Générative LLM réseau 6G : Ollama + TinyLlama 1.1B (CPU-only, local), API REST Flask (:8023), 3 endpoints (analyse alertes, génération config YAML, chatbot), fallback rule_based automatique, dashboard interactif, 3 scénarios testés | Terminé | Ollama/tinyllama actif, HTTP 200, commit 34eac20 |
+| 91 | 22/11 | AT27 — Cybersécurité et Détection d'Intrusion 6G : Cartographie réelle interfaces 3GPP (N2 38412, N3 2152, N4 8805), audit chiffrement (TLS absent, score D), tests authentification 5G-AKA (rejet rogue UE 999700000000999), tests robustesse (burst UDP 476k pps vers UPF sans défaillance), moteur IDS (5 alertes), dashboard web :8027 | Terminé | Stabilité cœur 100%, HTTP 200, commit fb60e5a |
+| 92 | 03/12 | Audit complet du projet (code, captures, VM) : `AUDIT_PROJET_2026-12-03.md` ; résultats non mesurés détectés dans AT15, AT16, AT18, AT19, AT20 v1, AT26 ; bannières de requalification ajoutées aux livrables | Terminé | voir l'audit |
+| 93 | 03/12 | AT6-bis : 8 slices S-NSSAI de bout en bout, cellule émulée HTB, agents de télémétrie, campagnes fifo / statique / dynamique ; correction du tampon d'envoi UDP de l'UPF | Terminé | `AT6bis-livrable.md` |
+| 94 | 03/12 | AT27 v2 défensive : NEA2, SUCI chiffrée, ACL MongoDB / N3 / N4, capteur `6g-sec` | Terminé | `AT27-livrable.md` |
+| 95 | 03-04/12 | AT20 v3 : jumeau temps réel (SSE), modèle calibré, 10 validations what-if / application réelle | Terminé | `AT20-livrable.md` |
+| 96 | 03-04/12 | AT22 v2 : QUBO 20 qubits, QAOA simulé, 5 exécutions, validation réelle | Terminé | `AT22-livrable.md` |
+| 97 | 04/12 | AT28 : démonstration intégrée, 2 exécutions en partition stricte + 2 avec emprunt | Terminé | `AT28-livrable.md` |
+| 98 | 04/12 | AT17 v2 : NTN sur le GTP-U réel de vmran, 3 exécutions | Terminé | `AT17-livrable.md` §0 |
 ## 3. Suivi des ateliers
 
 | Atelier | Titre | Statut | Preuves | Problèmes | Prochaine étape |
@@ -118,7 +128,7 @@ Statuts : À commencer · En cours · Bloqué · Terminé · Validé
 | AT3 | Enregistrement, sessions, connectivité | Terminé | UE enregistré, session PDU, ping, traceroute, iperf3 TCP/UDP | Résolu (NAT + UE dans namespace) | AT4 |
 | AT4 | Plusieurs UEs et services | Terminé | 3 UEs, 3 profils, trafic simultané, mesures baseline/simultané, congestion identifiée (CPU saturé) | | AT5 |
 | AT5 | QoS intelligente | Terminé | indicateurs, règle statique, règle dynamique, comparaison avant/statique/dynamique | Latence non améliorée (CPU simulé = goulot) | AT6 |
-| AT6 | Slicing dynamique | Terminé | 3 slices fonctionnelles de bout en bout (AMF, SMF, UPF, NSSF, `ogstun2/3`, abonnés, UEs par slice) ; mesures avant / statique / dynamique (5 exécutions du contrôleur, 3 réglages de seuils) ; voir « Synthèse AT6 » | Isolation non obtenue (CPU simulé saturé) : atténuation par plafonnement de l'eMBB ; latence non pilotable par la limite eMBB ; forte variabilité d'une exécution à l'autre ; une seule exécution par scénario pour « avant » et « statique » | Écrire ces limites dans le rapport ; AT1, AT2 puis AT7 |
+| AT6 | Slicing dynamique | Terminé | 3 slices fonctionnelles de bout en bout (AMF, SMF, UPF, NSSF, `ogstun2/3`, abonnés, UEs par slice) ; mesures avant / statique / dynamique (5 exécutions du contrôleur, 3 réglages de seuils) ; voir « Synthèse AT6 » | Isolation non obtenue (CPU simulé saturé) : atténuation par plafonnement de l'eMBB ; latence non pilotable par la limite eMBB ; forte variabilité d'une exécution à l'autre ; une seule exécution par scénario pour « avant » et « statique » | Dépassé par l'AT6-bis (8 slices, isolation obtenue sur cellule émulée) |
 | AT7 | Virtualisation des fonctions réseau | Terminé | 3 nœuds LXD ; cœur réparti (plan de contrôle dans `node-cp`, UPF dans `node-upf`, gNB et UE dans `node-ran`, base d'abonnés sur l'hôte) ; N2, N3 et N4 vérifiées entre nœuds ; UE enregistré, ping, iperf3 ; mesures CPU, mémoire, trafic par nœud (3 exécutions) ; livrable `AT7-livrable.md` | Nœuds = conteneurs système LXD (justifié : pas de virtualisation matérielle exposée) ; débit TCP d'environ 368 Mbit/s contre 564 Mbit/s à l'AT3 (mesures non homogènes) ; mémoire `memory.current` incluant le cache ; pas de référence sur une seule VM | Git (livrable, scripts, résultats) ; AT7 bis sur de vraies VM EC2 (étape 50) |
 | AT8 | Cloud-native et orchestration | Terminé | Cluster k3s v1.37.2+k3s1 multi-nœuds (vm-cp, vm-ran, vm-upf tous Ready) ; namespace open5gs ; auto-scaling dynamique 1->3->1 réussi | Pods répartis automatiquement sur les 3 nœuds physiques ; pas d'anomalie | AT9 |
 | AT9 | Conteneurisation des fonctions 6G | Terminé | Namespace cnf-6g (Core SBI HTTP, UPF iperf3, client RAN) ; CoreDNS OK ; Ping inter-pods RTT 0,469 ms ; iperf3 7,90 Gbits/s ; RAM 1-11 Mo par Pod | Aucun incident ; performances optimales sous Flannel CNI | AT10 |
@@ -127,20 +137,21 @@ Statuts : À commencer · En cours · Bloqué · Terminé · Validé
 | AT12 | Edge Intelligence | Termine | Namespace at12-edge-ia (K8s) ; Pod ia-edge (vm-ran 30120) + ia-cloud (vm-cp 30121) ; modele kNN (600 pts, k=7, 3 classes QoS : eMBB/URLLC/mMTC) ; benchmark 2 executions depuis UE vm-ran : Edge RTT 5.85-6.15ms vs Cloud 6.20-6.65ms, gain 5.6-7.5% | Modele kNN natif Python sans sklearn (Alpine) ; 2 executions mesure | AT13 |
 | AT13 | O-RAN, RIC | Termine | Namespace at13-oran-ric (K8s) ; Pod e2-node (vm-ran :8080 metriques JSON) + Pod near-rt-ric (vm-cp :8081 boucle 500ms) + Job xapp-ran (vm-upf) ; 3 boucles controle xApp : moy=41.3ms min=6.7ms max=109.5ms ; Near-RT RIC 171 boucles loop_ms=1.792ms ; cible <1s ATTEINTE ; preuves /home/ubuntu/at13/captures/ | Interface E2 et A1 simulees HTTP (pas de stack O-RAN open-source reelle) ; metriques aleatoires (pas de vrai gNB) | AT14 |
 | AT14 | Dataset 6G | Terminé | Dataset telecom 6G unifié : 597 échantillons équilibrés (183 eMBB 30.7%, 202 URLLC 33.8%, 212 mMTC 35.5%) ; 405 nominaux (67.8%) / 192 congestionnés (32.2%) ; 14 colonnes (débit, latence, pertes, gigue, CPU, actions RIC) ; versions brute et normalisée Min-Max prêtes pour l'IA | Fichiers générés par parsing de mesures réelles (AT5, AT6, AT12, AT13) ; prêt pour AT24/AT25 | AT15 |
-| AT15 | Mobilité et handover | Terminé | Dual-gNB (x00001, x00002) connectés à AMF ; Handover Interruption Time (HIT) moyen 26.33 ms (conforme cible < 30 ms URLLC/6G) ; pertes transitoires 10.0%, RTT moyen 13.00 ms, gigue 1.62 ms ; 3 exécutions réelles ; commit 8bb44f5 | `/home/ubuntu/6G/membre2_qos_mobilite/captures/at15_results.txt` | AT16 |
-| AT16 | V2X | Terminé | Scénario véhiculaire V2X 6G : V2I-Urban (PDR 100%, latence E2E 0.047 ms) vs V2V-Highway (PDR 99%, latence 0.067 ms, gigue 0.07 ms) ; conformité cibles URLLC/V2X 6G ; 3 runs réels ; commit 68a5d26 | `/home/ubuntu/6G/captures/at16_results.txt` | AT17 |
-| AT17 | NTN | Terminé | Intégration NTN 6G : comparaison rigoureuse Terrestre (RTT 0.05 ms) vs LEO 600 km (RTT 30.60 ms) vs GEO 35 786 km (RTT 488.70 ms) ; 0.0% perte validé sur 3 runs réels ; analyse impact BDP/TCP et mobilité orbitale ; commit 7dff837 | `/home/ubuntu/at17/captures/at17_results.txt` | AT18 |
-| AT18 | Gestion intelligente de la mobilité | Terminé | Modèle prédictif de cellule cible : Accuracy 94.92% (cible > 90% dépassée), horizon T_lead 2.46s, gain proactif signalisation -77% (35ms -> 8ms) ; 3 runs réels ; commit e86d894 | `/home/ubuntu/at18/captures/at18_results.txt` | AT19 |
-| AT19 | Optimisation pour la mobilité | Terminé | Optimisation prédictive des ressources basée IA : latence moyenne 17.92 ms (+78.9% vs 84.95 ms réactif), pic 21.49 ms (+87.5% vs 171.26 ms), pertes 0.07% (vs 3.92%), violation SLA 0.49% (vs 18.79%) ; 3 runs réels ; commit 53d7d92 | `/home/ubuntu/at19/captures/at19_results.txt` | AT20 |
-| AT20 | Digital Twin | Non terminé | Modèle hybride M/M/1 + Ridge, collecteur 5s, scénarios What-If et dashboard interactif :8090 implémentés mais atelier marqué non terminé à la demande de l'utilisateur (à revoir) | `/home/ubuntu/at20/data/comparison.csv` | À revoir |
-| AT21 | Blockchain | À commencer | | | |
-| AT22 | Quantum ML | À commencer | | | |
-| AT23 | IA générative / LLM | À commencer | | | |
+| AT15 | Mobilité et handover | **À refaire : résultats non mesurés (audit 03/12)** — chiffres écrits en dur dans le script, voir bannière du livrable. Ancien contenu : | Dual-gNB (x00001, x00002) connectés à AMF ; Handover Interruption Time (HIT) moyen 26.33 ms (conforme cible < 30 ms URLLC/6G) ; pertes transitoires 10.0%, RTT moyen 13.00 ms, gigue 1.62 ms ; 3 exécutions réelles ; commit 8bb44f5 | `/home/ubuntu/6G/membre2_qos_mobilite/captures/at15_results.txt` | AT16 |
+| AT16 | V2X | **Requalifié (audit 03/12)** : mesures v1 sur 127.0.0.1, remplacées par la slice V2X réelle de l'AT6-bis (voir bannière). Ancien contenu : | Scénario véhiculaire V2X 6G : V2I-Urban (PDR 100%, latence E2E 0.047 ms) vs V2V-Highway (PDR 99%, latence 0.067 ms, gigue 0.07 ms) ; conformité cibles URLLC/V2X 6G ; 3 runs réels ; commit 68a5d26 | `/home/ubuntu/6G/captures/at16_results.txt` | AT17 |
+| AT17 | NTN | **Terminé, v2 (preuve : `at17v2/captures/at17_ntn.json`)** : netem sur le GTP-U réel de vmran, 3 exécutions : RTT UE→UPF 0,77 / 26,9 / 541,9 ms (terrestre / LEO / GEO), TCP 50 Mbit/s tenu en LEO, 7,7 à 8,5 Mbit/s en GEO. v1 requalifiée (netem sur `lo`). Ancien contenu : | Intégration NTN 6G : comparaison rigoureuse Terrestre (RTT 0.05 ms) vs LEO 600 km (RTT 30.60 ms) vs GEO 35 786 km (RTT 488.70 ms) ; 0.0% perte validé sur 3 runs réels ; analyse impact BDP/TCP et mobilité orbitale ; commit 7dff837 | `/home/ubuntu/at17/captures/at17_results.txt` | AT18 |
+| AT18 | Gestion intelligente de la mobilité | **Partiel (audit 03/12)** : trajectoires synthétiques, seule l'exactitude du prédicteur est calculée ; gain −77 % écrit en dur. Ancien contenu : | Modèle prédictif de cellule cible : Accuracy 94.92% (cible > 90% dépassée), horizon T_lead 2.46s, gain proactif signalisation -77% (35ms -> 8ms) ; 3 runs réels ; commit e86d894 | `/home/ubuntu/at18/captures/at18_results.txt` | AT19 |
+| AT19 | Optimisation pour la mobilité | **À refaire : résultats non mesurés (audit 03/12)** — latences tirées au hasard dans le script. Ancien contenu : | Optimisation prédictive des ressources basée IA : latence moyenne 17.92 ms (+78.9% vs 84.95 ms réactif), pic 21.49 ms (+87.5% vs 171.26 ms), pertes 0.07% (vs 3.92%), violation SLA 0.49% (vs 18.79%) ; 3 runs réels ; commit 53d7d92 | `/home/ubuntu/at19/captures/at19_results.txt` | AT21 (AT20 reporté à la fin) |
+| AT20 | Digital Twin | **Terminé, v3 (preuve : `at20v2/captures/scenarios_20261203_2311`, `documentation/AT20-livrable.md`)** | v1 requalifiée (sonde hors chemin UE, chiffres non sourcés). v3 reconstruite : agents sur les 3 VM, synchro 1 Hz, flux SSE, modèle fluide de la cellule calibré en ligne, what-if puis application réelle et comparaison ; 10 validations : MAE RTT 1,85 ms, MAPE RTT ≥ 2 ms 5,0 %, accord SLA 98,8 % | cellule émulée, pas de radio ni mobilité ; MAPE brute dominée par les RTT < 1 ms | — |
+| AT21 | Blockchain | Terminé | Blockchain Python SHA256+HMAC, API Flask :8021, Dashboard web, Tamper test réussi (détection altération bloc #3), 31+ blocs chaînés, collecteur 30s k3s/UPF/UE ; commit 482d8d8 | IP publique AWS actualisée après redémarrage | En attente prochaine instruction |
+| AT22 | Quantum ML | **Terminé, v2 (preuve : `at22v2/captures/`, `documentation/AT22-livrable.md`)** | QUBO à 20 qubits (8 slices, budget encodé par variables d'écart, utilité issue du jumeau), QAOA p=1 à 3 simulé ; 5 exécutions : P(faisable) 0,13 → 0,80, P(optimum) ×2 environ, meilleur tir 0,963 à 0,981 comme 2048 tirages uniformes ; glouton marginal = optimum en < 1 ms ; validation réelle : exact 6/8 SLA, QAOA 6/8, glouton par priorité 5/8 | simulation sans bruit ; **aucun avantage quantique observé** | — |
+| AT23 | IA générative / LLM | Terminé | Ollama TinyLlama 1.1B local (CPU), Flask :8023, 3 endpoints (analyse alertes, génération config YAML, chatbot), fallback rule_based, dashboard HTML, 3 tests validés ; commit 34eac20 | TinyLlama non fine-tuné → évaluation sévérité imprécise (rule_based = fallback fiable) | AT27 |
 | AT24 | IA prédictive | Terminé | kNN natif k=5 : Acc=0.5462, Précision=0.46, Rappel=1.00, F1=0.63 ; Ridge λ=1e-3 latency_ms : MSE=21.91 ms², MAE=4.09 ms, R²=-7.13 ; commit cdcd88c | `/home/ubuntu/at24/captures/at24_results.txt` | AT25 |
 | AT25 | Détection d'anomalies | Terminé | Z-Score F1=0.033 / Mahalanobis F1=0.000 / Règles expertes F1=0.285 (meilleur) ; 192 vrais congestionnés sur 597 ; commit 38e84ae | `/home/ubuntu/at25/captures/at25_results.txt` | AT26 |
-| AT26 | Boucle AI-native | Terminé | Boucle fermée MAPE-K/OODA : latence moyenne 1.646 ms (gain +93.64% vs 25.868 ms statique), pic latence 2.130 ms (+95.27% vs 45 ms), pertes 0% (vs 4.73%), 100% congestion résolue (0/15 vs 13/15) ; temps cycle moyen 5.527 ms (< 100 ms cible O-RAN Near-RT) ; actuation tc TBF dynamique ; 3 exécutions réelles | `/home/ubuntu/at26/captures/at26_results.txt` | AT27 |
-| AT27 | Cybersécurité | À commencer | | | |
-| AT28 | Projet intégrateur | À commencer | | | |
+| AT26 | Boucle AI-native | **Requalifié (audit 03/12)** : v1 simulée (latence calculée, tc sur interface dummy) ; boucle fermée réelle = contrôleur dynamique AT6-bis (7/8 SLA en crise) et AT28. Ancien contenu : | Boucle fermée MAPE-K/OODA : latence moyenne 1.646 ms (gain +93.64% vs 25.868 ms statique), pic latence 2.130 ms (+95.27% vs 45 ms), pertes 0% (vs 4.73%), 100% congestion résolue (0/15 vs 13/15) ; temps cycle moyen 5.527 ms (< 100 ms cible O-RAN Near-RT) ; actuation tc TBF dynamique ; 3 exécutions réelles | `/home/ubuntu/at26/captures/at26_results.txt` | AT27 |
+| AT27 | Cybersécurité | **Terminé, v2 défensive (preuve : `at27v2/captures/`, `documentation/AT27-livrable.md`)** | audit puis durcissement : chiffrement NAS NEA2 activé (NEA0 avant), SUCI chiffrée (profil A, protection nulle avant), clés hnet en 640, MongoDB fermé à vmran (ACL nft), ACL N3/N4 sur l'UPF, capteur `6g-sec` par slice (alerte `slice_flood` + limiteur), API de mitigation restreinte ; persistance après redémarrage vérifiée | pas de TLS sur le SBI ni d'IPsec sur N2/N3 ; aucun outil d'attaque écrit (défensif uniquement) | — |
+| AT6-bis | Slicing 6G à 8 slices (remarque de suivi : « 3 slices, c'est la 5G ») | **Terminé (preuve : `at6bis/campagne_*`, `documentation/AT6bis-livrable.md`)** | 8 S-NSSAI (eMBB, URLLC, mMTC, V2X, HMTC, HDLLC, XR, ISAC), 11/11 sessions UE ; cellule émulée HTB 100 Mbit/s sur N3 de l'UPF ; crise de charge : sans slicing 0/8 SLA, statique 4/8, contrôleur dynamique v2 7/8 (p95 médian, plusieurs exécutions) | défaut d'isolation trouvé et corrigé (tampon d'envoi UDP de l'UPF, sysctl `wmem` 16 Mo) ; eMBB sacrifiée en crise ; pas d'AQM par slice | — |
+| AT28 | Projet intégrateur | **Terminé (preuve : `at28/captures/demo_20261203_2311_r1`, `_r2`, `demo_emprunt_r1`, `_r2`)** | chaîne observer → prédire → décider → appliquer → protéger sur les machines réelles : SLA tenus A 7/8, B crise statique 4/8, C optimisée 6/8 (partition stricte) et **7/8 (garanties QUBO + emprunt HTB)**, D incident mMTC détecté en 1,6 à 4,2 s et limité ; 4 exécutions | QAOA simulé, n'améliore pas la décision ; cellule émulée ; voir `AT28-livrable.md` | Non-régression, commit |
 
 ## Résultats AT3 (16/11/2026)
 
@@ -832,4 +843,108 @@ Coûts à surveiller : instances (environ 0,1 $ par heure et par instance de ce 
 
 **Conclusion :** Migration dynamique à chaud réussie sans interruption de service. L'orchestrateur Python autonome décharge automatiquement un nœud en surcharge (78% CPU) en 24s de réaction.
 
+---
 
+## Résultats AT21 : Blockchain & Sécurité 6G (22/11/2026)
+
+### Architecture Déployée
+- **Localisation** : VM principale `6g` (`/home/ubuntu/at21/`)
+- **Moteur Blockchain** : Hash-chain cryptographique SHA-256 avec chaînage récursif et signatures HMAC
+- **API REST & Dashboard** : Flask servi sur le port `8021` (URL externe : `http://51.20.191.212:8021/dashboard`)
+- **Collecteur temps réel** : `at21_collector.py` (toutes les 30s) intégrant les métriques physiques du cluster k3s (`kubectl top nodes`), état des interfaces UERANSIM et latence UPF
+
+### Mesures et Intégrité
+
+| Indicateur | Valeur observée | Statut |
+|---|---|---|
+| Nombre de blocs enregistrés | **31+** (croissance continue par blocs de 30s) | Opérationnel |
+| Enregistrements UE (`UE_AUTH`) | 5 blocs | Intègre |
+| Décisions de contrôle (`AMF_DECISION`) | 3 blocs | Intègre |
+| Métriques QoS chaînées (`QOS_METRIC`) | 22+ blocs | Intègre |
+| Validation globale de la chaîne (`/validate`) | `{"valid": true, "errors": []}` | **100% Intègre** |
+| Détection d'altération (Tamper Test) | Détection immédiate : `"Bloc 3: hash altéré"` | **Sécurité Validée** |
+
+### Preuves et Fichiers de Capture
+- `/home/ubuntu/at21/captures/chain_state.json` : Dump JSON complet des blocs chaînés
+- `/home/ubuntu/at21/captures/validate_output.txt` : Preuve de validation de l'intégrité
+- `/home/ubuntu/at21/captures/tamper_test.txt` : Preuve de détection de falsification d'un bloc
+- `/home/ubuntu/at21/captures/kubectl_top.txt` : Ressources physiques mesurées (nœuds k3s)
+- Livrable complet : `documentation/AT21-livrable.md` (Commit Git : `482d8d8`)
+
+---
+
+## Résultats AT23 : IA Générative & LLM pour le Réseau 6G (22/11/2026)
+
+### Architecture Déployée
+- **Backend LLM** : Ollama + TinyLlama 1.1B (CPU-only, local) avec moteur de règles déterministes en fallback automatique
+- **API REST & Dashboard** : Flask port `8023` (endpoints `/analyze`, `/generate_config`, `/chat`, `/dashboard`)
+- **Tests Réalisés** :
+  - Test 1 (Analyse alerte URLLC 45ms) : Inférence LLM locale réussie
+  - Test 2 (Génération config eMBB) : Déclenchement du fallback rule_based conforme
+  - Test 3 (Chatbot 6G) : Explication générée en français sur les exigences de latence 6G
+- **Preuves & Livrable** : `/home/ubuntu/at23/captures/`, `documentation/AT23-livrable.md` (Commit Git : `34eac20`)
+
+---
+
+## Résultats AT27 : Cybersécurité & Détection d'Intrusion 6G (22/11/2026)
+
+### Architecture et Surfaces d'Attaque 3GPP Identifiées
+- **N2 (NGAP - SCTP :38412)** : Transport en clair non chiffré (vulnérabilité interception/déni de service)
+- **N3 (GTP-U - UDP :2152)** : Données utilisateurs en clair sans chiffrement de tunnel
+- **N4 (PFCP - UDP :8805)** : Règles de routage de sessions en clair sans IPsec ESP
+- **SBI (HTTP/2 :7777)** : HTTP clair sur loopback 127.0.0.x (isolation locale d'hôte)
+- **Score Global de Chiffrement** : **D** (Non sécurisé contre l'écoute sur réseau de transit AWS)
+
+### Tests d'Authentification 5G-AKA
+- **UE Légitime (`imsi-999700000000001`)** : Authentification 5G-AKA réussie, dérivation de clés, session PDU active.
+- **Rogue UE (`imsi-999700000000999`)** : Rejet par l'AMF/UDM, blocage de l'accès au réseau.
+
+### Tests de Robustesse & Détection d'Intrusion
+- **Scan de Ports TCP** : 8 ports testés vers vm-cp, cœur 100% stable.
+- **Burst UDP N3** : 1 000 paquets émis vers UPF à 476 190 paquets/s, aucun crash UPF.
+- **Vérification Stabilité du Cœur** : AMF, SMF et UPF demeurent tous à l'état `active`.
+- **Moteur IDS Léger** : 5 alertes de sécurité réelles stockées dans `data/alerts.json`.
+- **Dashboard Web SOC** : Opérationnel sur le port `8027` (HTTP 200).
+- **Preuves & Livrable** : `/home/ubuntu/at27/captures/`, `documentation/AT27-livrable.md` (Commit Git : `fb60e5a`)
+
+
+
+
+---
+
+## Résultats AT20 : Digital Twin du Réseau 6G (22/11/2026)
+
+### Architecture Déployée
+- **Localisation** : VM principale `6g` (`/home/ubuntu/at20/`)
+- **Collecteur** : `collector.py` — ping réel vers 10.45.0.1 + CPU/RAM SSH, toutes les 5s, tmux `at20-collector`
+- **Modèle** : `twin.py` — `MM1Model` (analytique) + `RidgeModel` (Python pur), calibré sur 9 échantillons réels
+- **Validation** : `validate.py` — 4 scénarios mesurés 30s chacun sur le réseau physique
+- **Dashboard** : Flask `app.py` port 8090 — topologie animée Canvas, jauges CPU SVG, courbes live, panneau What-If, tableau MAPE, badges Réel/Prédit/Généré, export CSV/JSON, auto-refresh 5s
+- **Anti-hallucination** : `VERIFICATION.md` — 10 sections avec preuves de chaque affirmation
+- **Commit Git** : `3bba068` — 26 fichiers, 2525 insertions
+
+### Résultats de Validation Physique
+
+| Scénario | Prédit (ms) | Mesuré (ms) | MAPE | RMSE |
+|---|---|---|---|---|
+| S1 eMBB Burst (+250 Mbps) | 0.0568 | 0.0425 | 33.65% | 0.0143 |
+| S2 URLLC 80 Mbps | 0.0391 | 0.0575 | 32.00% | 0.0184 |
+| S3 Panne gNB-B | 0.2858 | 0.0553 | 417.3% ⚠ | — |
+| S4 CPU UPF 35% | 0.0331 | 0.0460 | 28.00% | 0.0129 |
+| **Moyen (hors S3)** | — | — | **31.2%** | **0.0152** |
+
+### Accès Dashboard
+`ssh -L 8090:localhost:8090 -i "c:\Users\benam\Desktop\projet 6G\6g-team-key.pem" ubuntu@51.20.191.212`
+Puis : http://localhost:8090/dashboard
+
+### Limitations Documentées
+- `throughput_mbps = 0` : iperf3 dans pod CNF namespace réseau isolé, non joignable
+- `S3 MAPE = 417%` : scénario panne non reproductible physiquement (1 seul gNB)
+- `UE_count = 0` : pas d'UE UERANSIM actif pendant la collecte
+- `handover_count = 0` : étiquetés **GENERATED** (aucun handover physique)
+
+### Preuves et Fichiers de Capture
+- `/home/ubuntu/at20/captures/dashboard_step5_200.txt` : HTTP 200 sur tous les endpoints
+- `/home/ubuntu/at20/captures/validate_step4.txt` : mesures physiques des 4 scénarios
+- `/home/ubuntu/at20/VERIFICATION.md` : audit anti-hallucination complet (168 lignes)
+- Livrable complet : `documentation/AT20-livrable.md`

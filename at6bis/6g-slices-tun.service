@@ -1,0 +1,13 @@
+[Unit]
+Description=6G AT6-bis - interfaces tun des slices (avant UPF)
+Before=open5gs-upfd.service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/6g-slices-tun.sh /etc/6g/slices.yaml
+
+[Install]
+WantedBy=multi-user.target

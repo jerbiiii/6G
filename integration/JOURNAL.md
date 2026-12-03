@@ -39,3 +39,84 @@
 - Commit : 3bba068 - 26 fichiers, 2525 insertions
 - Dashboard accessible : ssh -L 8090:localhost:8090 -i 6g-team-key.pem ubuntu@51.20.191.212
 - MAPE moyen (hors S3) : 31.2% - S3 non valide (1 seul gNB)
+
+## [2026-12-03 10:15] AUDIT + AT6-bis - constat
+- Constat : coeur reparti vmcp/vmupf actif mais 1 seule slice (SST1, 10.45/16) ; vmran sans gNB/UE ; upfd hote 6g en boucle (ogstun2 absente) ; hssd/pcrfd vmcp en boucle (inutiles en SA)
+- Resultats AT15/AT16/AT19 generes (texte en dur / random) ; AT20 collecteur hors chemin UE ; voir documentation/AUDIT_PROJET_2026-12-03.md
+- Plan AT6-bis : 8 slices (SST1..6 + SST1/SD2 XR + SST2/SD2 ISAC), tun persistantes (systemd) sur vmupf, PyYAML pour amf/smf/nssf/upf, 9 abonnes, 9 UE sur vmran
+
+## [2026-12-03 10:25] AT6-bis - 8 slices
+- Action : 6g-slices-tun.service (vmupf), 6g-slices-config upf/smf/amf/nssf (PyYAML, .bak-at6bis), 9 abonnes (upsert mongosh), gnb-6g.yaml + 9 UE (vmran)
+- Resultat : OK - 11 sessions PDU / 8 slices (SST1..6, 1/000002, 2/000002), SMF fivegs_smffunction_sm_sessionnbr par S-NSSAI
+- Isolation : KO avant (UE joint passerelle autre slice) -> table nft inet slice_iso -> 11/11 OK
+- Preuves : at6bis/captures/verify_avant_isolation.txt, verify_apres_isolation.txt, amf_smf_logs.txt
+## [2026-12-03 10:47] AT6-bis - incidents campagne
+- Campagne 1 invalide : serveur iperf3 occupe au changement de phase (flux absents)
+- Campagne 2 invalide : iperf3 3.16 UDP/TCP -b = attente active (~90% vCPU pour 1 Mbit/s), CPU UPF 100%
+- Parade : generateur trafgen.py (rafales 2 ms) ; 92 Mbit/s a ~18% CPU UPF
+- Campagne 3 lancee : captures/campagne_20261203c
+
+## [2026-12-03 11:01] AT6-bis - campagne c arretee
+- Constat : HTTP 400 sur POST /traffic (agent RAN) au changement de phase : recepteur precedent pas encore ferme (port deja utilise)
+- Action : stop_flow attend la fermeture effective des sockets (agent_ran.py, /opt/6g sur vmran)
+- Resultat : OK - essai fifo 8 s complet ; campagne d lancee (captures/campagne_20261203d)
+
+## [2026-12-03 11:13] AT6-bis - defaut d isolation UPF (tampon d envoi)
+- Constat : en crise, XR perd ~28 % avec sa file HTB vide ; vmupf nstat UdpSndbufErrors=668425 ; socket N3 open5gs-upfd tb=212992 (Send-Q 207360)
+- Cause : file d une slice saturee consomme le tampon d envoi UDP partage de l UPF -> l UPF jette les paquets des autres slices AVANT la cellule
+- Action : /etc/sysctl.d/90-6g-upf-sndbuf.conf (wmem_default=wmem_max=16 Mo) ; restart open5gs-upfd
+- Resultat : OK - tb=16777216 ; campagne d conservee comme reference AVANT correctif ; campagne e apres correctif
+- Preuves : at6bis/captures/sndbuf/
+
+## [2026-12-03 11:11] AT20 v3 - modele du jumeau
+- Constat : MAPE RTT 300 % ; M/M/1 (Poisson) sur trafic a debit constant ; prediction 1 s comparee a une sonde moyennee sur 5 s ; base RTT contaminee par la file
+- Action : modele fluide (rafales 2 ms + M/D/1, tampon plein, TCP k_tcp par mode), prediction moyennee sur la fenetre de la sonde, calibration seulement en regime etabli, estimation d etat (backlog/debit, loi de Little) ; agent UPF : cell_backlog_bytes
+- Resultat : MAPE regime etabli ~10 %, estimation d etat ~13 % (60 s, campagne e en cours)
+
+## [2026-12-03 11:20] AT27 v2 - durcissement (defensif)
+- Constat : NEA0 negocie (ciphering[0]) ; SUCI schema nul ; cle publique UE = exemple UERANSIM ; cles hnet 644 ; MongoDB ouvert depuis vmran ; aucun filtrage N3/N4
+- Action : amf.yaml NEA2 en tete (.bak-at27) ; 9 UE protectionScheme 1 + cle e421... (slices.bak-at27) ; hnet 640 root:open5gs ; sec_sensor (6g-sec) + nft inet sec6g n3_acl/n4_acl/db_acl
+- Resultat : OK - ciphering[2], suci-...-1-1-<chiffre>, vmran->27017 bloque, 11/11 sessions 8/8 slices
+- Preuves : at27v2/captures/avant_durcissement.txt, apres_durcissement.txt, test_charge_mmtc_policer.txt
+
+## [2026-12-03 11:23] Agent RAN - sondes apres redemarrage des UE
+- Constat : sondes a 100 % de pertes : ping lie a l ancienne correspondance interface->slice
+- Action : relance de la sonde si (interface, IP) disparait de la slice
+- Resultat : OK - 8 slices RTT 0,6-0,9 ms, pertes 0
+
+## [2026-12-03 11:30] AT22 v2 - metrique P(optimum)
+- Constat : 77 allocations optimales ex aequo (scenario nominal) ; P(optimum) ne comptait qu une allocation
+- Action : P(optimum) = toutes les allocations faisables d utilite maximale ; relance 3 graines crise + 2 nominal
+
+## [2026-12-03 23:00 UTC / 04/12] Redemarrage des VM (IP publiques changees)
+- Constat : ip.txt mis a jour par l utilisateur (6g 13.49.241.132) ; services persistants revenus (6g-agent, 6g-sec, 6g-twin, 6g-slices-tun, upfd, 10 NF vmcp, mongod) ; sysctl UPF tb16777216 ; tables slice_iso et sec6g presentes ; RAN non automatique
+- Action : ~/6g/start-ran-6g.sh start (vmran)
+- Resultat : OK - 11/11 sessions, 8/8 slices, NEA2 ; campagne e interrompue pendant dynamic_r3 (pas de summary) -> dynamique refait (campagne f)
+
+## [2026-12-03 23:03 UTC] AT6-bis - controleur dynamique v2
+- Constat (campagne e, v1) : garanties catalogue (somme 100 %) donnees avant la priorite -> eMBB (prio 6) garde 25 Mbit/s, XR (prio 5) a 135 ms
+- Action : plancher 30 % de la garantie + remplissage strict par priorite, boost borne x1,3 (slice_controller.py ; v1 conservee)
+- Resultat : OK - crise : 7/8 slices sous SLA (p95 median), XR 0,8 ms / 28,4 Mbit/s ; preuve at6bis/captures/campagne_20261204f_dynamique_v2
+
+## [2026-12-03 23:05-23:11 UTC] AT20 v3b - corrections du modele
+- Constat : base RTT en charge (0,43 ms) < base a vide (0,8) ; saturation UDP 406 prevu vs 385 mesure (paquet 1350 au lieu de 1286 o) ; eMBB predit stable (capacite comptee en debit utile) ; calibration perdue au redemarrage ; partage fifo au prorata faux
+- Action : base_load bornee, PKT_UDP 1286 / PKT_TCP 1350, facteur fil 1,047, partage fifo UDP prioritaire, calib.json persistant, k_tcp initiaux mesures
+- Resultat : OK - 10 validations S1..S5 : MAPE RTT>=2 ms 5,0 %, MAE med 0,41 ms, accord SLA 98,8 % (at20v2/captures/scenarios_20261203_2311)
+
+## [2026-12-03 23:15 UTC] Requalification AT15/16/17/18/19/26
+- Action : banniere en tete de chaque livrable (chiffres non mesures / simulation), renvoi aux mesures reelles AT6-bis pour V2X (AT16) et boucle fermee (AT26)
+
+## [2026-12-03 23:11 UTC] AT22 v2 - validation reelle (crise, graine 1)
+- Action : run_at22v2.py --apply (exact, glouton, QAOA appliques 30 s chacun, partition stricte)
+- Resultat : OK - exact 6/8 SLA (XR 123 ms), QAOA p=1 6/8 (XR 205 ms), glouton priorite 5/8 ; accord SLA jumeau 100 % ; preuve at22v2/captures/apply_crise_20261203_2311
+
+## [2026-12-03 23:20-23:30 UTC] AT28 - demonstration integree
+- Action : python3 at28/at28_demo.py <dossier> --phase 25 [--qaoa] (r1, r2) puis --emprunt (r1, r2)
+- Resultat : OK - stricte A/B/C/D = 7/4/6/6 (XR 155 ms, capacite HDLLC perdue) ; emprunt 7/4/7/7 (XR 1,6-1,8 ms) ; incident mMTC detecte +1,6 a +4,2 s, limiteur +2,0 a +5,0 s
+- Fichier de preuve : at28/captures/demo_20261203_2311_r1, _r2, demo_emprunt_r1, _r2
+
+## [2026-12-03 23:28-23:35 UTC] AT17 v2 - NTN sur le chemin reel
+- Constat : vmran N3 = enp39s0 (ip route get IP UPF), qdisc avant = mq ; cellule UPF en mode none
+- Action : sudo python3 ~/at17v2/at17_ntn.py ~/at17v2/captures 3 (netem sur GTP-U udp/2152 uniquement)
+- Resultat : OK - RTT eMBB 0,76-0,81 / 26,7-27,0 / 541,8-542,0 ms ; TCP 50 Mbit/s : 50 / 50 / 7,7-8,5 ; qdisc restauree (mq)
+- Fichier de preuve : at17v2/captures/at17_ntn.json

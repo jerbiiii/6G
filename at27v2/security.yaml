@@ -1,0 +1,16 @@
+# AT27 v2 : configuration du capteur de securite (sec_sensor.py). Valeurs constatees le 2026-12-03 :
+#   ip -br a (vmupf, 6g), ss -tn sport :27017 sur 6g (clients : 127.0.0.1, 10.10.10.11 LXD AT7, 172.31.47.81 vmcp)
+api_allowed: [127.0.0.1, 172.31.41.25]   # seuls l'hote lui-meme et l'orchestrateur (6g) pilotent les mitigations
+role_by_host:
+  vm-upf: upf
+  6G-team: db
+upf:
+  iface: enp39s0
+  local_ips: [172.31.38.166]
+  n4_allowed: [172.31.47.81]          # SMF (vmcp)
+  n3_allowed: [172.31.34.222]         # gNB (vmran)
+db:
+  iface: enp39s0
+  local_ips: [172.31.41.25]
+  protected_tcp: [27017]
+  protected_allowed: [172.31.47.81, 10.10.10.0/24, 127.0.0.1, 172.31.41.25]

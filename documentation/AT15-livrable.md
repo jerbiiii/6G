@@ -1,5 +1,7 @@
 # AT15 : Mobilité avancée et handover 6G
 
+> **Requalification du 2026-12-03 (audit `AUDIT_PROJET_2026-12-03.md`).** Statut corrigé : **À refaire, résultats non mesurés.** Le script `run_at15_complete.py` écrit les résultats (« HIT 26,33 ms », « perte 10 % ») en dur dans une chaîne de texte : aucune mesure n'a eu lieu. Une perte de « 1,5 paquet sur 15 » est d'ailleurs impossible. Aucun second gNB réel n'a été démontré. Le support du handover N2/Xn par UERANSIM v3.3.0 est **à vérifier** : le binaire contient les définitions ASN.1, mais aucune procédure n'a été observée sur la plateforme. Les chiffres ci-dessous ne doivent **pas** être cités.
+
 ## 1. Objectif de l'atelier
 Implémenter et mesurer un scénario de mobilité avancée et de handover (basculement inter-cellulaire) entre deux gNB (Dual-gNB gNB1 et gNB2) connectés au cœur Open5GS. Mesurer le Handover Interruption Time (HIT), l'impact sur le RTT, la gigue et le taux de perte de paquets sur 3 exécutions reproductibles.
 

@@ -1,0 +1,22 @@
+calibration du jumeau importee : {"eMBB": 2.765, "URLLC": 0.709, "mMTC": 0.752, "V2X": 4.163, "HMTC": 0.697, "HDLLC": 0.734, "XR": 0.92, "ISAC": 1.394}
+scenario=crise capacite=100.0 Mbit/s  qubits=20 (allocation 16 + ecart 4)  penalite P=16.0
+  eMBB   demande=   200 niveaux=[5.0, 25.0, 45.0, 65.0] poids=3 utilite=[0.0125, 0.0625, 0.1125, 0.1625]
+  URLLC  demande=     2 niveaux=[5.0, 10.0, 15.0, 20.0] poids=8 utilite=[1.0, 1.0, 1.0, 1.0]
+  mMTC   demande=   0.5 niveaux=[5.0, 10.0, 15.0, 20.0] poids=1 utilite=[1.0, 1.0, 1.0, 1.0]
+  V2X    demande=    20 niveaux=[5.0, 15.0, 25.0, 35.0] poids=7 utilite=[0.125, 0.375, 1.0, 1.0]
+  HMTC   demande=     3 niveaux=[5.0, 10.0, 15.0, 20.0] poids=5 utilite=[1.0, 1.0, 1.0, 1.0]
+  HDLLC  demande=    15 niveaux=[5.0, 10.0, 15.0, 20.0] poids=6 utilite=[0.1667, 0.3333, 1.0, 1.0]
+  XR     demande=    30 niveaux=[5.0, 15.0, 25.0, 35.0] poids=4 utilite=[0.0833, 0.25, 0.4167, 1.0]
+  ISAC   demande=     8 niveaux=[5.0, 10.0, 15.0, 20.0] poids=7 utilite=[0.3125, 1.0, 1.0, 1.0]
+
+Etat fondamental du QUBO = optimum exact ? False  (energies 2^20 calculees en 1.7 s)
+Base aleatoire (p=0) : P(optimum)=1.53e-05  P(faisable)=0.132
+QAOA p=1: 108 evaluations, 13 s, P(optimum)=4.54e-05 (x3.0 vs aleatoire), P(faisable)=0.665, meilleur tir utilite=35.0375 ratio=0.9813
+QAOA p=2: 240 evaluations, 57 s, P(optimum)=4.52e-05 (x3.0 vs aleatoire), P(faisable)=0.673, meilleur tir utilite=35.0375 ratio=0.9813
+QAOA p=3: 200 evaluations, 70 s, P(optimum)=4.68e-05 (x3.1 vs aleatoire), P(faisable)=0.791, meilleur tir utilite=35.0375 ratio=0.9813
+
+Exact   : utilite=35.7043 utilise=95.0 {'eMBB': 5.0, 'URLLC': 5.0, 'mMTC': 5.0, 'V2X': 25.0, 'HMTC': 5.0, 'HDLLC': 15.0, 'XR': 25.0, 'ISAC': 10.0} (0.06 s)
+Glouton : utilite=29.3709 utilise=100.0 {'eMBB': 5.0, 'URLLC': 20.0, 'mMTC': 5.0, 'V2X': 35.0, 'HMTC': 5.0, 'HDLLC': 5.0, 'XR': 5.0, 'ISAC': 20.0} (ratio 0.823)
+Glouton marginal : utilite=35.7043 utilise=95.0 {'eMBB': 5.0, 'URLLC': 5.0, 'mMTC': 5.0, 'V2X': 25.0, 'HMTC': 5.0, 'HDLLC': 15.0, 'XR': 25.0, 'ISAC': 10.0} (ratio 1.000)
+Aleatoire 2048 tirages : meilleure utilite faisable=35.0375 (ratio 0.981)
+Recuit  : utilite=34.0373 utilise=100.0 {'eMBB': 5.0, 'URLLC': 5.0, 'mMTC': 5.0, 'V2X': 25.0, 'HMTC': 5.0, 'HDLLC': 10.0, 'XR': 35.0, 'ISAC': 10.0} (ratio 0.953, 3.2 s)

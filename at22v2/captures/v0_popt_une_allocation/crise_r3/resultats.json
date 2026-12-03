@@ -1,0 +1,358 @@
+{
+ "seed": 3,
+ "scenario": "crise",
+ "demand": {
+  "eMBB": 200,
+  "XR": 30,
+  "HDLLC": 15,
+  "V2X": 20,
+  "URLLC": 2,
+  "ISAC": 8,
+  "HMTC": 3,
+  "mMTC": 0.5
+ },
+ "qubits": 20,
+ "penalty": 16.0,
+ "problem": {
+  "names": [
+   "eMBB",
+   "URLLC",
+   "mMTC",
+   "V2X",
+   "HMTC",
+   "HDLLC",
+   "XR",
+   "ISAC"
+  ],
+  "C": 20,
+  "slices": [
+   {
+    "name": "eMBB",
+    "demand": 200,
+    "lo": 1,
+    "st": 4,
+    "levels_mbps": [
+     5.0,
+     25.0,
+     45.0,
+     65.0
+    ],
+    "w": 3,
+    "u": [
+     0.0125,
+     0.0625,
+     0.1125,
+     0.1625
+    ]
+   },
+   {
+    "name": "URLLC",
+    "demand": 2,
+    "lo": 1,
+    "st": 1,
+    "levels_mbps": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ],
+    "w": 8,
+    "u": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "name": "mMTC",
+    "demand": 0.5,
+    "lo": 1,
+    "st": 1,
+    "levels_mbps": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ],
+    "w": 1,
+    "u": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "name": "V2X",
+    "demand": 20,
+    "lo": 1,
+    "st": 2,
+    "levels_mbps": [
+     5.0,
+     15.0,
+     25.0,
+     35.0
+    ],
+    "w": 7,
+    "u": [
+     0.125,
+     0.375,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "name": "HMTC",
+    "demand": 3,
+    "lo": 1,
+    "st": 1,
+    "levels_mbps": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ],
+    "w": 5,
+    "u": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "name": "HDLLC",
+    "demand": 15,
+    "lo": 1,
+    "st": 1,
+    "levels_mbps": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ],
+    "w": 6,
+    "u": [
+     0.1667,
+     0.3333,
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "XR",
+    "demand": 30,
+    "lo": 1,
+    "st": 2,
+    "levels_mbps": [
+     5.0,
+     15.0,
+     25.0,
+     35.0
+    ],
+    "w": 4,
+    "u": [
+     0.0833,
+     0.25,
+     0.4167,
+     1.0
+    ]
+   },
+   {
+    "name": "ISAC",
+    "demand": 8,
+    "lo": 1,
+    "st": 1,
+    "levels_mbps": [
+     5.0,
+     10.0,
+     15.0,
+     20.0
+    ],
+    "w": 7,
+    "u": [
+     0.3125,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ "exact": {
+  "alloc_mbps": {
+   "eMBB": 5.0,
+   "URLLC": 5.0,
+   "mMTC": 5.0,
+   "V2X": 25.0,
+   "HMTC": 5.0,
+   "HDLLC": 20.0,
+   "XR": 25.0,
+   "ISAC": 10.0
+  },
+  "used_mbps": 100.0,
+  "utility": 35.7043,
+  "feasible": true,
+  "time_s": 0.058
+ },
+ "greedy": {
+  "alloc_mbps": {
+   "eMBB": 5.0,
+   "URLLC": 20.0,
+   "mMTC": 5.0,
+   "V2X": 35.0,
+   "HMTC": 5.0,
+   "HDLLC": 5.0,
+   "XR": 5.0,
+   "ISAC": 20.0
+  },
+  "used_mbps": 100.0,
+  "utility": 29.3709,
+  "feasible": true,
+  "time_s": 0.0
+ },
+ "sa": {
+  "alloc_mbps": {
+   "eMBB": 5.0,
+   "URLLC": 5.0,
+   "mMTC": 5.0,
+   "V2X": 25.0,
+   "HMTC": 10.0,
+   "HDLLC": 20.0,
+   "XR": 5.0,
+   "ISAC": 20.0
+  },
+  "used_mbps": 95.0,
+  "utility": 34.3707,
+  "feasible": true,
+  "time_s": 3.12
+ },
+ "greedy_marginal": {
+  "alloc_mbps": {
+   "eMBB": 5.0,
+   "URLLC": 5.0,
+   "mMTC": 5.0,
+   "V2X": 25.0,
+   "HMTC": 5.0,
+   "HDLLC": 20.0,
+   "XR": 25.0,
+   "ISAC": 10.0
+  },
+  "used_mbps": 100.0,
+  "utility": 35.7043,
+  "feasible": true,
+  "time_s": 0.0
+ },
+ "random_2048": {
+  "alloc_mbps": {
+   "eMBB": 5.0,
+   "URLLC": 5.0,
+   "mMTC": 15.0,
+   "V2X": 25.0,
+   "HMTC": 5.0,
+   "HDLLC": 20.0,
+   "XR": 15.0,
+   "ISAC": 10.0
+  },
+  "used_mbps": 100.0,
+  "utility": 35.0375,
+  "feasible": true
+ },
+ "qaoa": {
+  "1": {
+   "angles": [
+    -1.4044,
+    0.5381
+   ],
+   "exp_energy_norm": 0.1267,
+   "evals": 139,
+   "time_s": 17.1,
+   "p_opt": 3.3294683817075565e-05,
+   "p_feasible": 0.6590474843978882,
+   "amplification_opt": 2.1820003986358643,
+   "best_sampled": {
+    "alloc_mbps": {
+     "eMBB": 5.0,
+     "URLLC": 5.0,
+     "mMTC": 10.0,
+     "V2X": 25.0,
+     "HMTC": 5.0,
+     "HDLLC": 20.0,
+     "XR": 15.0,
+     "ISAC": 10.0
+    },
+    "used_mbps": 95.0,
+    "utility": 35.0375,
+    "feasible": true
+   },
+   "approx_ratio": 0.9813
+  },
+  "2": {
+   "angles": [
+    -0.6092,
+    0.9529,
+    1.3848,
+    -0.5824
+   ],
+   "exp_energy_norm": 0.0668,
+   "evals": 259,
+   "time_s": 61.8,
+   "p_opt": 3.2962143450276926e-05,
+   "p_feasible": 0.7965432405471802,
+   "amplification_opt": 2.1602070331573486,
+   "best_sampled": {
+    "alloc_mbps": {
+     "eMBB": 5.0,
+     "URLLC": 5.0,
+     "mMTC": 5.0,
+     "V2X": 35.0,
+     "HMTC": 5.0,
+     "HDLLC": 20.0,
+     "XR": 5.0,
+     "ISAC": 10.0
+    },
+    "used_mbps": 90.0,
+    "utility": 34.3707,
+    "feasible": true
+   },
+   "approx_ratio": 0.9626
+  },
+  "3": {
+   "angles": [
+    -0.4936,
+    0.2712,
+    0.6592,
+    1.3814,
+    0.1706,
+    -0.6741
+   ],
+   "exp_energy_norm": 0.0723,
+   "evals": 173,
+   "time_s": 61.4,
+   "p_opt": 3.0505334507324733e-05,
+   "p_feasible": 0.7967671751976013,
+   "amplification_opt": 1.9991976022720337,
+   "best_sampled": {
+    "alloc_mbps": {
+     "eMBB": 5.0,
+     "URLLC": 10.0,
+     "mMTC": 5.0,
+     "V2X": 25.0,
+     "HMTC": 10.0,
+     "HDLLC": 20.0,
+     "XR": 15.0,
+     "ISAC": 10.0
+    },
+    "used_mbps": 100.0,
+    "utility": 35.0375,
+    "feasible": true
+   },
+   "approx_ratio": 0.9813
+  }
+ },
+ "random_baseline": {
+  "p_opt": 1.52587890625e-05,
+  "p_feasible": 0.131866455078125
+ }
+}

@@ -1,0 +1,7 @@
+Thu Dec  3 11:26:55 UTC 2026
+net.core.wmem_default = 16777216
+#kernel
+UdpSndbufErrors                 842500             0.0
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+UNCONN 0      0      172.31.38.166:2152      0.0.0.0:*    users:(("open5gs-upfd",pid=46230,fd=9))
+	 skmem:(r0,rb212992,t0,tb16777216,f4096,w0,o0,bl0,d0)

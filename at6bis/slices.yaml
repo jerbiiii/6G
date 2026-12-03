@@ -1,0 +1,18 @@
+# AT6-bis : catalogue des slices 6G (source unique pour coeur, UPF, UE, controleur, jumeau)
+# SST normalises 3GPP TS 23.501 5.15.2.2 : 1 eMBB, 2 URLLC, 3 MIoT, 4 V2X, 5 HMTC, 6 HDLLC (version a verifier)
+# SD differencie plusieurs slices d'un meme SST. 5QI : non-GBR (flux par defaut).
+# rate_mbps : capacite initiale allouee par le controleur (tc sur l'UPF, sens descendant).
+# lat_sla_ms : objectif de latence aller-retour UE->passerelle UPF utilise par controleur/jumeau.
+plmn: {mcc: "999", mnc: "70"}
+capacity_mbps: 100          # cellule radio emulee (HTB sur N3 de l UPF), sous la limite mesuree du simulateur (TCP 187-224 Mbit/s)
+slices:
+  - {id: 1, name: eMBB,  sst: 1,          dnn: internet, subnet: 10.45.0.0/16, gw: 10.45.0.1, dev: ogstun,  imsi: "999700000000001", fiveqi: 9,  arp: 8,  ambr_dl: 200, ambr_ul: 100, rate_mbps: 25,  lat_sla_ms: 20,  prio: 6}
+  - {id: 2, name: URLLC, sst: 2,          dnn: urllc,    subnet: 10.46.0.0/16, gw: 10.46.0.1, dev: ogstun2, imsi: "999700000000003", fiveqi: 69, arp: 1,  ambr_dl: 20,  ambr_ul: 20,  rate_mbps: 6,   lat_sla_ms: 5,   prio: 1}
+  - {id: 3, name: mMTC,  sst: 3,          dnn: mmtc,     subnet: 10.47.0.0/16, gw: 10.47.0.1, dev: ogstun3, imsi: "999700000000002", fiveqi: 8,  arp: 12, ambr_dl: 5,   ambr_ul: 5,   rate_mbps: 3,   lat_sla_ms: 100, prio: 8}
+  - {id: 4, name: V2X,   sst: 4,          dnn: v2x,      subnet: 10.48.0.0/16, gw: 10.48.0.1, dev: ogstun4, imsi: "999700000000004", fiveqi: 79, arp: 2,  ambr_dl: 30,  ambr_ul: 30,  rate_mbps: 8,   lat_sla_ms: 10,  prio: 2}
+  - {id: 5, name: HMTC,  sst: 5,          dnn: hmtc,     subnet: 10.49.0.0/16, gw: 10.49.0.1, dev: ogstun5, imsi: "999700000000005", fiveqi: 70, arp: 5,  ambr_dl: 50,  ambr_ul: 50,  rate_mbps: 8,   lat_sla_ms: 15,  prio: 4}
+  - {id: 6, name: HDLLC, sst: 6,          dnn: hdllc,    subnet: 10.50.0.0/16, gw: 10.50.0.1, dev: ogstun6, imsi: "999700000000006", fiveqi: 80, arp: 3,  ambr_dl: 150, ambr_ul: 80,  rate_mbps: 20,  lat_sla_ms: 10,  prio: 3}
+  - {id: 7, name: XR,    sst: 1, sd: "000002", dnn: xr,  subnet: 10.51.0.0/16, gw: 10.51.0.1, dev: ogstun7, imsi: "999700000000007", fiveqi: 7,  arp: 6,  ambr_dl: 150, ambr_ul: 50,  rate_mbps: 22,  lat_sla_ms: 15,  prio: 5}
+  - {id: 8, name: ISAC,  sst: 2, sd: "000002", dnn: isac, subnet: 10.52.0.0/16, gw: 10.52.0.1, dev: ogstun8, imsi: "999700000000008", fiveqi: 69, arp: 4,  ambr_dl: 30,  ambr_ul: 30,  rate_mbps: 8,   lat_sla_ms: 8,   prio: 2}
+# UE multi-slices (une UE, trois sessions PDU simultanees : eMBB + URLLC + V2X)
+multi_ue: {imsi: "999700000000009", slices: [1, 2, 4]}

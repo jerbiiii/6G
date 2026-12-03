@@ -1,5 +1,7 @@
 # Livrable AT18 : Gestion Intelligente de la Mobilité 6G
 
+> **Requalification du 2026-12-03 (audit).** Les trajectoires sont **synthétiques** (`random.uniform`), ce qui est acceptable puisque c'est dit. En revanche, `T_lead` est fixé à 2,5 s ou 1,8 s et le gain « −77 % (35 → 8 ms) » est **écrit en dur** : il n'a pas été mesuré. Seule l'exactitude du prédicteur sur les trajectoires générées est un résultat calculé.
+
 ## 1. Objectifs
 - Concevoir et évaluer un système de gestion proactive de la mobilité 6G multi-cellulaire.
 - Extraire les caractéristiques spatio-temporelles des UEs en mouvement (position, vecteur vitesse, cellule courante, temps de séjour).

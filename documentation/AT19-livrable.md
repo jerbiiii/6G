@@ -1,5 +1,7 @@
 # Atelier 19 (AT19) : Optimisation des ressources pour la mobilité 6G
 
+> **Requalification du 2026-12-03 (audit).** Statut corrigé : **À refaire, résultats non mesurés.** `at19_benchmark.py` tire les latences au hasard dans des plages choisies d'avance (`random.uniform(45,75)` pour le réactif, `random.uniform(12,22)` pour le prédictif). La comparaison « 84,95 → 17,92 ms » n'est donc **pas** une mesure. Une comparaison réactif/prédictif réelle reste à faire sur la cellule émulée de l'AT6-bis, avec le contrôleur `slice_controller.py`, en remplaçant l'EWMA par une prédiction.
+
 ## 1. Objectifs pédagogiques
 - Concevoir et implémenter un contrôleur d'adaptation proactive des ressources dans le réseau 6G.
 - Exploiter les prédictions de mobilité issues de l'AT18 (T_lead environ 2.46 s) pour anticiper les congestions de cellules cibles lors d'un afflux massif d'utilisateurs.

@@ -1,0 +1,85 @@
+# AT27 v2 - etat AVANT durcissement (2026-12-03T11:13:30Z)
+## vmran : NAS Security Mode (log UE UERANSIM)
+vm-ran
+[2026-12-03 10:24:44.351] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:42.864] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:43.865] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:44.875] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:45.885] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:46.897] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:47.914] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:48.927] [nas] [debug] Selected integrity[2] ciphering[0]
+[2026-12-03 10:24:49.938] [nas] [debug] Selected integrity[2] ciphering[0]
+## vmcp : SUCI vues par l'AMF (schema 0 = null : MSIN en clair)
+vm-cp
+suci-0-999-70-0000-0-0-0000000001
+suci-0-999-70-0000-0-0-0000000002
+suci-0-999-70-0000-0-0-0000000003
+suci-0-999-70-0000-0-0-0000000004
+suci-0-999-70-0000-0-0-0000000005
+suci-0-999-70-0000-0-0-0000000006
+suci-0-999-70-0000-0-0-0000000007
+suci-0-999-70-0000-0-0-0000000008
+suci-0-999-70-0000-0-0-0000000009
+## amf.yaml security
+  security:
+    integrity_order:
+    - NIA2
+    - NIA1
+    - NIA0
+    ciphering_order:
+    - NEA0
+    - NEA1
+    - NEA2
+  network_name:
+## droits des cles privees hnet
+-rw-r--r-- root:root /etc/open5gs/hnet/curve25519-1.key
+-rw-r--r-- root:root /etc/open5gs/hnet/curve25519-3.key
+-rw-r--r-- root:root /etc/open5gs/hnet/curve25519-5.key
+-rw-r--r-- root:root /etc/open5gs/hnet/secp256r1-2.key
+-rw-r--r-- root:root /etc/open5gs/hnet/secp256r1-4.key
+-rw-r--r-- root:root /etc/open5gs/hnet/secp256r1-6.key
+## cle publique hnet id 1 (derivee de curve25519-1.key)
+e421686f6fb2d70e3fa28d940494095686c3179fef53514667a6ed106b8a7d3d
+## vmran : config SUCI des UE
+/home/ubuntu/UERANSIM/config/slices/ue-embb.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-embb.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-hdllc.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-hdllc.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-hmtc.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-hmtc.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-isac.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-isac.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-mmtc.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-mmtc.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-multi.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-multi.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-urllc.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-urllc.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-v2x.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-v2x.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+/home/ubuntu/UERANSIM/config/slices/ue-xr.yaml:protectionScheme: 0
+/home/ubuntu/UERANSIM/config/slices/ue-xr.yaml:homeNetworkPublicKey: 5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650
+## 6g : MongoDB - ecoute et clients ; test de connexion depuis vmran
+LISTEN 0      4096      10.10.10.1:27017      0.0.0.0:*                                      
+LISTEN 0      4096    172.31.41.25:27017      0.0.0.0:*                                      
+LISTEN 0      4096       127.0.0.1:27017      0.0.0.0:*                                      
+      2 10.10.10.11
+     11 127.0.0.1
+      2 172.31.47.81
+table ip filter
+table ip nat
+table ip6 filter
+table ip6 nat
+table inet lxd
+vmran -> 6g:27017 CONNEXION OUVERTE (aucune ACL)
+## vmupf : filtrage N3/N4
+table ip mangle
+table ip nat
+table ip6 mangle
+table ip6 nat
+table ip6 filter
+table inet slice_iso
+table ip filter
+UNCONN 0      0              172.31.38.166:8805       0.0.0.0:*    users:(("open5gs-upfd",pid=6708,fd=8))     
+UNCONN 0      207360         172.31.38.166:2152       0.0.0.0:*    users:(("open5gs-upfd",pid=6708,fd=9))     

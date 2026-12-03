@@ -1,0 +1,12 @@
+[Unit]
+Description=6G AT27 capteur de securite et mitigation (sec_sensor)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/6g/sec_sensor.py
+ExecStopPost=-/usr/sbin/nft delete table inet sec6g
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

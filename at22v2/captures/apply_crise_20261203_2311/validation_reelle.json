@@ -1,0 +1,446 @@
+{
+ "exact": {
+  "name": "AT22 exact (crise)",
+  "ts": 1796339932.706399,
+  "duration": 30,
+  "cell": {
+   "mode": "sliced",
+   "capacity_mbps": 100.0,
+   "rates": {
+    "eMBB": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "URLLC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "mMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "V2X": {
+     "rate": 25.0,
+     "ceil": 25.0
+    },
+    "HMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "HDLLC": {
+     "rate": 20.0,
+     "ceil": 20.0
+    },
+    "XR": {
+     "rate": 25.0,
+     "ceil": 25.0
+    },
+    "ISAC": {
+     "rate": 10.0,
+     "ceil": 10.0
+    }
+   }
+  },
+  "loads": {
+   "eMBB": 200.0,
+   "URLLC": 2.0,
+   "mMTC": 0.5,
+   "V2X": 20.0,
+   "HMTC": 3.0,
+   "HDLLC": 15.0,
+   "XR": 30.0,
+   "ISAC": 8.0
+  },
+  "proto": {
+   "eMBB": "tcp",
+   "URLLC": "udp",
+   "mMTC": "udp",
+   "V2X": "udp",
+   "HMTC": "udp",
+   "HDLLC": "udp",
+   "XR": "udp",
+   "ISAC": "udp"
+  },
+  "per_slice": {
+   "eMBB": {
+    "pred_rtt_ms": 597.256,
+    "meas_rtt_ms": 586.985,
+    "err_rtt_pct": 1.7,
+    "pred_served_mbps": 4.774,
+    "meas_served_mbps": 5.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "URLLC": {
+    "pred_rtt_ms": 0.524,
+    "meas_rtt_ms": 0.374,
+    "err_rtt_pct": 40.0,
+    "pred_served_mbps": 2.0,
+    "meas_served_mbps": 2.15,
+    "err_served_pct": 6.9,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "mMTC": {
+    "pred_rtt_ms": 0.7,
+    "meas_rtt_ms": 0.426,
+    "err_rtt_pct": 64.5,
+    "pred_served_mbps": 0.5,
+    "meas_served_mbps": 0.54,
+    "err_served_pct": 7.6,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "V2X": {
+    "pred_rtt_ms": 0.941,
+    "meas_rtt_ms": 0.788,
+    "err_rtt_pct": 19.4,
+    "pred_served_mbps": 20.0,
+    "meas_served_mbps": 21.44,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HMTC": {
+    "pred_rtt_ms": 0.622,
+    "meas_rtt_ms": 0.376,
+    "err_rtt_pct": 65.4,
+    "pred_served_mbps": 3.0,
+    "meas_served_mbps": 3.22,
+    "err_served_pct": 6.8,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HDLLC": {
+    "pred_rtt_ms": 0.498,
+    "meas_rtt_ms": 0.68,
+    "err_rtt_pct": 26.7,
+    "pred_served_mbps": 15.0,
+    "meas_served_mbps": 16.08,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "XR": {
+    "pred_rtt_ms": 124.206,
+    "meas_rtt_ms": 122.993,
+    "err_rtt_pct": 1.0,
+    "pred_served_mbps": 23.872,
+    "meas_served_mbps": 25.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "ISAC": {
+    "pred_rtt_ms": 0.762,
+    "meas_rtt_ms": 0.464,
+    "err_rtt_pct": 64.3,
+    "pred_served_mbps": 8.0,
+    "meas_served_mbps": 8.58,
+    "err_served_pct": 6.8,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   }
+  },
+  "mape_rtt_pct": 35.4,
+  "mape_served_pct": 6.3,
+  "sla_decision_agreement_pct": 100.0
+ },
+ "glouton": {
+  "name": "AT22 glouton (crise)",
+  "ts": 1796339970.733794,
+  "duration": 30,
+  "cell": {
+   "mode": "sliced",
+   "capacity_mbps": 100.0,
+   "rates": {
+    "eMBB": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "URLLC": {
+     "rate": 20.0,
+     "ceil": 20.0
+    },
+    "mMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "V2X": {
+     "rate": 35.0,
+     "ceil": 35.0
+    },
+    "HMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "HDLLC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "XR": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "ISAC": {
+     "rate": 20.0,
+     "ceil": 20.0
+    }
+   }
+  },
+  "loads": {
+   "eMBB": 200.0,
+   "URLLC": 2.0,
+   "mMTC": 0.5,
+   "V2X": 20.0,
+   "HMTC": 3.0,
+   "HDLLC": 15.0,
+   "XR": 30.0,
+   "ISAC": 8.0
+  },
+  "proto": {
+   "eMBB": "tcp",
+   "URLLC": "udp",
+   "mMTC": "udp",
+   "V2X": "udp",
+   "HMTC": "udp",
+   "HDLLC": "udp",
+   "XR": "udp",
+   "ISAC": "udp"
+  },
+  "per_slice": {
+   "eMBB": {
+    "pred_rtt_ms": 602.51,
+    "meas_rtt_ms": 534.484,
+    "err_rtt_pct": 12.7,
+    "pred_served_mbps": 4.774,
+    "meas_served_mbps": 5.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "URLLC": {
+    "pred_rtt_ms": 0.419,
+    "meas_rtt_ms": 0.345,
+    "err_rtt_pct": 21.6,
+    "pred_served_mbps": 2.0,
+    "meas_served_mbps": 2.15,
+    "err_served_pct": 6.9,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "mMTC": {
+    "pred_rtt_ms": 0.42,
+    "meas_rtt_ms": 0.375,
+    "err_rtt_pct": 12.0,
+    "pred_served_mbps": 0.5,
+    "meas_served_mbps": 0.54,
+    "err_served_pct": 7.6,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "V2X": {
+    "pred_rtt_ms": 0.832,
+    "meas_rtt_ms": 0.586,
+    "err_rtt_pct": 41.9,
+    "pred_served_mbps": 20.0,
+    "meas_served_mbps": 21.44,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HMTC": {
+    "pred_rtt_ms": 0.612,
+    "meas_rtt_ms": 0.357,
+    "err_rtt_pct": 71.6,
+    "pred_served_mbps": 3.0,
+    "meas_served_mbps": 3.22,
+    "err_served_pct": 6.8,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HDLLC": {
+    "pred_rtt_ms": 617.605,
+    "meas_rtt_ms": 614.63,
+    "err_rtt_pct": 0.5,
+    "pred_served_mbps": 4.774,
+    "meas_served_mbps": 5.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "XR": {
+    "pred_rtt_ms": 618.03,
+    "meas_rtt_ms": 614.489,
+    "err_rtt_pct": 0.6,
+    "pred_served_mbps": 4.774,
+    "meas_served_mbps": 5.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "ISAC": {
+    "pred_rtt_ms": 0.402,
+    "meas_rtt_ms": 0.374,
+    "err_rtt_pct": 7.4,
+    "pred_served_mbps": 8.0,
+    "meas_served_mbps": 8.58,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   }
+  },
+  "mape_rtt_pct": 21.0,
+  "mape_served_pct": 6.0,
+  "sla_decision_agreement_pct": 100.0
+ },
+ "QAOA p=1": {
+  "name": "AT22 QAOA p=1 (crise)",
+  "ts": 1796340008.757751,
+  "duration": 30,
+  "cell": {
+   "mode": "sliced",
+   "capacity_mbps": 100.0,
+   "rates": {
+    "eMBB": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "URLLC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "mMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "V2X": {
+     "rate": 25.0,
+     "ceil": 25.0
+    },
+    "HMTC": {
+     "rate": 5.0,
+     "ceil": 5.0
+    },
+    "HDLLC": {
+     "rate": 20.0,
+     "ceil": 20.0
+    },
+    "XR": {
+     "rate": 15.0,
+     "ceil": 15.0
+    },
+    "ISAC": {
+     "rate": 10.0,
+     "ceil": 10.0
+    }
+   }
+  },
+  "loads": {
+   "eMBB": 200.0,
+   "URLLC": 2.0,
+   "mMTC": 0.5,
+   "V2X": 20.0,
+   "HMTC": 3.0,
+   "HDLLC": 15.0,
+   "XR": 30.0,
+   "ISAC": 8.0
+  },
+  "proto": {
+   "eMBB": "tcp",
+   "URLLC": "udp",
+   "mMTC": "udp",
+   "V2X": "udp",
+   "HMTC": "udp",
+   "HDLLC": "udp",
+   "XR": "udp",
+   "ISAC": "udp"
+  },
+  "per_slice": {
+   "eMBB": {
+    "pred_rtt_ms": 566.336,
+    "meas_rtt_ms": 585.652,
+    "err_rtt_pct": 3.3,
+    "pred_served_mbps": 4.774,
+    "meas_served_mbps": 5.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "URLLC": {
+    "pred_rtt_ms": 0.441,
+    "meas_rtt_ms": 0.364,
+    "err_rtt_pct": 21.2,
+    "pred_served_mbps": 2.0,
+    "meas_served_mbps": 2.15,
+    "err_served_pct": 6.9,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "mMTC": {
+    "pred_rtt_ms": 0.371,
+    "meas_rtt_ms": 0.394,
+    "err_rtt_pct": 5.8,
+    "pred_served_mbps": 0.5,
+    "meas_served_mbps": 0.54,
+    "err_served_pct": 7.6,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "V2X": {
+    "pred_rtt_ms": 0.94,
+    "meas_rtt_ms": 0.896,
+    "err_rtt_pct": 4.9,
+    "pred_served_mbps": 20.0,
+    "meas_served_mbps": 21.44,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HMTC": {
+    "pred_rtt_ms": 0.612,
+    "meas_rtt_ms": 0.362,
+    "err_rtt_pct": 68.9,
+    "pred_served_mbps": 3.0,
+    "meas_served_mbps": 3.22,
+    "err_served_pct": 6.8,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "HDLLC": {
+    "pred_rtt_ms": 0.661,
+    "meas_rtt_ms": 0.662,
+    "err_rtt_pct": 0.1,
+    "pred_served_mbps": 15.0,
+    "meas_served_mbps": 16.08,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   },
+   "XR": {
+    "pred_rtt_ms": 206.51,
+    "meas_rtt_ms": 204.764,
+    "err_rtt_pct": 0.9,
+    "pred_served_mbps": 14.323,
+    "meas_served_mbps": 15.0,
+    "err_served_pct": 4.5,
+    "pred_sla_ok": false,
+    "meas_sla_ok": false
+   },
+   "ISAC": {
+    "pred_rtt_ms": 0.692,
+    "meas_rtt_ms": 0.47,
+    "err_rtt_pct": 47.2,
+    "pred_served_mbps": 8.0,
+    "meas_served_mbps": 8.58,
+    "err_served_pct": 6.7,
+    "pred_sla_ok": true,
+    "meas_sla_ok": true
+   }
+  },
+  "mape_rtt_pct": 19.0,
+  "mape_served_pct": 6.3,
+  "sla_decision_agreement_pct": 100.0
+ }
+}

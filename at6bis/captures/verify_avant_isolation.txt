@@ -1,0 +1,14 @@
+date 2026-12-03T10:25:20.369134Z
+tun         ip          slice  sst/sd     perte% rtt_ms  isolation
+uesimtun0   10.50.0.2   HDLLC  6/-        0      0.955   KO (eMBB joignable)
+uesimtun1   10.49.0.2   HMTC   5/-        0      0.796   KO (eMBB joignable)
+uesimtun2   10.45.0.2   eMBB   1/-        0      0.883   KO (URLLC joignable)
+uesimtun3   10.52.0.2   ISAC   2/000002   0      0.8     KO (eMBB joignable)
+uesimtun4   10.47.0.2   mMTC   3/-        0      0.835   KO (eMBB joignable)
+uesimtun5   10.45.0.3   eMBB   1/-        0      0.754   KO (URLLC joignable)
+uesimtun6   10.46.0.2   URLLC  2/-        0      0.705   KO (eMBB joignable)
+uesimtun7   10.48.0.2   V2X    4/-        0      0.781   KO (eMBB joignable)
+uesimtun8   10.46.0.3   URLLC  2/-        0      0.852   KO (eMBB joignable)
+uesimtun9   10.48.0.3   V2X    4/-        0      0.737   KO (eMBB joignable)
+uesimtun10  10.51.0.2   XR     1/000002   0      0.937   KO (eMBB joignable)
+RESUME 0/11 sessions OK ; slices couvertes : 8/8

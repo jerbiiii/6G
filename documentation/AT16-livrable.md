@@ -1,5 +1,7 @@
 # AT16 : Communication V2X et réseaux 6G
 
+> **Requalification du 2026-12-03 (audit).** Les mesures ci-dessous (« V2I 0,047 ms, V2V 0,067 ms ») passent par une socket UDP sur **127.0.0.1**, sans UE ni réseau 5G, et la ligne V2V est **calculée** (latence V2I × 1,3) : **non représentatives**. **Mesure réelle de remplacement** : la slice **V2X** (SST 4, 10.48/16, SLA 10 ms) de l'AT6-bis, avec une sonde UE → UPF sur le vrai chemin N3 et une crise de charge sur la cellule partagée. p95 médian, 3 exécutions : sans slicing 103,3 ms (SLA violé) ; slicing statique 386 ms (V2X saturée à 8 Mbit/s, débit reçu 7,5/20 Mbit/s) ; slicing dynamique 0,6 ms, 20,0/20 Mbit/s reçus. Voir `AT6bis-livrable.md` et `at6bis/captures/campagne_20261203e`, `campagne_20261204f_dynamique_v2`. Le sidelink V2V (PC5) n'est **pas** émulé.
+
 ## 1. Objectif de l'atelier
 Étudier et évaluer les performances de communication véhiculaire (Vehicle-to-Everything - V2X) dans un contexte 6G. L'objectif est de mesurer les exigences d'ultra-faible latence (< 5-10 ms) et de haute fiabilité (PDR > 99%) sous deux scénarios représentatifs :
 - **V2I (Vehicle-to-Infrastructure)** : Échange télémétrique et alertes de signalisation entre véhicules et unités de bord de route (RSU - Roadside Unit) à vitesse urbaine (50 km/h).
