@@ -11,7 +11,7 @@ tout le GTP-U descendant (UDP 2152) sortant de l'interface N3 passe par une clas
 Le reste du trafic (SSH, k3s, PFCP) passe dans une classe non limitee.
 Telemetrie 1 s : debit offert par slice (compteurs de la tun), debit servi / rejets / file par classe, CPU, memoire.
 Generateur leger (trafgen.py) : emetteurs descendants DN->UE (POST /src) et puits UDP montants (port 7000+id).
-API (port 9100) : POST /src {proto,src,dst,dport,mbps,duration} | POST /src/stop | GET /state | GET /cell | POST /cell {"mode","capacity_mbps","rates":{slice:{"rate","ceil"}}}
+API (port 9100) : POST /src {proto,src,dst,dport,mbps,duration} | POST /src/rate {key,mbps} | POST /src/stop | GET /state | GET /cell | POST /cell {"mode","capacity_mbps","rates":{slice:{"rate","ceil"}}}
                   POST /alloc {slice: {"rate","ceil"} | Mbit/s} | GET /health
 """
 import json, os, re, subprocess, threading, time, yaml
@@ -237,6 +237,12 @@ class H(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             if self.path == "/src":
                 return self._send(200, src_start(body))
+            if self.path == "/src/rate":
+                f = SRC[body["key"]]
+                if not hasattr(f, "rate"):
+                    raise ValueError("debit modifiable seulement pour un emetteur UDP")
+                f.rate = float(body["mbps"])
+                return self._send(200, {"key": body["key"], "mbps": f.rate})
             if self.path == "/src/stop":
                 return self._send(200, src_stop(body.get("key", "all")))
             with LOCK:

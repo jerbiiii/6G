@@ -1,0 +1,24 @@
+mcc: '999'
+mnc: '70'
+nci: '0x000000020'
+idLength: 32
+tac: 1
+linkIp: 172.31.41.25
+ngapIp: 172.31.41.25
+gtpIp: 172.31.41.25
+amfConfigs:
+- address: 172.31.47.81
+  port: 38412
+slices:
+- sst: 1
+- sst: 2
+- sst: 3
+- sst: 4
+- sst: 5
+- sst: 6
+- sst: 1
+  sd: 2
+- sst: 2
+  sd: 2
+ignoreStreamIds: true
+cellAccessType: nr

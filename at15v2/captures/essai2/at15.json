@@ -1,0 +1,35 @@
+{
+ "cells": {
+  "0x10": "172.31.34.222",
+  "0x20": "172.31.41.25"
+ },
+ "supi": "imsi-999700000000010",
+ "transitions": [
+  {
+   "k": 1,
+   "de": "0x20",
+   "vers": "0x20",
+   "cm_final": "CM-CONNECTED",
+   "adresse_avant": "null",
+   "adresse_apres": "10.48.0.5",
+   "changement_cellule_s": null,
+   "session_active_s": null,
+   "interruption_ping_s": null,
+   "premiere_reponse_apres_coupure_s": null,
+   "pings_ok": 0
+  },
+  {
+   "k": 2,
+   "de": "0x20",
+   "vers": "0x20",
+   "cm_final": "CM-CONNECTED",
+   "adresse_avant": "10.48.0.5",
+   "adresse_apres": "10.48.0.5",
+   "changement_cellule_s": null,
+   "session_active_s": null,
+   "interruption_ping_s": null,
+   "premiere_reponse_apres_coupure_s": null,
+   "pings_ok": 0
+  }
+ ]
+}

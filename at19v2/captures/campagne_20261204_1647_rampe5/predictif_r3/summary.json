@@ -1,0 +1,80 @@
+{
+ "mode": "predictif",
+ "horizon_s": 3.0,
+ "rampe_s": 5.0,
+ "slices": {
+  "eMBB": {
+   "sla_ms": 20,
+   "n": 25,
+   "viol_pct": 100.0,
+   "p95_med_ms": 150.0,
+   "p95_max_ms": 169.0,
+   "rtt_moy_ms": 112.78,
+   "servi_moy_mbps": 31.91
+  },
+  "URLLC": {
+   "sla_ms": 5,
+   "n": 25,
+   "viol_pct": 0.0,
+   "p95_med_ms": 0.53,
+   "p95_max_ms": 0.6,
+   "rtt_moy_ms": 0.43,
+   "servi_moy_mbps": 2.15
+  },
+  "mMTC": {
+   "sla_ms": 100,
+   "n": 25,
+   "viol_pct": 0.0,
+   "p95_med_ms": 0.7,
+   "p95_max_ms": 0.9,
+   "rtt_moy_ms": 0.5,
+   "servi_moy_mbps": 0.54
+  },
+  "V2X": {
+   "sla_ms": 10,
+   "n": 25,
+   "viol_pct": 32.0,
+   "p95_med_ms": 0.76,
+   "p95_max_ms": 276.0,
+   "rtt_moy_ms": 29.48,
+   "servi_moy_mbps": 20.88
+  },
+  "HMTC": {
+   "sla_ms": 15,
+   "n": 25,
+   "viol_pct": 0.0,
+   "p95_med_ms": 0.56,
+   "p95_max_ms": 0.7,
+   "rtt_moy_ms": 0.42,
+   "servi_moy_mbps": 3.22
+  },
+  "HDLLC": {
+   "sla_ms": 10,
+   "n": 25,
+   "viol_pct": 0.0,
+   "p95_med_ms": 0.68,
+   "p95_max_ms": 1.0,
+   "rtt_moy_ms": 0.5,
+   "servi_moy_mbps": 10.72
+  },
+  "XR": {
+   "sla_ms": 15,
+   "n": 25,
+   "viol_pct": 32.0,
+   "p95_med_ms": 1.56,
+   "p95_max_ms": 207.0,
+   "rtt_moy_ms": 23.87,
+   "servi_moy_mbps": 27.29
+  },
+  "ISAC": {
+   "sla_ms": 8,
+   "n": 25,
+   "viol_pct": 0.0,
+   "p95_med_ms": 0.63,
+   "p95_max_ms": 0.7,
+   "rtt_moy_ms": 0.45,
+   "servi_moy_mbps": 3.22
+  }
+ },
+ "slices_sans_violation": 5
+}

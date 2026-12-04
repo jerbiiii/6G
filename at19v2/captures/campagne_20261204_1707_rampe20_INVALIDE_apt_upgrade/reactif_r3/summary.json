@@ -1,0 +1,81 @@
+{
+ "mode": "reactif",
+ "horizon_s": 3.0,
+ "rampe_s": 20.0,
+ "annonce": null,
+ "slices": {
+  "eMBB": {
+   "sla_ms": 20,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "URLLC": {
+   "sla_ms": 5,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "mMTC": {
+   "sla_ms": 100,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "V2X": {
+   "sla_ms": 10,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "HMTC": {
+   "sla_ms": 15,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "HDLLC": {
+   "sla_ms": 10,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "XR": {
+   "sla_ms": 15,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  },
+  "ISAC": {
+   "sla_ms": 8,
+   "n": 0,
+   "viol_pct": null,
+   "p95_med_ms": null,
+   "p95_max_ms": null,
+   "rtt_moy_ms": null,
+   "servi_moy_mbps": 0.0
+  }
+ },
+ "slices_sans_violation": 0
+}

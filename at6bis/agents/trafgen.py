@@ -23,6 +23,7 @@ class UdpSender(Flow):
     def __init__(self, src, dst, dport, mbps, duration, size=1200):
         super().__init__()
         self.args = (src, dst, dport, float(mbps), float(duration), int(size))
+        self.rate = float(mbps)   # modifiable a chaud (AT19 : rampe de charge sans couper le flux)
         threading.Thread(target=self.run, daemon=True).start()
 
     def run(self):
@@ -35,7 +36,8 @@ class UdpSender(Flow):
             sec_b, sec_t = 0, time.time()
             while not self.stop_ev.is_set() and time.time() < t_end:
                 now = time.time()
-                budget = min(budget + (now - last) * mbps * 1e6 / 8, mbps * 1e6 / 8 * 0.05)
+                mbps = self.rate
+                budget = min(budget + (now - last) * mbps * 1e6 / 8, max(size, mbps * 1e6 / 8 * 0.05))
                 last = now
                 while budget >= size:
                     try:

@@ -120,3 +120,36 @@
 - Action : sudo python3 ~/at17v2/at17_ntn.py ~/at17v2/captures 3 (netem sur GTP-U udp/2152 uniquement)
 - Resultat : OK - RTT eMBB 0,76-0,81 / 26,7-27,0 / 541,8-542,0 ms ; TCP 50 Mbit/s : 50 / 50 / 7,7-8,5 ; qdisc restauree (mq)
 - Fichier de preuve : at17v2/captures/at17_ntn.json
+
+## [2026-12-04 16:40 UTC] Redemarrage des VM (nouvelles IP publiques ip.txt)
+- Constat : 6g = 16.170.251.247 (ip.txt) ; services persistants actifs ; RAN absent
+- Action : ~/6g/start-ran-6g.sh start (vmran)
+- Resultat : OK - 11/11 sessions, 11/11 ping
+
+## [2026-12-04 16:44 UTC] AT19 v2 - debit modifiable a chaud
+- Action : trafgen.UdpSender.rate + POST /src/rate (agent UPF) ; sauvegardes /opt/6g/*.bak-at19 (vmupf, vmran)
+- Resultat : OK - agents actifs, rampe suivie (XR cible 30 -> offert 30,6 Mbit/s)
+
+## [2026-12-04 16:47-17:07 UTC] AT19 v2 - campagne reactif/predictif(Holt)/statique, rampes 20 s et 5 s, 3 executions
+- Resultat : OK - preuve at19v2/captures/campagne_20261204_1647_rampe20 et _rampe5
+
+## [2026-12-04 17:12 UTC] INCIDENT - mises a jour automatiques Ubuntu
+- Constat : apt-daily-upgrade (unattended-upgrades) sur vmcp 17:11-17:13 (libnghttp2, libssl, libicu...) -> SIGTERM SMF/AMF a 17:12:03 -> sessions PFCP supprimees, UPF "Send Error Indication" ; 6g : mongod relance 17:09 (bindIp verifie OK : 10.10.10.1, 127.0.0.1, 172.31.41.25)
+- Effet : campagne AT19 complementaire (reactif/mobilite) invalide a partir de mobilite_r2 (mesures vides) ; open5gs reste en 2.8.0
+- Action : RAN relance (11/11) ; prochain apt-daily-upgrade vmupf 17:33 attendu avant de remesurer
+- Non verifie : pourquoi needrestart relance les NF Open5GS (bibliotheque liee supposee)
+
+## [2026-12-04 17:12 UTC] AT15 v2 - preparation
+- Action : ACL N3 UPF n3_allowed + 172.31.41.25 (/etc/6g/security.yaml, sauvegarde .bak-at15) ; gNB B sur 6g (tmux gnb-b, ~/UERANSIM/config/at15/gnb-b.yaml, nci 0x20) ; abonne test 999700000000010 (copie V2X) ; UE test ~/UERANSIM/config/at15/ue-mob.yaml (gnbSearchList vmran + 6g)
+- Resultat : OK - AMF "Number of gNBs is now 2"
+
+## [2026-12-04 17:19-17:24 UTC] AT15 v2 - essais de coupure RLS : STOP (regle des deux echecs)
+- Essai 1 : port RLS None (ss sans -a) -> corrige
+- Essai 2 : socket CLI 127.0.0.1 bloquee au lieu de RLS -> aucun effet (UE reste sur 0x20) ; diagnostic : 2 sockets nr-ue (0.0.0.0 = RLS, 127.0.0.1 = CLI)
+- Essai 3 : drop en sortie -> nr-ue plante "sendto failed: Operation not permitted" ; table nft at15 restee (timeout) -> supprimee, verifie
+- Non verifie : comportement de UERANSIM sur perte de signal par drop en ENTREE seulement
+
+## [2026-12-04 17:36-17:52 UTC] AT19 v2 - campagne reactif / mobilite (refaite), rampes 20 s et 5 s, 3 executions
+- Action : MODES="reactif mobilite" ./run_at19.sh 3 (6g)
+- Resultat : OK - V2X/XR : mobilite 0 % de secondes hors SLA (p95 max <= 1,4 ms) dans les 6 executions ; reactif 6-10 % (rampe 20 s) et 33-36 % (rampe 5 s, p95 jusqu'a 239 ms) ; eMBB servi identique (31,3 vs 31,7 Mbit/s)
+- Fichier de preuve : at19v2/captures/campagne_20261204_1736_rampe20, _rampe5 ; livrable documentation/AT19-livrable.md §0

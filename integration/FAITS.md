@@ -54,3 +54,12 @@
 - vmran : tcp_rmem max 33554432, tcp_wmem max 4194304, rmem_max 4194304 (`sysctl`, 2026-12-03)
 - vmupf : cellule emulee en mode `none` hors experiences (agent UPF /state, champ cell.mode)
 - AT28 : allocation QUBO de crise = eMBB 5, URLLC 5, mMTC 5, V2X 25, HMTC 5, HDLLC 25, XR 20, ISAC 10 Mbit/s (resume.md des 4 executions)
+
+## AT19 v2 / AT15 v2 (2026-12-04)
+- Agent UPF : POST /src/rate {key: "<ip UE>:<6000+id>", mbps} modifie le debit d'un emetteur UDP a chaud (agent_upf.py, trafgen.py ; sauvegardes .bak-at19)
+- nr-ue (UERANSIM v3.3.0) ouvre 2 sockets UDP : RLS sur 0.0.0.0:<port aleatoire>, CLI sur 127.0.0.1 (`ss -uanpH`, 2026-12-04)
+- nr-cli UE : commandes info, status, timers, rls-state, coverage, ps-establish, ps-list, ps-release(-all), deregister ; gNB : info, status, amf-list, amf-info, ue-list, ue-count, ue-release : aucune commande de handover (`nr-cli -e commands`)
+- Un drop nft en SORTIE sur la socket RLS fait planter nr-ue ("sendto failed: Operation not permitted")
+- gNB B AT15 : 6g, ~/UERANSIM/config/at15/gnb-b.yaml, nci 0x20, tmux gnb-b ; AMF "Number of gNBs is now 2"
+- UPF security.yaml : n3_allowed = [172.31.34.222, 172.31.41.25] depuis 2026-12-04 17:12 (sauvegarde .bak-at15)
+- Mises a jour automatiques Ubuntu actives sur les VM (apt-daily-upgrade.timer) : relancent les NF Open5GS (vmcp 17:12, vmupf 17:34 le 2026-12-04) ; prochain vmran 2026-12-05 06:02
