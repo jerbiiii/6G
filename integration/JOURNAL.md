@@ -159,3 +159,23 @@
 - Resultat : OK - 6/6 transitions, IP conservee, interruption ping 1,77-4,44 s ; decomposition RLF 1,59-2,00 s / re-selection 0,13-2,50 s / Service Request 4-6 ms ; AMF "Service request" aux memes instants
 - Procedure UERANSIM : Radio link failure -> CM-IDLE -> re-selection -> Service Request (pas de handover N2/Xn)
 - Fichier de preuve : at15v2/captures/tentative_finale, tentative_finale_r2, decomposition.md, amf_service_request.txt
+
+## [2026-12-04 18:30] AT16 v2 - campagne V2X
+- Constat : V2V direct entre 2 UE de vmran livré localement par le noyau (0,029 ms), invalide.
+- Action : serveur V2X sur vmupf (tmux v2x-server, 10.48.0.1:9500/9502), `at16v2/at16_v2x.py` 4 scénarios x 3.
+- Résultat : OK, nominal p50 0,47 ms ; crise dynamique p50 0,53 ms, 100 % livrés. Incident : test MapeK pendant r2 crise_dynamique (~1 s).
+- Fichier de preuve : at16v2/captures/campagne_20261204_1833/
+
+## [2026-12-04 18:40] AT18 v2 - prédicteur + cellule réelle
+- Action : `at18v2/predicteur.py eval` (200 convois) puis `run_at18.sh` (réactif / at18 / oracle, 3 convois).
+- Résultat : OK, V2X/XR hors SLA : réactif 21-33 %, at18 0 %, oracle 0 %.
+- Fichier de preuve : at18v2/captures/evaluation/, at18v2/captures/campagne_20261204_1840/
+
+## [2026-12-04 19:25] AT26 v2 - boucle MAPE-K mesurée
+- Action : `run_at26.sh` (statique / réactif / mapek x 3, scénario AT6-bis), `mapek.py analyse`.
+- Résultat : OK, SLA tenus en crise 4/4/4, 7/7/7, 7/7/7 ; cycle MAPE-K médian ~31 ms ; 11-12 plans rejetés par le jumeau sur 44-45.
+- Fichier de preuve : at26v2/captures/campagne_20261204_1849/synthese.md
+
+## [2026-12-04 19:35] AT28 v2 - préparation
+- Action : `at26v2/mapek.py` : step(t, extra) (annonce de demande, rétro-compatible, sauvegarde mapek.py.bak-at28) ; `at28v2/demo_finale.py` (6g) et `vmran_actions.py` (6g + vmran ~/at28v2) déployés, syntaxe vérifiée.
+- Résultat : non exécuté (arrêt des VM demandé). Avant exécution : relancer gNB B sur 6g (tmux gnb-b), vérifier v2x-server sur vmupf.

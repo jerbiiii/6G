@@ -1,0 +1,124 @@
+{
+ "mode": "mapek",
+ "phases": {
+  "nominal": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 57.8,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.56,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.61,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.48,
+     "viol_pct": 0.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.51,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.53,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 0.54,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.6,
+     "viol_pct": 0.0
+    }
+   }
+  },
+  "crise": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 214.0,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.61,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.66,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.6,
+     "viol_pct": 0.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.51,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.54,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 3.52,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.55,
+     "viol_pct": 0.0
+    }
+   }
+  },
+  "retour": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 57.4,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.6,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.57,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.51,
+     "viol_pct": 0.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.54,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.54,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 0.6,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    }
+   }
+  }
+ },
+ "mapek": {
+  "cycles": 45,
+  "cycle_ms_med": 30.3,
+  "cycle_ms_max": 50.8,
+  "actions_appliquees": 32,
+  "plans_rejetes": 12,
+  "erreurs": 0
+ }
+}

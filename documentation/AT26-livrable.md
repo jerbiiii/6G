@@ -1,6 +1,70 @@
 # AT26 — Optimisation dynamique et réseau AI-native (Closed-Loop MAPE-K / OODA)
 
-> **Requalification du 2026-12-03 (audit).** Dans `closed_loop_ai.py`, la latence est **calculée par une formule** et non mesurée, et `tc` agit sur une interface `dummy` sans trafic : les gains « +93,6 % » sont ceux d'une **simulation**. **Boucle fermée réelle de remplacement** : le contrôleur dynamique de l'AT6-bis (télémétrie réelle des agents à 1 s, puis allocation, puis HTB sur la cellule de l'UPF). En crise, avec 3 exécutions : 7/8 slices sous leur SLA (p95 médian) contre 4/8 en statique et 0/8 sans slicing, avec 2 à 3 s de réaction. Voir `AT6bis-livrable.md`. La démonstration intégrée (jumeau, QUBO, sécurité) est décrite dans `AT28-livrable.md`.
+> **Statut corrigé : la v1 ci-dessous est remplacée par la v2 mesurée (section 0).** **Requalification du 2026-12-03 (audit).** Dans `closed_loop_ai.py`, la latence est **calculée par une formule** et non mesurée, et `tc` agit sur une interface `dummy` sans trafic : les gains « +93,6 % » sont ceux d'une **simulation**. **Boucle fermée réelle de remplacement** : le contrôleur dynamique de l'AT6-bis (télémétrie réelle des agents à 1 s, puis allocation, puis HTB sur la cellule de l'UPF). En crise, avec 3 exécutions : 7/8 slices sous leur SLA (p95 médian) contre 4/8 en statique et 0/8 sans slicing, avec 2 à 3 s de réaction. Voir `AT6bis-livrable.md`. La démonstration intégrée (jumeau, QUBO, sécurité) est décrite dans `AT28-livrable.md`.
+
+## 0. Version 2 (2026-12-04) : boucle MAPE-K mesurée sur la plateforme réelle, avec le jumeau numérique
+
+**Statut v2 :** Terminé (preuve : `at26v2/captures/campagne_20261204_1849/`, `synthese.md`)
+
+### Architecture (`at26v2/mapek.py`, `run_at26.sh`)
+Cycle de 2 s, exécuté sur 6g, sur le vrai trafic des 8 slices (UE de vmran → gNB → N3 → UPF de vmupf, cellule HTB de 100 Mbit/s sur le N3) :
+- **M (Monitor)** : état mesuré par le jumeau numérique AT20 v2 (`GET /api/state` : débit offert, RTT p95 par slice, allocation en place).
+- **A (Analyze)** : la demande est une moyenne glissante (EWMA) du débit offert, majorée de 10 %. Le jumeau prédit les violations de SLA de l'allocation **en place** (`POST /api/whatif`). La boucle n'agit que si une violation est prédite ou mesurée.
+- **P (Plan)** : allocation par le glouton à utilité marginale de l'AT22 v2. L'utilité vient du modèle calibré du jumeau (rate = allocation, ceil = capacité).
+- **Vérification** : le jumeau prédit les violations du **plan**. Le plan n'est appliqué que s'il en prévoit moins (« action sûre »). Sinon il est rejeté.
+- **E (Execute)** : `POST /alloc` vers l'agent UPF (HTB réel). **K (Knowledge)** : calibration en ligne du jumeau et journal des décisions (`decisions.json`).
+
+Comparaison sur le scénario AT6-bis (nominal → crise eMBB à 200 Mbit/s → retour, 30 s par phase), 3 exécutions par mode :
+- **statique** : slicing fixe, sans emprunt ;
+- **réactif** : contrôleur AT6-bis v2, boucle de 1 s sur la mesure ;
+- **mapek** : la boucle décrite ci-dessus.
+
+### Résultats (mesurés, `synthese.md`)
+
+| Phase | statique : SLA tenus (r1/r2/r3) | réactif | MAPE-K |
+|---|---|---|---|
+| nominal | 7/7/7 | 7/7/7 | 7/7/7 |
+| crise | **4/4/4** | 7/7/7 | 7/7/7 |
+| retour | 7/7/7 | 7/7/7 | 7/7/7 |
+
+(Sur 8 slices. eMBB demande 200 Mbit/s sur 100 : elle est hors SLA dans tous les modes, de façon assumée.)
+
+| Slice (SLA), crise | statique : p95 médian (ms) r1 / r2 / r3 | réactif | MAPE-K |
+|---|---|---|---|
+| V2X (10 ms) | 386 / 386 / 386 | 0,60 / 0,58 / 0,59 | 0,80 / 0,60 / 0,67 |
+| XR (15 ms) | 141 / 141 / 140 | 1,01 / 1,02 / 0,84 | 3,38 / 3,52 / 3,31 |
+| ISAC (8 ms) | 385 / 386 / 385 | 0,62 / 0,57 / 0,61 | 0,60 / 0,55 / 0,52 |
+| HDLLC (10 ms) | 1,22 / 1,14 / 1,30 | 0,64 / 0,55 / 0,60 | 0,60 / 0,54 / 0,63 |
+| URLLC (5 ms) | 0,61 / 0,55 / 0,48 | 0,55 / 0,56 / 0,60 | 0,57 / 0,61 / 0,62 |
+
+Pourcentage des secondes de crise hors SLA, par slice (hors eMBB et hors 5 premières secondes de la phase) :
+
+| Mode | r1 | r2 | r3 |
+|---|---|---|---|
+| statique | V2X, XR, ISAC : 100 % | idem | idem |
+| réactif | mMTC 20, V2X 8, HMTC 12, HDLLC 8, XR 8, ISAC 8 | V2X 8, HMTC 12, HDLLC 8, XR 8, ISAC 8 | mMTC 20, V2X 8, HMTC 8, HDLLC 8, XR 8, ISAC 8 |
+| **MAPE-K** | **XR 4** | **aucune** | **aucune** |
+
+Boucle MAPE-K (par exécution) :
+- 45 cycles ;
+- cycle médian 31,0 / 30,3 / 30,5 ms, max 56 ms ;
+- actions appliquées 32 / 32 / 33, plans rejetés par le jumeau 12 / 12 / 11, 0 erreur ;
+- temps médians par étape : M 1,1 ms, A 1,0 ms, P 9,4 à 9,7 ms, E 19,3 ms.
+
+### Analyse
+- *Mesuré :* les deux boucles fermées tiennent les 7 SLA atteignables en crise. Le slicing statique en perd 3 (V2X, XR, ISAC à environ 385 ms : files pleines).
+- *Mesuré :* la boucle MAPE-K produit **beaucoup moins de secondes transitoires hors SLA** que le contrôleur réactif. Sur 3 exécutions : 1 slice touchée 4 % du temps, contre 5 à 6 slices touchées 8 à 20 % du temps.
+- *Déduit :* le réactif corrige après avoir constaté la file. MAPE-K demande au jumeau si l'allocation en place va violer un SLA pour la demande lissée, et agit avant la saturation.
+- *Mesuré :* le prix est un p95 plus élevé pour XR en régime établi (environ 3,4 ms contre 1 ms), toujours dans son SLA (15 ms). Le glouton alloue au plus juste là où le réactif laisse 15 % de marge.
+- *Mesuré :* le jumeau **rejette environ un plan sur quatre** (11 à 12 sur 44 à 45 cycles), parce qu'il ne prévoit aucune amélioration. Il agit donc réellement comme garde-fou, et ne valide pas tout automatiquement.
+- *Mesuré :* un cycle complet dure environ 31 ms, dont 19 ms pour l'actionnement HTB (appel HTTP + `tc`). C'est compatible avec une boucle « near-RT » (10 ms à 1 s, ordre de grandeur O-RAN, **à vérifier** avant citation), mais pas avec une boucle temps réel inférieure à 10 ms.
+
+### Limites v2
+- Un seul scénario (AT6-bis). La période de 2 s a été choisie, pas optimisée. Il n'y a pas eu d'exécution avec un jumeau volontairement faux pour tester le garde-fou.
+- « AI-native » au sens d'une boucle autonome **modèle + optimiseur + vérification**. Le modèle du jumeau est calibré, pas appris par apprentissage profond.
+- Les fichiers v1 (`closed_loop_ai.py`, interface `dummy`, latence calculée) restent présentés ci-dessous à titre historique. Leurs chiffres ne sont pas mesurés (voir la bannière).
+
+---
 
 **Date** : 19/11/2026  
 **Atelier** : AT26  

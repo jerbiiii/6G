@@ -1,0 +1,39 @@
+{
+ "mode": "oracle",
+ "seed": 1,
+ "slices": {
+  "eMBB": {
+   "viol_pct": 100.0,
+   "p95_max_ms": 142.0
+  },
+  "URLLC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.7
+  },
+  "mMTC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.7
+  },
+  "V2X": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.7
+  },
+  "HMTC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.0
+  },
+  "HDLLC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.7
+  },
+  "XR": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.0
+  },
+  "ISAC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.1
+  }
+ },
+ "slices_sans_violation": 7
+}

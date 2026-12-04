@@ -1,0 +1,39 @@
+{
+ "mode": "reactif",
+ "seed": 1,
+ "slices": {
+  "eMBB": {
+   "viol_pct": 100.0,
+   "p95_max_ms": 144.0
+  },
+  "URLLC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.2
+  },
+  "mMTC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.1
+  },
+  "V2X": {
+   "viol_pct": 33.3,
+   "p95_max_ms": 57.5
+  },
+  "HMTC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.6
+  },
+  "HDLLC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 0.8
+  },
+  "XR": {
+   "viol_pct": 33.3,
+   "p95_max_ms": 118.0
+  },
+  "ISAC": {
+   "viol_pct": 0.0,
+   "p95_max_ms": 1.0
+  }
+ },
+ "slices_sans_violation": 5
+}
