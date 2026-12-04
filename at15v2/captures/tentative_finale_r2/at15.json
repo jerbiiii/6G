@@ -1,0 +1,51 @@
+{
+ "cells": {
+  "0x10": "172.31.34.222",
+  "0x20": "172.31.41.25"
+ },
+ "supi": "imsi-999700000000010",
+ "transitions": [
+  {
+   "k": 1,
+   "de": "0x20",
+   "vers": "0x10",
+   "cm_final": "CM-CONNECTED",
+   "adresse_avant": "10.48.0.12",
+   "adresse_apres": "10.48.0.12",
+   "changement_cellule_s": 3.27,
+   "session_active_s": 3.29,
+   "interruption_ping_s": 3.084,
+   "premiere_reponse_apres_coupure_s": 3.092,
+   "pings_ok": 653,
+   "nr_ue_vivant": true
+  },
+  {
+   "k": 2,
+   "de": "0x10",
+   "vers": "0x20",
+   "cm_final": "CM-CONNECTED",
+   "adresse_avant": "10.48.0.12",
+   "adresse_apres": "10.48.0.12",
+   "changement_cellule_s": 1.77,
+   "session_active_s": 1.78,
+   "interruption_ping_s": 1.77,
+   "premiere_reponse_apres_coupure_s": 1.781,
+   "pings_ok": 643,
+   "nr_ue_vivant": true
+  },
+  {
+   "k": 3,
+   "de": "0x20",
+   "vers": "0x10",
+   "cm_final": "CM-CONNECTED",
+   "adresse_avant": "10.48.0.12",
+   "adresse_apres": "10.48.0.12",
+   "changement_cellule_s": 4.56,
+   "session_active_s": 4.57,
+   "interruption_ping_s": 4.435,
+   "premiere_reponse_apres_coupure_s": 4.447,
+   "pings_ok": 649,
+   "nr_ue_vivant": true
+  }
+ ]
+}

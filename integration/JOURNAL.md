@@ -153,3 +153,9 @@
 - Action : MODES="reactif mobilite" ./run_at19.sh 3 (6g)
 - Resultat : OK - V2X/XR : mobilite 0 % de secondes hors SLA (p95 max <= 1,4 ms) dans les 6 executions ; reactif 6-10 % (rampe 20 s) et 33-36 % (rampe 5 s, p95 jusqu'a 239 ms) ; eMBB servi identique (31,3 vs 31,7 Mbit/s)
 - Fichier de preuve : at19v2/captures/campagne_20261204_1736_rampe20, _rampe5 ; livrable documentation/AT19-livrable.md §0
+
+## [2026-12-04 18:14-18:22 UTC] AT15 v2 - tentative finale (demandee par l'utilisateur)
+- Action : coupure RLS en ENTREE seulement ; sudo timeout -s INT 330 python3 ~/at15v2/at15_mobilite.py <dossier> 3 0x20=172.31.41.25 (2 executions)
+- Resultat : OK - 6/6 transitions, IP conservee, interruption ping 1,77-4,44 s ; decomposition RLF 1,59-2,00 s / re-selection 0,13-2,50 s / Service Request 4-6 ms ; AMF "Service request" aux memes instants
+- Procedure UERANSIM : Radio link failure -> CM-IDLE -> re-selection -> Service Request (pas de handover N2/Xn)
+- Fichier de preuve : at15v2/captures/tentative_finale, tentative_finale_r2, decomposition.md, amf_service_request.txt

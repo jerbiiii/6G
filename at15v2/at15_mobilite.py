@@ -45,7 +45,7 @@ def serving():
             if blk.startswith(f"[{cur.group(1)}]:"):
                 m = re.search(r"nr-cell-id: ([0-9a-fA-F]+)", blk)
                 nci = int(m.group(1), 16) if m else None
-    ad = re.search(r"address: (\S+)", cli("ps-list"))
+    ad = re.search(r"address: (\d+\.\d+\.\d+\.\d+)", cli("ps-list"))   # pas "null" avant la session
     return nci, (cm.group(1) if cm else None), (ad.group(1) if ad else None)
 
 def rls_port(pid):
@@ -55,11 +55,11 @@ def rls_port(pid):
     return None
 
 def block(port, ip):
+    """Coupure en ENTREE seulement : l'UE ne recoit plus rien du gNB servant (perte de signal).
+    Un drop en sortie fait echouer sendto et planter nr-ue (essai 3 du 2026-12-04)."""
     sh("nft delete table inet at15")
     sh("nft add table inet at15", True)
-    sh("nft add chain inet at15 o '{ type filter hook output priority 0; }'", True)
     sh("nft add chain inet at15 i '{ type filter hook input priority 0; }'", True)
-    sh(f"nft add rule inet at15 o ip daddr {ip} udp sport {port} udp dport 4997 counter drop", True)
     sh(f"nft add rule inet at15 i ip saddr {ip} udp sport 4997 udp dport {port} counter drop", True)
 
 def unblock():
@@ -112,20 +112,21 @@ def main():
                         break
                     prev = t
             nci1, cm1, addr1 = serving()
+            vivant = ue.poll() is None
             rec = {"k": k, "de": hex(nci0), "vers": hex(nci1) if nci1 else None, "cm_final": cm1,
                    "adresse_avant": addr0, "adresse_apres": addr1,
                    "changement_cellule_s": round(t_cell - t_cut, 2) if t_cell else None,
                    "session_active_s": round(t_sess - t_cut, 2) if t_sess else None,
                    "interruption_ping_s": round(gap[1] - gap[0], 3) if gap else None,
                    "premiere_reponse_apres_coupure_s": round(gap[1] - t_cut, 3) if gap else None,
-                   "pings_ok": len(ts)}
+                   "pings_ok": len(ts), "nr_ue_vivant": vivant}
             res["transitions"].append(rec)
             log(json.dumps(rec))
             open(os.path.join(OUT, f"ping_T{k}.txt"), "w").write(out)
             unblock()           # l'ancienne cellule redevient visible (l'UE y reviendra a la transition suivante)
             time.sleep(6)
-            if not nci1:
-                log("UE sans cellule apres la transition : arret")
+            if not nci1 or not vivant:
+                log("UE sans cellule ou nr-ue arrete apres la transition : arret")
                 break
     finally:
         unblock()

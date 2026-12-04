@@ -63,3 +63,4 @@
 - gNB B AT15 : 6g, ~/UERANSIM/config/at15/gnb-b.yaml, nci 0x20, tmux gnb-b ; AMF "Number of gNBs is now 2"
 - UPF security.yaml : n3_allowed = [172.31.34.222, 172.31.41.25] depuis 2026-12-04 17:12 (sauvegarde .bak-at15)
 - Mises a jour automatiques Ubuntu actives sur les VM (apt-daily-upgrade.timer) : relancent les NF Open5GS (vmcp 17:12, vmupf 17:34 le 2026-12-04) ; prochain vmran 2026-12-05 06:02
+- UERANSIM v3.3.0 : sur perte de signal RLS (drop en entree), l'UE fait Radio link failure -> CM-IDLE -> re-selection de cellule -> Service Request ; session PDU et IP conservees (at15v2/captures, 2026-12-04)
