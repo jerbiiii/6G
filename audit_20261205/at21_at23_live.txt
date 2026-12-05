@@ -1,0 +1,21 @@
+2026-12-05T15:14:52+00:00
+## AT21 /health
+{"blocks":164,"status":"ok"}
+
+## AT21 /validate
+{"checked_at":"2026-12-05T15:14:52.098431+00:00","errors":[],"total_blocks":164,"valid":true}
+
+## AT23 /health
+{"backend":"ollama/tinyllama","model":"tinyllama","ollama_available":true,"ollama_url":"http://127.0.0.1:11434","timestamp":"2026-12-05T15:14:52.118589Z"}
+
+## AT23 dashboard
+404
+## AT21 test d alteration (copie dans /tmp)
+avant : {'valid': True, 'total_blocks': 164, 'errors': [], 'checked_at': '2026-12-05T15:15:14.194988+00:00'}
+apres alteration du bloc 10 : {'valid': True, 'total_blocks': 164, 'errors': [], 'checked_at': '2026-12-05T15:15:14.198656+00:00'}
+## AT23 /dashboard HTTP 200
+## AT21 test d alteration v2 (copie, BLOCKCHAIN_FILE=/tmp/audit_at21/data/blockchain.json)
+avant : {'valid': True, 'total_blocks': 164, 'errors': [], 'checked_at': '2026-12-05T15:15:25.972093+00:00'}
+apres alteration du bloc 10 : valid=False, erreurs=['Bloc 10: hash altéré (tamper détecté)']
+{"checked_at":"2026-12-05T15:15:25.985141+00:00","errors":[],"total_blocks":164,"valid":true}
+NB : le premier test d alteration ci-dessus est invalide (le module chargeait le vrai fichier par chemin absolu) ; seul le test v2 compte.

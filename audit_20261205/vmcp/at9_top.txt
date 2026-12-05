@@ -1,0 +1,4 @@
+NAME                                 CPU(cores)   MEMORY(bytes)   
+cnf-core-service-6cb9977596-z4njw    1m           11Mi            
+cnf-ran-generator-5755f5f9d8-q59gl   0m           8Mi             
+cnf-upf-service-86b87f6c84-ffdmt     0m           7Mi             

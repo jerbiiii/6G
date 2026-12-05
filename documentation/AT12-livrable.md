@@ -36,3 +36,19 @@
 ## 6. Limites constatées et incidents résolus
 - **Incident environnement :** Le conteneur Alpine de base n'embarquait pas `scikit-learn` / `gfortran`. Solution : implémentation native vectorisée kNN en Python pur dans le ConfigMap K8s, garantissant un démarrage instantané (< 5 s) et une consommation mémoire ultra-faible (< 25 Mo).
 - **Emplacement des mesures :** Les mesures exécutées depuis la VM de management (`6G-team`) donnaient un RTT identique (~7 ms) car équidistante des deux nœuds. Les mesures ont été reconduites directement depuis `vm-ran` pour refléter la topologie réelle UE → Edge.
+
+
+## Audit du 05/12/2026 : remesure depuis une UE réelle
+
+- **Protocole :** UE eMBB `uesimtun5` (10.45.0.2), découverte par le sous-réseau de la slice. 3 exécutions ; chacune comprend 5 requêtes de chauffe, puis 50 `POST /predict` par niveau, en alternance Edge (NodePort 30120, nœud vm-ran) / Cloud (30121, nœud vm-cp). Référence : les mêmes requêtes depuis l'hôte vmran. 0 erreur. Script et sortie : `audit_20261205/vmran/at12_mesure.{py,json,txt}`.
+- **Mesuré (p50 / moyenne en ms, exécutions 1 ; 2 ; 3) :**
+
+| Client | Edge (vm-ran) | Cloud (vm-cp) |
+|---|---|---|
+| UE (chemin 5G) | 2,078 / 2,143 ; 1,952 / 2,044 ; 2,056 / 2,118 | 2,268 / 3,039 ; 2,087 / 3,079 ; 2,064 / 2,916 |
+| Hôte vmran | 1,078 / 1,117 ; 1,047 / 1,367 ; 1,074 / 1,129 | 1,332 / 3,824 ; 1,226 / 3,010 ; 1,234 / 3,725 |
+
+- **Analyse :**
+  - L'Edge reste le plus rapide, aussi depuis l'UE (écart des p50 de 0,01 à 0,19 ms ; écart des moyennes d'environ 0,9 ms, tiré par les queues côté Cloud).
+  - Le temps d'inférence moyen est de 0,56 à 0,63 ms à l'Edge et de 0,96 à 1,10 ms au Cloud (vm-cp plus chargée).
+  - Les valeurs absolues de la v1 (6,15 / 6,65 ms, mesurées à la milliseconde entière) ne se reproduisent pas : les RTT sont environ 3 fois plus bas aujourd'hui. Le pourcentage de gain de la v1 n'est donc pas à reprendre tel quel.

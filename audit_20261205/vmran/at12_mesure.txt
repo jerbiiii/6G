@@ -1,0 +1,4 @@
+run 1 {'depuis_UE': {'Edge (vm-ran)': (2.078, 2.143, 0.626, 0), 'Cloud (vm-cp)': (2.268, 3.039, 1.102, 0)}, 'depuis_hote': {'Edge (vm-ran)': (1.078, 1.117, 0.569, 0), 'Cloud (vm-cp)': (1.332, 3.824, 1.739, 0)}}
+run 2 {'depuis_UE': {'Edge (vm-ran)': (1.952, 2.044, 0.555, 0), 'Cloud (vm-cp)': (2.087, 3.079, 0.968, 0)}, 'depuis_hote': {'Edge (vm-ran)': (1.047, 1.367, 0.729, 0), 'Cloud (vm-cp)': (1.226, 3.01, 1.43, 0)}}
+run 3 {'depuis_UE': {'Edge (vm-ran)': (2.056, 2.118, 0.587, 0), 'Cloud (vm-cp)': (2.064, 2.916, 0.964, 0)}, 'depuis_hote': {'Edge (vm-ran)': (1.074, 1.129, 0.58, 0), 'Cloud (vm-cp)': (1.234, 3.725, 0.613, 0)}}
+UE ('uesimtun5', '10.45.0.2') -> at12_mesure.json

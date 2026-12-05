@@ -1,0 +1,17 @@
+at10-edge-fog-cloud   cloud-service            1/1   1     1     16d
+at10-edge-fog-cloud   edge-service             1/1   1     1     16d
+at10-edge-fog-cloud   fog-service              1/1   1     1     16d
+at11-orch             app-cloud                1/1   1     1     16d
+at11-orch             app-edge                 1/1   1     1     16d
+at11-orch             app-fog                  1/1   1     1     16d
+at11-orch             workload-app             1/1   1     1     16d
+at12-edge-ia          ia-cloud                 1/1   1     1     16d
+at12-edge-ia          ia-edge                  1/1   1     1     16d
+cnf-6g                cnf-core-service         1/1   1     1     16d
+cnf-6g                cnf-ran-generator        1/1   1     1     16d
+cnf-6g                cnf-upf-service          1/1   1     1     16d
+kube-system           coredns                  1/1   1     1     16d
+kube-system           local-path-provisioner   1/1   1     1     16d
+kube-system           metrics-server           1/1   1     1     16d
+kube-system           traefik                  1/1   1     1     16d
+open5gs               web-6g                   1/1   1     1     16d

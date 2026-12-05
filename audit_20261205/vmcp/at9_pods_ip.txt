@@ -1,0 +1,3 @@
+cnf-core-service-6cb9977596-z4njw 10.42.0.94 vm-cp
+cnf-ran-generator-5755f5f9d8-q59gl 10.42.1.57 vm-ran
+cnf-upf-service-86b87f6c84-ffdmt 10.42.2.58 vm-upf

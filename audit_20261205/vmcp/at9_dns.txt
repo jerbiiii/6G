@@ -1,0 +1,10 @@
+## CoreDNS depuis pod/cnf-ran-generator-5755f5f9d8-q59gl : cnf-core-service.cnf-6g.svc.cluster.local
+;; Got recursion not available from 10.43.0.10
+;; Got recursion not available from 10.43.0.10
+;; Got recursion not available from 10.43.0.10
+;; Got recursion not available from 10.43.0.10
+Server:		10.43.0.10
+Address:	10.43.0.10#53
+Name:	cnf-core-service.cnf-6g.svc.cluster.local
+Address: 10.43.65.94
+;; Got recursion not available from 10.43.0.10

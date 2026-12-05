@@ -1,0 +1,3 @@
+[  4]   0.00-5.00   sec  4.60 GBytes  7.90 Gbits/sec                  receiver
+[  4]   0.00-5.00   sec  4.60 GBytes  7.90 Gbits/sec                  receiver
+[  4]   0.00-5.00   sec  4.60 GBytes  7.90 Gbits/sec                  receiver

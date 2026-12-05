@@ -77,3 +77,12 @@
 - 05/12 14:44 : RAN, gNB B et serveur V2X gérés par systemd (6g-gnb, 6g-ue@<ue> x9 sur vmran ; 6g-gnb-b sur 6g ; 6g-v2x sur vmupf), voir integration/systemd/README.md. Plus de session tmux ; `~/6g/start-ran-6g.sh start` ne doit plus être utilisé (doublons d UE).
 - 05/12 : désactivés (`systemctl is-enabled` = disabled) : open5gs-hssd, open5gs-pcrfd (vmcp, vmupf), open5gs-upfd (6g).
 - La file netem de vmran n est pas persistante : absente après redémarrage (reboot du 05/12 14:38) ; la reposer RAN arrêté avant la démo AT28 (README).
+
+## Audit 2026-12-05 (après-midi)
+- vmcp `/etc/open5gs/amf.yaml` : `ciphering_order: [NEA2, NEA1, NEA0]`, `integrity_order: [NIA2, NIA1, NIA0]` (lecture PyYAML, 15:20). Négociation : `Selected integrity[2] ciphering[2]` pour les 9 unités `6g-ue@*` (`journalctl -u 6g-ue@<ue> -b`).
+- UE en service : `nr-ue -c /home/ubuntu/UERANSIM/config/slices/ue-<slice>.yaml` (lu dans `/proc/<pid>/cmdline`), tous à `protectionScheme: 1`. D'autres fichiers ue-*.yaml à 0 existent, mais ne sont pas chargés.
+- k3s : pas de HPA ; `web-6g` (open5gs) en 1 réplique ; services cnf-6g `cnf-core-service` 8080/TCP et `cnf-upf-service` 5201/TCP (serveur iperf3) (`kubectl get svc -n cnf-6g`).
+- Pods cnf-6g : core 10.42.0.94 (vm-cp), ran 10.42.1.57 (vm-ran), upf 10.42.2.58 (vm-upf) : les IP changent au redémarrage, les relire par jsonpath.
+- AT12 : NodePort 30120 (ia-edge, vm-ran) et 30121 (ia-cloud, vm-cp), API `POST /predict` (JSON `latence_ms`, `debit_mbps`, `pertes_pct`).
+- AT21 : `blockchain.py` utilise le chemin absolu `BLOCKCHAIN_FILE=/home/ubuntu/at21/data/blockchain.json` ; API sur le port 8021, 164 blocs valides. AT23 : port 8023, routes `/health`, `/analyze`, `/generate_config`, `/chat`, `/dashboard`, `/history` ; Ollama sur 127.0.0.1:11434 (systemd).
+- Scripts AT24/AT25 : chemins codés en dur (`/home/ubuntu/at14/...`, `/home/ubuntu/at24/`, `/home/ubuntu/at25/`). Le dataset `~/at14` est identique à celui du dépôt (md5 8422cdb0...).

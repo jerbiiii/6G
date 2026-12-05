@@ -215,3 +215,26 @@
 ## [2026-12-05 15:10] Clôture
 - Action : scripts hors dépôt copiés (at12, at13 [export ConfigMap k3s], at14, at21, at23, at24, at25 ; v1 invalides dans archives_v1/ avec README) ; doublon avancement archivé ; AT6-bis : chemin de preuve corrigé ; BILAN_FINAL.md.
 - Constat : vmran 65 mises à jour de sécurité en attente (apt-daily-upgrade 06/12 ~06:45 UTC) ; pods AT13 non déployés ; ancien cœur 6g + LXD conservés (AT4-AT7).
+
+## [2026-12-05 15:00-15:25] Audit A à Z (AT1 à AT28) sur les machines
+- Constat : verif_plateforme 18/18 (15:14) ; k3s 3 nœuds Ready, 15 pods applicatifs Running ; pods AT13 `e2-node` et `near-rt-ric` **Running** (corrige l'entrée « Clôture » ci-dessus, qui les disait non déployés).
+- Actions :
+  - AT7 : iperf3 TCP UL/DL ×2 et ping dans les LXD ;
+  - AT8 : `kubectl scale deploy web-6g` 1→3→1 ;
+  - AT9 : ping ×10 et iperf3 ×3 entre pods (IP par jsonpath), nslookup CoreDNS ;
+  - AT12 : `at12_mesure.py` depuis l'UE eMBB (3×50) ;
+  - AT14 : recomptage du CSV ;
+  - AT21 et AT23 relancés en tmux, testés, puis arrêtés ; test d'altération sur une copie ;
+  - AT22 : `run_at22v2.py --scenario crise --p 1` (sans --apply) ;
+  - AT24 et AT25 rejoués ×2 dans /tmp ;
+  - AT27 : `amf.yaml`, `/stats` du capteur, négociation NAS des 9 UE.
+- Résultats :
+  - AT7 : UL 97 à 100 Mbit/s, DL 194 à 211 Mbit/s (AMBR AT6-bis) ;
+  - AT8 : 0,84 s / 2,4 s ;
+  - AT9 : 0,393 ms et 7,90 Gbit/s ×3 ;
+  - AT12 : Edge p50 1,95 à 2,08 ms contre Cloud 2,06 à 2,27 ms ;
+  - AT14, AT24, AT25 et l'exact d'AT22 identiques ;
+  - AT21 : altération détectée ;
+  - AT27 : NIA2/NEA2 ×9, `ciphering_order` = [NEA2, NEA1, NEA0].
+- 2 premiers essais non valides, chacun corrigé au 2e essai : awk sur la mauvaise colonne (AT9), chemin absolu de `blockchain.py` (AT21).
+- Fichiers de preuve : `audit_20261205/`, `membre1_infrastructure/resultats/at7/audit_20261205/`, rapport `documentation/AUDIT_FINAL_2026-12-05.md`.

@@ -1,0 +1,4 @@
+NAME                                 READY   STATUS    RESTARTS      AGE   IP           NODE     NOMINATED NODE   READINESS GATES
+cnf-core-service-6cb9977596-z4njw    1/1     Running   8 (29m ago)   16d   10.42.0.94   vm-cp    <none>           <none>
+cnf-ran-generator-5755f5f9d8-q59gl   1/1     Running   8 (28m ago)   16d   10.42.1.57   vm-ran   <none>           <none>
+cnf-upf-service-86b87f6c84-ffdmt     1/1     Running   8 (28m ago)   16d   10.42.2.58   vm-upf   <none>           <none>

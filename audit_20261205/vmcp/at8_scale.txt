@@ -1,0 +1,15 @@
+2026-12-05T15:11:55+00:00
+# etat initial
+web-6g   1/1   1     1     16d
+deployment.apps/web-6g scaled
+Waiting for deployment "web-6g" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "web-6g" rollout to finish: 2 of 3 updated replicas are available...
+deployment "web-6g" successfully rolled out
+montee 1->3 : .836290621 s
+web-6g-97d5df685-2sbxt   1/1   Running   8 (30m ago)   16d   10.42.2.57   vm-upf   <none>   <none>
+web-6g-97d5df685-dc8fr   1/1   Running   0             1s    10.42.0.98   vm-cp    <none>   <none>
+web-6g-97d5df685-nkmsd   1/1   Running   0             1s    10.42.1.59   vm-ran   <none>   <none>
+service_http_OK
+deployment.apps/web-6g scaled
+descente 3->1 : 2.439986213 s
+web-6g   1/1   1     1     16d

@@ -1,0 +1,20 @@
+2026-12-05T15:17:00+00:00
+vm-cp    Ready   control-plane   16d   v1.37.2+k3s1   172.31.47.81    <none>   Ubuntu 24.04.5 LTS   7.0.0-1018-aws (amd64)   containerd://2.3.7-k3s1
+vm-ran   Ready   <none>          16d   v1.37.2+k3s1   172.31.34.222   <none>   Ubuntu 24.04.5 LTS   7.0.0-1017-aws (amd64)   containerd://2.3.7-k3s1
+vm-upf   Ready   <none>          16d   v1.37.2+k3s1   172.31.38.166   <none>   Ubuntu 24.04.5 LTS   7.0.0-1018-aws (amd64)   containerd://2.3.7-k3s1
+at10-edge-fog-cloud   cloud-service-5d75d4fcd8-dx4rr            Running     vm-cp
+at10-edge-fog-cloud   edge-service-74b6c8788-ntj4p              Running     vm-ran
+at10-edge-fog-cloud   fog-service-59c945bc4d-kwzqw              Running     vm-upf
+at11-orch             app-cloud-668c97496f-df7r8                Running     vm-cp
+at11-orch             app-edge-7989664685-2vh65                 Running     vm-ran
+at11-orch             app-fog-79865c68f-t5fs8                   Running     vm-upf
+at11-orch             workload-app-6d54d458c7-zxrhp             Running     vm-upf
+at12-edge-ia          ia-cloud-99d7fb64b-rfd46                  Running     vm-cp
+at12-edge-ia          ia-edge-6788745ccb-bxjdq                  Running     vm-ran
+at13-oran-ric         e2-node                                   Running     vm-ran
+at13-oran-ric         near-rt-ric                               Running     vm-cp
+at13-oran-ric         xapp-ran-z5mlh                            Succeeded   vm-upf
+cnf-6g                cnf-core-service-6cb9977596-z4njw         Running     vm-cp
+cnf-6g                cnf-ran-generator-5755f5f9d8-q59gl        Running     vm-ran
+cnf-6g                cnf-upf-service-86b87f6c84-ffdmt          Running     vm-upf
+open5gs               web-6g-97d5df685-2sbxt                    Running     vm-upf

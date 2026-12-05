@@ -1,0 +1,1 @@
+Near-RT RIC listening on :8081
