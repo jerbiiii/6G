@@ -74,3 +74,6 @@
 - vmran : une file `prio 1:` + `netem 30:` (délai 0) reste posée sur enp39s0 (filtre u32 UDP dport 2152). Ne pas la supprimer pendant que le RAN tourne : la création/suppression de qdisc a fait planter systemd-networkd le 05/12 13:50:03 (`journalctl -k`, NRestarts=1). Changer le délai par `tc qdisc change dev enp39s0 parent 1:3 handle 30: netem delay <X>ms limit 100000`.
 - unattended-upgrades le 05/12 : « No packages found » sur vmcp (13:47) ; vmran sans mise à jour de sécurité en attente (`apt list --upgradable`).
 - hssd/pcrfd (vmcp, vmupf) et open5gs-upfd (6g) redémarrent en boucle (NRestarts 744 / 698 le 05/12), inutilisés (voir audit 03/12).
+- 05/12 14:44 : RAN, gNB B et serveur V2X gérés par systemd (6g-gnb, 6g-ue@<ue> x9 sur vmran ; 6g-gnb-b sur 6g ; 6g-v2x sur vmupf), voir integration/systemd/README.md. Plus de session tmux ; `~/6g/start-ran-6g.sh start` ne doit plus être utilisé (doublons d UE).
+- 05/12 : désactivés (`systemctl is-enabled` = disabled) : open5gs-hssd, open5gs-pcrfd (vmcp, vmupf), open5gs-upfd (6g).
+- La file netem de vmran n est pas persistante : absente après redémarrage (reboot du 05/12 14:38) ; la reposer RAN arrêté avant la démo AT28 (README).

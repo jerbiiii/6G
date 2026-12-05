@@ -1,0 +1,20 @@
+#!/bin/bash
+# Lance nr-gnb (UERANSIM) et sort en erreur si le NG Setup avec l'AMF n'aboutit pas en 30 s,
+# pour que systemd le relance (au demarrage, l'AMF de vmcp peut ne pas etre encore pret).
+# Usage : 6g-gnb-watch <config_gnb.yaml>     (installe dans /usr/local/bin, appele par 6g-gnb*.service)
+set -uo pipefail
+CFG=${1:?config gNB manquante}
+BIN=${UERANSIM:-/home/ubuntu/UERANSIM}/build/nr-gnb
+LOG=${RUNTIME_DIRECTORY:?RuntimeDirectory absent}/gnb.log
+[ -x "$BIN" ] || { echo "binaire absent : $BIN"; exit 1; }
+[ -f "$CFG" ] || { echo "config absente : $CFG"; exit 1; }
+: > "$LOG"
+stdbuf -oL "$BIN" -c "$CFG" > >(tee -a "$LOG") 2>&1 &
+PID=$!
+trap 'kill $PID 2>/dev/null' TERM INT
+for _ in $(seq 30); do
+  grep -q "NG Setup procedure is successful" "$LOG" && { echo "6g-gnb-watch : NG Setup OK"; wait $PID; exit $?; }
+  kill -0 $PID 2>/dev/null || { echo "6g-gnb-watch : nr-gnb arrete avant le NG Setup"; exit 1; }
+  sleep 1
+done
+echo "6g-gnb-watch : pas de NG Setup en 30 s, relance"; kill $PID; exit 1

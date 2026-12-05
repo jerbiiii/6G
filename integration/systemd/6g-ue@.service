@@ -1,0 +1,16 @@
+# AT28 v2 / exploitation : une UE UERANSIM par fichier config/slices/<instance>.yaml (ex. 6g-ue@ue-embb),
+# remplace les sessions tmux ue-*. Relancee avec le gNB (PartOf). Demarrages espaces de 3 s (verrou commun)
+# et relance si l'interface TUN n'a pas pu etre creee (6g-ue-watch).
+[Unit]
+Description=6G - UE UERANSIM %i
+After=6g-gnb.service
+PartOf=6g-gnb.service
+
+[Service]
+ExecStartPre=/usr/bin/flock /run/6g-ue.lock /bin/sleep 3
+ExecStart=/usr/local/bin/6g-ue-watch /home/ubuntu/UERANSIM/config/slices/%i.yaml
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

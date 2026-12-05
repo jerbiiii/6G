@@ -1,0 +1,15 @@
+# AT28 v2 / exploitation : gNB A (vmran, 8 slices, config AT6-bis), remplace la session tmux gnb6g.
+[Unit]
+Description=6G - gNB UERANSIM (vmran, gnb-6g.yaml)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=ubuntu
+RuntimeDirectory=6g-gnb
+ExecStart=/usr/local/bin/6g-gnb-watch /home/ubuntu/UERANSIM/config/gnb-6g.yaml
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

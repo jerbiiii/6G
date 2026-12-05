@@ -1,0 +1,17 @@
+# AT28 v2 / exploitation : serveur d'application V2X (AT16 v2) sur la passerelle de la slice V2X (ogstun4 de l'UPF),
+# remplace la session tmux v2x-server. Attend que l'UPF ait cree l'adresse.
+[Unit]
+Description=6G - serveur V2X AT16 (relais 9500, echo 9502)
+After=open5gs-upfd.service
+Wants=open5gs-upfd.service
+
+[Service]
+User=ubuntu
+Environment=V2X_GW=10.48.0.1
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do ip -4 -o addr show | grep -q " $V2X_GW/" && exit 0; sleep 2; done; echo "adresse $V2X_GW absente"; exit 1'
+ExecStart=/usr/bin/python3 /home/ubuntu/at16v2/v2x_server.py ${V2X_GW}
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

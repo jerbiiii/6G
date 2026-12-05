@@ -1,0 +1,19 @@
+#!/bin/bash
+# Lance nr-ue (UERANSIM) et sort en erreur si l'interface TUN ne peut pas etre creee (course entre UE au demarrage :
+# « TUN allocation failure ... Device or resource busy », nr-ue reste alors vivant sans interface) : systemd relance.
+# Usage : 6g-ue-watch <config_ue.yaml>     (installe dans /usr/local/bin, appele par 6g-ue@.service)
+set -uo pipefail
+CFG=${1:?config UE manquante}
+BIN=${UERANSIM:-/home/ubuntu/UERANSIM}/build/nr-ue
+[ -x "$BIN" ] || { echo "binaire absent : $BIN"; exit 1; }
+[ -f "$CFG" ] || { echo "config absente : $CFG"; exit 1; }
+coproc UE { exec stdbuf -oL "$BIN" -c "$CFG" 2>&1; }
+PID=$UE_PID
+trap 'kill $PID 2>/dev/null' TERM INT
+while IFS= read -r l <&"${UE[0]}"; do
+  echo "$l"
+  if [[ $l == *"TUN allocation failure"* ]]; then
+    echo "6g-ue-watch : echec d'allocation TUN, arret pour relance"; kill $PID; exit 1
+  fi
+done
+wait $PID

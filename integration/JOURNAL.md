@@ -195,3 +195,13 @@
 - Action : `demo_finale.py captures/<run> <mode> <T0>` (6g) + `vmran_actions.py <dossier> <T0> 0x20=172.31.41.25` (vmran) ; `analyse_demo.py`.
 - Résultat : OK, SLA en crise 7/7 (integre) contre 4/4 (base) ; V2X livré 100 % contre 68-71 % en crise ; QUBO ratio 1,0 ; alerte 2,3-4,3 s ; mobilité 2/2 par exécution.
 - Fichier de preuve : at28v2/captures/synthese.md ; rapport visuel (artifact) : https://claude.ai/artifact/1QNcNNxhX4c9YBJYXJMTa3
+
+## [2026-12-05 14:28] Exploitation - services en boucle désactivés (accord utilisateur)
+- Constat : open5gs-hssd/pcrfd (vmcp, vmupf : « Failed to connect to mongodb://localhost ») et open5gs-upfd (6g : tun_open ogstun2 Operation not permitted) en boucle, NRestarts 1198-1288.
+- Action : `sudo systemctl disable --now open5gs-hssd open5gs-pcrfd` (vmcp, vmupf) ; `sudo systemctl disable --now open5gs-upfd` (6g).
+- Résultat : OK, 14 NF actives sur vmcp, AMF SCTP en écoute, UPF vmupf actif, 11 sessions.
+
+## [2026-12-05 14:31-14:44] Exploitation - démarrage automatique (systemd)
+- Action : 6g-gnb.service + 6g-ue@.service (vmran), 6g-gnb-b.service (6g), 6g-v2x.service (vmupf), wrappers 6g-gnb-watch / 6g-ue-watch ; sessions tmux supprimées ; `integration/systemd/verif_plateforme.py`.
+- Résultat : redémarrage simultané des 4 VM n°1 : 17/18 (UE URLLC : « TUN allocation failure ... Device or resource busy ») -> démarrages espacés (flock) + 6g-ue-watch ; n°2 : 18/18 sans intervention.
+- Fichier de preuve : integration/systemd/verif_plateforme_20261205_144216.log (OK) ; le log du 1er essai (KO) était dans /tmp de 6g, effacé par le 2e redémarrage : sortie citée ci-dessus.

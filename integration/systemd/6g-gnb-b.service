@@ -1,0 +1,14 @@
+# AT28 v2 / exploitation : gNB B sur la VM 6g (nci 0x20, AT15 v2), remplace la session tmux gnb-b.
+[Unit]
+Description=6G - gNB B UERANSIM (6g, at15/gnb-b.yaml)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+RuntimeDirectory=6g-gnb-b
+ExecStart=/usr/local/bin/6g-gnb-watch /home/ubuntu/UERANSIM/config/at15/gnb-b.yaml
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
