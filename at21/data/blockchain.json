@@ -1,0 +1,2877 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2026-11-22T08:58:04.974334+00:00",
+    "data": {
+      "type": "GENESIS",
+      "message": "AT21 6G Blockchain initialis\u00e9e"
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "424699e838c319a0a3a488fbb060545a2142b0076a697ca079177fca98f48d69",
+    "hmac_sig": "93151ba62370eacbb5df584be2140bc17386031bbea58a6214192d3374e93203"
+  },
+  {
+    "index": 1,
+    "timestamp": "2026-11-22T08:58:22.271719+00:00",
+    "data": {
+      "type": "UE_AUTH",
+      "imsi": "imsi-9997000000001",
+      "event": "registration_request",
+      "source_ip": "127.0.0.1",
+      "extra": {}
+    },
+    "previous_hash": "424699e838c319a0a3a488fbb060545a2142b0076a697ca079177fca98f48d69",
+    "hash": "22fa7c36bd54a93529bdf36526245ecdf9a52768fd9aa836295f82a519608d47",
+    "hmac_sig": "9bf7f002769b55f92a15a2ff60e332c077ec502020e9e48767ee54537bdbe40d"
+  },
+  {
+    "index": 2,
+    "timestamp": "2026-11-22T08:58:22.292532+00:00",
+    "data": {
+      "type": "UE_AUTH",
+      "imsi": "imsi-9997000000002",
+      "event": "registration_request",
+      "source_ip": "127.0.0.1",
+      "extra": {}
+    },
+    "previous_hash": "22fa7c36bd54a93529bdf36526245ecdf9a52768fd9aa836295f82a519608d47",
+    "hash": "a126a60dabb22e8af25c6445d403e2a42f612287727ea53b4fb1f4789bd92e71",
+    "hmac_sig": "d2e6624c34fe4a0baace9257c322b046c1b7cc06d5bac1361427e840399a43a5"
+  },
+  {
+    "index": 3,
+    "timestamp": "2026-11-22T08:58:22.313087+00:00",
+    "data": {
+      "type": "UE_AUTH",
+      "imsi": "imsi-9997000000004",
+      "event": "registration_request",
+      "source_ip": "127.0.0.1",
+      "extra": {}
+    },
+    "previous_hash": "a126a60dabb22e8af25c6445d403e2a42f612287727ea53b4fb1f4789bd92e71",
+    "hash": "575dde0233d3812e8514546f21042e012326f1c83da5d2c1d15fd15149fc73f7",
+    "hmac_sig": "a1be0b47b74dc1d1cb60168d40903570967dcca731d88de5efa9c9d2aa261288"
+  },
+  {
+    "index": 4,
+    "timestamp": "2026-11-22T08:58:22.333225+00:00",
+    "data": {
+      "type": "UE_AUTH",
+      "imsi": "imsi-9997000000004",
+      "event": "registration_request",
+      "source_ip": "127.0.0.1",
+      "extra": {}
+    },
+    "previous_hash": "575dde0233d3812e8514546f21042e012326f1c83da5d2c1d15fd15149fc73f7",
+    "hash": "3fe5715b3a0642f88d50d1f00331fe9d333eb7859b7720c8803ed52824dda320",
+    "hmac_sig": "57d8b4ddc40e1b8d01a381b30b8ac3daf258fdf8b5c27ddf5fd6373651725293"
+  },
+  {
+    "index": 5,
+    "timestamp": "2026-11-22T08:58:22.353676+00:00",
+    "data": {
+      "type": "UE_AUTH",
+      "imsi": "imsi-9997000000005",
+      "event": "registration_request",
+      "source_ip": "127.0.0.1",
+      "extra": {}
+    },
+    "previous_hash": "3fe5715b3a0642f88d50d1f00331fe9d333eb7859b7720c8803ed52824dda320",
+    "hash": "4c44829308556a32153ecd72f5d61e9eead1156042c165ec9e295f249e6da409",
+    "hmac_sig": "0c8f110266513a359c5d2f3af29dc4b5a6cb1e22790a2d8a0e1ecfe4052ed659"
+  },
+  {
+    "index": 6,
+    "timestamp": "2026-11-22T08:58:22.373708+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "handover_approved",
+      "target": "imsi-999700000001",
+      "reason": "signal_low"
+    },
+    "previous_hash": "4c44829308556a32153ecd72f5d61e9eead1156042c165ec9e295f249e6da409",
+    "hash": "98678f3bbb2f85159ee011e354ade38a9d6f39b33156190599404b7e66f62f6b",
+    "hmac_sig": "51d9a905b94d535a0dab8b2fc6dcc363c9eb3e918973c96e0f5b45a65c215364"
+  },
+  {
+    "index": 7,
+    "timestamp": "2026-11-22T08:58:22.394354+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "RIC",
+      "decision": "slice_rebalance",
+      "target": "SST1",
+      "reason": "congestion_detected"
+    },
+    "previous_hash": "98678f3bbb2f85159ee011e354ade38a9d6f39b33156190599404b7e66f62f6b",
+    "hash": "19a8b4e0db361103ddb75ae4d2897fbb013dcf9871a222b83787be9e5ba376de",
+    "hmac_sig": "ea4efacc6063c5d1f8de874b5a4f775d14f17974e7a722a89d262ace52a5a9ad"
+  },
+  {
+    "index": 8,
+    "timestamp": "2026-11-22T08:58:22.414784+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 2.3,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->UPF"
+    },
+    "previous_hash": "19a8b4e0db361103ddb75ae4d2897fbb013dcf9871a222b83787be9e5ba376de",
+    "hash": "853aae26160b2c56a02823856cbcf776c17904fd588bfba5fcee98ce0d70445b",
+    "hmac_sig": "47de146a7415453750ffc1fc7dc28cbf45a039bed7534533713de6d1f9aa248c"
+  },
+  {
+    "index": 9,
+    "timestamp": "2026-11-22T08:58:22.434862+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 1,
+      "unit": "count",
+      "source": "collector",
+      "node": "vmran"
+    },
+    "previous_hash": "853aae26160b2c56a02823856cbcf776c17904fd588bfba5fcee98ce0d70445b",
+    "hash": "32d9b21177b936893ea64b69ba0481eecb8fd27ae3e2058cf82cd5bc8f348ebf",
+    "hmac_sig": "463d8996a86beaeb30f5aae93844165650377d61cbef18365fb32bdced2aab56"
+  },
+  {
+    "index": 10,
+    "timestamp": "2026-11-22T08:59:09.394855+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.035,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "32d9b21177b936893ea64b69ba0481eecb8fd27ae3e2058cf82cd5bc8f348ebf",
+    "hash": "d70f5cf79d828f20e102c3a676ca02db7d15cdc292eeaca83d3155e9654fa83b",
+    "hmac_sig": "aa68d0cfe96387ad1df61b90f5b2857816880e2a88fabe385d9a754f26ddf4b0"
+  },
+  {
+    "index": 11,
+    "timestamp": "2026-11-22T08:59:10.500899+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "61m",
+        "cpu_pct": "3%",
+        "mem": "1638Mi",
+        "mem_pct": "21%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "d70f5cf79d828f20e102c3a676ca02db7d15cdc292eeaca83d3155e9654fa83b",
+    "hash": "3d183370093521312da1cc7b4aad0896477b8ac4bb67de75c7c4928b737c7d7d",
+    "hmac_sig": "a7771548fa6b6ebd705818b1220875175773baed1fe68145c37ca5b28b0ba0c6"
+  },
+  {
+    "index": 12,
+    "timestamp": "2026-11-22T08:59:10.502500+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "21m",
+        "cpu_pct": "1%",
+        "mem": "653Mi",
+        "mem_pct": "8%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "3d183370093521312da1cc7b4aad0896477b8ac4bb67de75c7c4928b737c7d7d",
+    "hash": "95b5251426aafd0979615e9c211123dbb8cca367bd5f29ecfeb6f916ae64ddd0",
+    "hmac_sig": "b1dd8db4024b799571cdfe9fb6e5233380eb9fa5a12c7c7449513c0c4bcef244"
+  },
+  {
+    "index": 13,
+    "timestamp": "2026-11-22T08:59:10.503981+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "699Mi",
+        "mem_pct": "8%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "95b5251426aafd0979615e9c211123dbb8cca367bd5f29ecfeb6f916ae64ddd0",
+    "hash": "f1b46934b983aad2b68e5bb4b5136e535601438d958fa559ac4a82ca25a417e8",
+    "hmac_sig": "a2679d0ca314c4f2a7a85eed6e372243f02c05067462b760a99a260b46570e84"
+  },
+  {
+    "index": 14,
+    "timestamp": "2026-11-22T08:59:11.401701+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "f1b46934b983aad2b68e5bb4b5136e535601438d958fa559ac4a82ca25a417e8",
+    "hash": "24768395bc6d47590fb7aee9de02e0d078bbba68e4f9b7feac6b572e91dc5fdc",
+    "hmac_sig": "6a4cfd4539ed913571dec5d6b05169f3f275908dddcf3cbf463776c39e294d18"
+  },
+  {
+    "index": 15,
+    "timestamp": "2026-11-22T08:59:44.466815+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.058,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "24768395bc6d47590fb7aee9de02e0d078bbba68e4f9b7feac6b572e91dc5fdc",
+    "hash": "7baedb7b45c764e98914b4a5c05a9a0a70cf9145e2fedbdde1afd1c586701f9c",
+    "hmac_sig": "8ebfea74e41f2ddd6eea924d48c48403a19550ead5ebd0ea66c2e2b5590e989f"
+  },
+  {
+    "index": 16,
+    "timestamp": "2026-11-22T08:59:44.896777+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "119m",
+        "cpu_pct": "5%",
+        "mem": "1718Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "7baedb7b45c764e98914b4a5c05a9a0a70cf9145e2fedbdde1afd1c586701f9c",
+    "hash": "377091a041ce6a2685c23ede8d0208bd0e8dd41da7de841eb3e0a7bfe7025f6d",
+    "hmac_sig": "7c2ab35743585e10e20cf8aea6a4c60ea23efb262ae1a50370c7000d286220f8"
+  },
+  {
+    "index": 17,
+    "timestamp": "2026-11-22T08:59:44.898343+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "26m",
+        "cpu_pct": "1%",
+        "mem": "722Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "377091a041ce6a2685c23ede8d0208bd0e8dd41da7de841eb3e0a7bfe7025f6d",
+    "hash": "901f87047a9f34858fdae0501af8c5fc8d9dcc19fe8704f1ee26161dc00df9e3",
+    "hmac_sig": "088d8480a1ee67d36e9bfa15a364326d04df1afdd98a7debd467a61059d9cba0"
+  },
+  {
+    "index": 18,
+    "timestamp": "2026-11-22T08:59:44.899804+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "703Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "901f87047a9f34858fdae0501af8c5fc8d9dcc19fe8704f1ee26161dc00df9e3",
+    "hash": "56f6c6150d6c32920fa0be3c3a54ddfda8049f646a5df4bca0ab644c7fd7b2b2",
+    "hmac_sig": "69aa1f7c124c9d236fc0064f2e0d574f25edff19b1b284739aa5e788a292f28a"
+  },
+  {
+    "index": 19,
+    "timestamp": "2026-11-22T08:59:45.208225+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "56f6c6150d6c32920fa0be3c3a54ddfda8049f646a5df4bca0ab644c7fd7b2b2",
+    "hash": "a85155a122fa46be392282804e1e4fa2515e04c4612b09b24e13e9b55bdc1289",
+    "hmac_sig": "92307c7a60bda57943ececf59fb53366a3ccba972d2d9ce2c98896d0d6ea5815"
+  },
+  {
+    "index": 20,
+    "timestamp": "2026-11-22T09:00:18.258552+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.057,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "a85155a122fa46be392282804e1e4fa2515e04c4612b09b24e13e9b55bdc1289",
+    "hash": "79a6f47f4503055a55cd0ec24b9275d1e36a06482e40583810e00916c66e3b5c",
+    "hmac_sig": "4f3c2e92d0c44992db55065b6a1acf01d2a695b6f75cacc22ac4bc7e0f6aa3ff"
+  },
+  {
+    "index": 21,
+    "timestamp": "2026-11-22T09:00:18.953737+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "69m",
+        "cpu_pct": "3%",
+        "mem": "1715Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "79a6f47f4503055a55cd0ec24b9275d1e36a06482e40583810e00916c66e3b5c",
+    "hash": "f171f6eb69854d13349e2933e2716543d0c4e24005c456dd8e3c9c0fc47fca06",
+    "hmac_sig": "5e8259157144d2f0caed060856fae1254d25075f168d4f5c7d84fef336e8b47e"
+  },
+  {
+    "index": 22,
+    "timestamp": "2026-11-22T09:00:18.955427+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "30m",
+        "cpu_pct": "1%",
+        "mem": "722Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "f171f6eb69854d13349e2933e2716543d0c4e24005c456dd8e3c9c0fc47fca06",
+    "hash": "dd78339d76a2851856a44784166b4d9010afe5f689d9156ddf87544f283088ed",
+    "hmac_sig": "17a1f47b5a584bd9d047e4073625eb880640e3839779be0bf136cdbcbbabf766"
+  },
+  {
+    "index": 23,
+    "timestamp": "2026-11-22T09:00:18.956796+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "702Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "dd78339d76a2851856a44784166b4d9010afe5f689d9156ddf87544f283088ed",
+    "hash": "7b22fe708e332bed8422f16e2d45f8a7ff6028d14ae9761de30a98c2c99c0971",
+    "hmac_sig": "fcb36172b4f19ccc93e0a3a367c28a10343008ffc89f2d39ad2d6764ed6a7c80"
+  },
+  {
+    "index": 24,
+    "timestamp": "2026-11-22T09:00:19.476796+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "7b22fe708e332bed8422f16e2d45f8a7ff6028d14ae9761de30a98c2c99c0971",
+    "hash": "08885b09653f7a62bde0168a6090ca130fba13057c70169f2570373aed63140e",
+    "hmac_sig": "2b71a16456c70f78280d7779bc9c9c550689f4e6f64e8bea7987cba366aedfac"
+  },
+  {
+    "index": 25,
+    "timestamp": "2026-11-22T09:00:19.478522+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_3",
+      "reason": "load_check cycle 3"
+    },
+    "previous_hash": "08885b09653f7a62bde0168a6090ca130fba13057c70169f2570373aed63140e",
+    "hash": "2182eddcbd30a258867184284f2f85af66158383ce2d17a09b52ee9d368d3556",
+    "hmac_sig": "01ad008a9dc2aed8058675c0a914ca342b597db41b74d16c9754c53d762a2582"
+  },
+  {
+    "index": 26,
+    "timestamp": "2026-11-22T09:00:52.562641+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.04,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "2182eddcbd30a258867184284f2f85af66158383ce2d17a09b52ee9d368d3556",
+    "hash": "8a2c05d701b370c6394526359f2c96a32ca0436d7cbcca15316c4b69df3d2ae6",
+    "hmac_sig": "f556c09628c5c4773f6f22ab9dd2356fe1c36775929db052626b4dd0765f5b10"
+  },
+  {
+    "index": 27,
+    "timestamp": "2026-11-22T09:00:52.983163+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "81m",
+        "cpu_pct": "4%",
+        "mem": "1733Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "8a2c05d701b370c6394526359f2c96a32ca0436d7cbcca15316c4b69df3d2ae6",
+    "hash": "fa108a3c199315eecc6b9ccf2c883709d4da57b6b5bfecdec9e60f48ff9ebd89",
+    "hmac_sig": "ccdc1b8514115b255b46ebb6b0f92a42dddb90625232847dac60c30639cec4e3"
+  },
+  {
+    "index": 28,
+    "timestamp": "2026-11-22T09:00:52.984855+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "22m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "fa108a3c199315eecc6b9ccf2c883709d4da57b6b5bfecdec9e60f48ff9ebd89",
+    "hash": "f95c48292546fe592cff9af46fb3a7196e8d3758c9019c3ea186bc6cd3d82fb5",
+    "hmac_sig": "3fe4ef55cf8cd1b356687361a441d411867622883ccee3b9a491675281a99c17"
+  },
+  {
+    "index": 29,
+    "timestamp": "2026-11-22T09:00:52.987477+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "39m",
+        "cpu_pct": "1%",
+        "mem": "704Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "f95c48292546fe592cff9af46fb3a7196e8d3758c9019c3ea186bc6cd3d82fb5",
+    "hash": "88a0931ce6acb5f144908bc5b387626653ee9f8f0786483d83f93a4870f676d6",
+    "hmac_sig": "7a18a295fb8a4f2234b3a27b898242e1072fc17100da1e66df90936c92339a7b"
+  },
+  {
+    "index": 30,
+    "timestamp": "2026-11-22T09:00:53.300302+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "88a0931ce6acb5f144908bc5b387626653ee9f8f0786483d83f93a4870f676d6",
+    "hash": "504f3bdbdad2bdc247eeeb2a308b2fce0ce9b9d326f51992826913fb747da5d6",
+    "hmac_sig": "14578d6ca0128257c40a238d8f31bd88a018723d181b02b58a7ef39a4c89f611"
+  },
+  {
+    "index": 31,
+    "timestamp": "2026-11-22T09:01:26.354570+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.041,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "504f3bdbdad2bdc247eeeb2a308b2fce0ce9b9d326f51992826913fb747da5d6",
+    "hash": "5856701ef85814818f3de111b0288ac334c7fd3c8e0a9d22d5ddf66105aafc30",
+    "hmac_sig": "c3f6c2393b3d55f1b440c2ab8c92502915b86a9394b62c3bbc82cda1769d0626"
+  },
+  {
+    "index": 32,
+    "timestamp": "2026-11-22T09:01:26.987375+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "69m",
+        "cpu_pct": "3%",
+        "mem": "1735Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "5856701ef85814818f3de111b0288ac334c7fd3c8e0a9d22d5ddf66105aafc30",
+    "hash": "b71b3e2a3d36c70616022ad892cd976de334bb3b616b3ae5d5b9bfca95c9e161",
+    "hmac_sig": "4e8d436cda9793a75a037b85241fbd52c09f952466a1fed4e3714b348228f3d3"
+  },
+  {
+    "index": 33,
+    "timestamp": "2026-11-22T09:01:26.989119+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "25m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "b71b3e2a3d36c70616022ad892cd976de334bb3b616b3ae5d5b9bfca95c9e161",
+    "hash": "6a925564a003ede658473aa75930f010948fa123e3dfff817b9bc4ca992ab2a8",
+    "hmac_sig": "9c91480e1598cbcc1cbfb9619266a561b0e7fb147dcbad4813d3ebe7c700dcb3"
+  },
+  {
+    "index": 34,
+    "timestamp": "2026-11-22T09:01:26.990649+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "42m",
+        "cpu_pct": "2%",
+        "mem": "704Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "6a925564a003ede658473aa75930f010948fa123e3dfff817b9bc4ca992ab2a8",
+    "hash": "e8bd2f2b8963575ab1275db0f8c301178cf401ac42815d39992d2d513e0512c4",
+    "hmac_sig": "4c16305e48904c1a8e8a4a8fe2079bac48f460044f2a702cfd6350deedd11a0f"
+  },
+  {
+    "index": 35,
+    "timestamp": "2026-11-22T09:01:27.516378+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "e8bd2f2b8963575ab1275db0f8c301178cf401ac42815d39992d2d513e0512c4",
+    "hash": "9558ff0531f34c7c5763e30a5d8df435be549ebf5d575f20c12f64a4e1f37f2e",
+    "hmac_sig": "a6d0f5886d1f1eacc7bf4894875d38449ef3cf330c76fb7e64c9d5ed5004ebd7"
+  },
+  {
+    "index": 36,
+    "timestamp": "2026-11-22T09:02:00.594931+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.045,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "9558ff0531f34c7c5763e30a5d8df435be549ebf5d575f20c12f64a4e1f37f2e",
+    "hash": "84173e7ee74b9db08330c276e6461de5b6153b682a4e7a711cf7d93725d25e62",
+    "hmac_sig": "faeacec63830b14df86e9f3a360dfd10119f1a98fca24787ef1614442bc061c4"
+  },
+  {
+    "index": 37,
+    "timestamp": "2026-11-22T09:02:01.015155+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "68m",
+        "cpu_pct": "3%",
+        "mem": "1735Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "84173e7ee74b9db08330c276e6461de5b6153b682a4e7a711cf7d93725d25e62",
+    "hash": "08c4aa7e4f7c48a2c5d208dd5db3b8c934862381b94040bf30ae41b268901c5b",
+    "hmac_sig": "f004ca18f96ced926ff73a35ea138146b291f1dd8d6ff5afdb2ddb521225f26e"
+  },
+  {
+    "index": 38,
+    "timestamp": "2026-11-22T09:02:01.016939+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "25m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "08c4aa7e4f7c48a2c5d208dd5db3b8c934862381b94040bf30ae41b268901c5b",
+    "hash": "3d9f2750bdc51c4158e058c027ff6d4205c94a60b4822b6bf8bcba369c5a0871",
+    "hmac_sig": "daa52eb8fd8112feaa9d75d2a1496dc80b9f35e8e3abd2eeea231416bdbd11ea"
+  },
+  {
+    "index": 39,
+    "timestamp": "2026-11-22T09:02:01.018467+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "705Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "3d9f2750bdc51c4158e058c027ff6d4205c94a60b4822b6bf8bcba369c5a0871",
+    "hash": "af9a888ca2cfbd207dcf6317fbae7dfa43d1fca9191817372ad24b4119278a44",
+    "hmac_sig": "8111ffa2b1c0e405e8ffca5c1720b9cc1adf97d285969da18aca86bbe7473650"
+  },
+  {
+    "index": 40,
+    "timestamp": "2026-11-22T09:02:01.329285+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "af9a888ca2cfbd207dcf6317fbae7dfa43d1fca9191817372ad24b4119278a44",
+    "hash": "02d5814ba3428bd01b1d3712c288bb2a9b36a4a72a6432ef47c977d4562d55aa",
+    "hmac_sig": "5524bf5f49f492d82524eab3efc9b620a60212c8970f14f320a578dfdc8d3afb"
+  },
+  {
+    "index": 41,
+    "timestamp": "2026-11-22T09:02:01.331204+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_6",
+      "reason": "load_check cycle 6"
+    },
+    "previous_hash": "02d5814ba3428bd01b1d3712c288bb2a9b36a4a72a6432ef47c977d4562d55aa",
+    "hash": "7665a12e8ccd74f3aa220900ebdfc0ba84c35616d8b08d32ab8d5c5b2cc20deb",
+    "hmac_sig": "08b200454419131999b1b6c9611c12b0fba0d60eb88c0218d20f25fb54486ad6"
+  },
+  {
+    "index": 42,
+    "timestamp": "2026-11-22T09:02:34.386656+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.044,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "7665a12e8ccd74f3aa220900ebdfc0ba84c35616d8b08d32ab8d5c5b2cc20deb",
+    "hash": "b134e27c5e0256f28791edc226fe2b2d0a81ad15f82d5b0da04268f82cf079d9",
+    "hmac_sig": "b4822833b44990a01de9ded1997fcf9cb9e36294f9d14fc393cbd4fa2b700d1f"
+  },
+  {
+    "index": 43,
+    "timestamp": "2026-11-22T09:02:35.027449+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "93m",
+        "cpu_pct": "4%",
+        "mem": "1718Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "b134e27c5e0256f28791edc226fe2b2d0a81ad15f82d5b0da04268f82cf079d9",
+    "hash": "800fced191b0c8a6b714dd2d3622c4fc47bd055a31bf6cb4c4bb7de2ee29854f",
+    "hmac_sig": "3491023f76fe0f508dcd35a611f47ee7def7248a2ff69fcdf23b8e8f041b991d"
+  },
+  {
+    "index": 44,
+    "timestamp": "2026-11-22T09:02:35.029283+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "24m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "800fced191b0c8a6b714dd2d3622c4fc47bd055a31bf6cb4c4bb7de2ee29854f",
+    "hash": "160d9dba1b7d8d8033ff0563f4d107f1e3906c8ee1b268cb99958277a02189a0",
+    "hmac_sig": "cde5647d02eb74856b2193dce7efecb8941be25be91435728c2e1ec16254ded8"
+  },
+  {
+    "index": 45,
+    "timestamp": "2026-11-22T09:02:35.031213+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "39m",
+        "cpu_pct": "1%",
+        "mem": "705Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "160d9dba1b7d8d8033ff0563f4d107f1e3906c8ee1b268cb99958277a02189a0",
+    "hash": "5e364bb3e63d0177cb00403713b4de41e6a01cd77182c47d5ed306479a9993c2",
+    "hmac_sig": "84e0beb7b275c29c8afb216cf032e2746e9f8d3a35e26dd286f01af87e155abb"
+  },
+  {
+    "index": 46,
+    "timestamp": "2026-11-22T09:02:35.556703+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "5e364bb3e63d0177cb00403713b4de41e6a01cd77182c47d5ed306479a9993c2",
+    "hash": "bb53a7e9ba10622b5f7dc70be6ee981905ea4c4446e22ce31b67fe23c9317b8f",
+    "hmac_sig": "626c3f43ad51011401d9ed3b355498c0fbca82c4299528f786edc289f5ac3a97"
+  },
+  {
+    "index": 47,
+    "timestamp": "2026-11-22T09:03:09.626702+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.061,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "bb53a7e9ba10622b5f7dc70be6ee981905ea4c4446e22ce31b67fe23c9317b8f",
+    "hash": "fcf1b24ba7836449d292cd94a19d060a4fc60db299c64fb8155c5e5bd0d2ebe8",
+    "hmac_sig": "4c6416facbaedab8011c8c941b28a865a133c123a8f124d82dfb15657910310f"
+  },
+  {
+    "index": 48,
+    "timestamp": "2026-11-22T09:03:10.043032+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "64m",
+        "cpu_pct": "3%",
+        "mem": "1716Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "fcf1b24ba7836449d292cd94a19d060a4fc60db299c64fb8155c5e5bd0d2ebe8",
+    "hash": "8eab859261bb1e30cb2712df76532a6813c40eabb149bf0a983fb24df988c387",
+    "hmac_sig": "6ab7b1fda0bad6e72a4b1933b403b870f4191b5990fcb81c5c3f8629a1959cda"
+  },
+  {
+    "index": 49,
+    "timestamp": "2026-11-22T09:03:10.044908+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "22m",
+        "cpu_pct": "1%",
+        "mem": "722Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "8eab859261bb1e30cb2712df76532a6813c40eabb149bf0a983fb24df988c387",
+    "hash": "21ec7ecbf89bf2d79f59f583af61607a827fa8eb24f9e09ba0b1824d3f45cdd7",
+    "hmac_sig": "3c8be048eb0b5a83dc429e9e6179b7bab3604635b47489b86369a16d12af2a5e"
+  },
+  {
+    "index": 50,
+    "timestamp": "2026-11-22T09:03:10.046833+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "38m",
+        "cpu_pct": "1%",
+        "mem": "704Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "21ec7ecbf89bf2d79f59f583af61607a827fa8eb24f9e09ba0b1824d3f45cdd7",
+    "hash": "d713140ffd03148a651ce39a9683f6b1454237828e6d1ecd34fad7421fa6ed87",
+    "hmac_sig": "4b0124750730b83845a2713980dd5fe1eab7de29cd41a0a461997ed173bbedaf"
+  },
+  {
+    "index": 51,
+    "timestamp": "2026-11-22T09:03:10.360464+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "d713140ffd03148a651ce39a9683f6b1454237828e6d1ecd34fad7421fa6ed87",
+    "hash": "c73e76b54d22ebf23073a677964f961d1b400c4f8295362d701ec0c9ebe7ef76",
+    "hmac_sig": "5c9e2e7467c66a6b6d67b8e0bd6c4a303796fba3a8bbb75450230080e0c5fe18"
+  },
+  {
+    "index": 52,
+    "timestamp": "2026-11-22T09:03:43.442587+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.057,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "c73e76b54d22ebf23073a677964f961d1b400c4f8295362d701ec0c9ebe7ef76",
+    "hash": "c79890f3426c312cf12e942a45aeff57aa2eb06ad37a1e54ee6d723cbb1d9468",
+    "hmac_sig": "6bba68a0cf2a6852864b2060e64c90163036b4132e1ff5b8a2fbc136f31b69ff"
+  },
+  {
+    "index": 53,
+    "timestamp": "2026-11-22T09:03:44.088776+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "68m",
+        "cpu_pct": "3%",
+        "mem": "1717Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "c79890f3426c312cf12e942a45aeff57aa2eb06ad37a1e54ee6d723cbb1d9468",
+    "hash": "50954fa117f7e5e5da69ed61eed0311126770a82df5472826e5810a1b5945e67",
+    "hmac_sig": "2a04ca25a3cf3ef146ac7f652cc1e42ac3c3d8edd3d4171784c56d5b2de1daf5"
+  },
+  {
+    "index": 54,
+    "timestamp": "2026-11-22T09:03:44.090735+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "722Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "50954fa117f7e5e5da69ed61eed0311126770a82df5472826e5810a1b5945e67",
+    "hash": "60930ef5e42ebd6569e27eb8cbab39d9ee1d4e5a1d72c36369bd0a9b7cff50ba",
+    "hmac_sig": "5dabd15b1e84e38a3ac7c1b3e49cc3110067ecb5d7f38271e3420496351a86fd"
+  },
+  {
+    "index": 55,
+    "timestamp": "2026-11-22T09:03:44.092433+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "38m",
+        "cpu_pct": "1%",
+        "mem": "705Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "60930ef5e42ebd6569e27eb8cbab39d9ee1d4e5a1d72c36369bd0a9b7cff50ba",
+    "hash": "97be82bba0afe915e3ce9b5997261aa33c276cc4a72bc13a17e70481dadf031b",
+    "hmac_sig": "f06956b667e2d4594b68a5874bf9601c034c3435315720ca89aff89128f221a8"
+  },
+  {
+    "index": 56,
+    "timestamp": "2026-11-22T09:03:44.614816+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "97be82bba0afe915e3ce9b5997261aa33c276cc4a72bc13a17e70481dadf031b",
+    "hash": "8e8656de7b1d4d6b7c5b0ef8276d83c9a4b91bd65236643c0018901e5b11cc62",
+    "hmac_sig": "e1f06c36b10c6f4fb441f4f0c5c3e646c6964e09fe2761ff4849ba569c2392a4"
+  },
+  {
+    "index": 57,
+    "timestamp": "2026-11-22T09:03:44.616818+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_9",
+      "reason": "load_check cycle 9"
+    },
+    "previous_hash": "8e8656de7b1d4d6b7c5b0ef8276d83c9a4b91bd65236643c0018901e5b11cc62",
+    "hash": "61123be1dc9e47444471b1829e3f87fe98896e56439c12ca14b05b028fd6c686",
+    "hmac_sig": "ec64dbf0e89338dd20ca803911d6eb14a7317684c52d9f009214a2dfaebe905a"
+  },
+  {
+    "index": 58,
+    "timestamp": "2026-11-22T09:04:17.682406+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.046,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "61123be1dc9e47444471b1829e3f87fe98896e56439c12ca14b05b028fd6c686",
+    "hash": "c11a764e2f20e54a9709b1e5293a5e96ea5d78c19bbe04f28079336fb87a3abc",
+    "hmac_sig": "41000008681fe25a9695fe9c1d6fa6283cd22967a271ac545ec05aba187a44d4"
+  },
+  {
+    "index": 59,
+    "timestamp": "2026-11-22T09:04:18.118051+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "66m",
+        "cpu_pct": "3%",
+        "mem": "1711Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "c11a764e2f20e54a9709b1e5293a5e96ea5d78c19bbe04f28079336fb87a3abc",
+    "hash": "63c169c50962bd3b6368f0811634cd80f7ab136826823193b6abe5978a85b36a",
+    "hmac_sig": "c34312ed89e1f67e05e99df2cad7da6a581c52b8dc1765c0f28c94edc438ba87"
+  },
+  {
+    "index": 60,
+    "timestamp": "2026-11-22T09:04:18.120130+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "39m",
+        "cpu_pct": "1%",
+        "mem": "722Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "63c169c50962bd3b6368f0811634cd80f7ab136826823193b6abe5978a85b36a",
+    "hash": "50bc3ff4119becc3e5e9fa70c538714927b9e172e75eb6ceeb02422f83d64b72",
+    "hmac_sig": "61ab8b7ffd4086950813ea0c59582cdb1ed9a44335436a440e770650c4bd7745"
+  },
+  {
+    "index": 61,
+    "timestamp": "2026-11-22T09:04:18.121954+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "705Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "50bc3ff4119becc3e5e9fa70c538714927b9e172e75eb6ceeb02422f83d64b72",
+    "hash": "99ff37d5502d410f494fee6464927b351e7a3a0f745cf72f33b54af959eb30b4",
+    "hmac_sig": "e89e4a23a6e3e764f880c2f07ec642775f29c41e23630c285f90e2bc57c44744"
+  },
+  {
+    "index": 62,
+    "timestamp": "2026-11-22T09:04:18.430237+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "99ff37d5502d410f494fee6464927b351e7a3a0f745cf72f33b54af959eb30b4",
+    "hash": "882f8c0982de1c5e4db190a6ea1a661f1d5ed83262ce738b32250ed2303ae394",
+    "hmac_sig": "2a9d2271f691bd26ecb95aafb15690f3d7d473024ce85ee0ea78e7915174dcfb"
+  },
+  {
+    "index": 63,
+    "timestamp": "2026-11-22T09:04:51.474448+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.046,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "882f8c0982de1c5e4db190a6ea1a661f1d5ed83262ce738b32250ed2303ae394",
+    "hash": "ce8a5bfa45c200dd5a8f66170aacec5d1790ad3e8fb425c41d48605dfc53679e",
+    "hmac_sig": "a5206a58a772050af074ce985451d26c2abf09ca3ea4363885d75143f91edd96"
+  },
+  {
+    "index": 64,
+    "timestamp": "2026-11-22T09:04:52.130870+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "67m",
+        "cpu_pct": "3%",
+        "mem": "1722Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "ce8a5bfa45c200dd5a8f66170aacec5d1790ad3e8fb425c41d48605dfc53679e",
+    "hash": "fde67af8bb44bf91f0a2bcfe11e80e6c5a2fed7f2934cb6c726e90c77a008be0",
+    "hmac_sig": "778edb72c389515df9cacbcd6cbfb75c5f1ed23f5538db3b8f01f8f07d8d39ab"
+  },
+  {
+    "index": 65,
+    "timestamp": "2026-11-22T09:04:52.132966+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "19m",
+        "cpu_pct": "0%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "fde67af8bb44bf91f0a2bcfe11e80e6c5a2fed7f2934cb6c726e90c77a008be0",
+    "hash": "6692992e37c255f12f59988480f6292d9a195e2809c398094a776cc4188a4892",
+    "hmac_sig": "23c69c9de8d2350cb7964ae0999e0b673b29304f3fd5da732f908fd3f19bcb38"
+  },
+  {
+    "index": 66,
+    "timestamp": "2026-11-22T09:04:52.134975+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "6692992e37c255f12f59988480f6292d9a195e2809c398094a776cc4188a4892",
+    "hash": "26884b81001f056a38c7b31c3e74c129f9865d96f4e4a755049c7441564bb202",
+    "hmac_sig": "848bf0053ce02c46f12458914ada0219e320ff7ddf9a222ebe8cd5a958d3e05c"
+  },
+  {
+    "index": 67,
+    "timestamp": "2026-11-22T09:04:52.651750+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "26884b81001f056a38c7b31c3e74c129f9865d96f4e4a755049c7441564bb202",
+    "hash": "445122fef9058283fc39f1b1c03381bde838310a435b1ecd83b4c280ead63f66",
+    "hmac_sig": "3cbae576a36eb4d8ed8ec5b6e9297f9e92c2129aa996fcc78e74f7ca5a11af50"
+  },
+  {
+    "index": 68,
+    "timestamp": "2026-11-22T09:05:25.714051+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.038,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "445122fef9058283fc39f1b1c03381bde838310a435b1ecd83b4c280ead63f66",
+    "hash": "fa33ab00244ff23576bd53d26ccbbf372f2511fc2f0b47aea9b33d808ff6e554",
+    "hmac_sig": "662894bc696615641545888577c8f807ef7753a833c2053fccdd879d1328bb1c"
+  },
+  {
+    "index": 69,
+    "timestamp": "2026-11-22T09:05:26.135885+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "71m",
+        "cpu_pct": "3%",
+        "mem": "1724Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "fa33ab00244ff23576bd53d26ccbbf372f2511fc2f0b47aea9b33d808ff6e554",
+    "hash": "aab8ec9b30282fd774370821b2eb7d7627bfecfdbb74bfe69d94710fbd604111",
+    "hmac_sig": "b2e6af161cbb6b8fc2fb494580cf644c78154469d77dcb468371c110e86e11c1"
+  },
+  {
+    "index": 70,
+    "timestamp": "2026-11-22T09:05:26.137954+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "21m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "aab8ec9b30282fd774370821b2eb7d7627bfecfdbb74bfe69d94710fbd604111",
+    "hash": "b3ebf9f27f9e4589cf61998f1d0f8c8baf7e7815dc83ff6b896e212b0ec2c70b",
+    "hmac_sig": "3828eee57b57cd3f1e58c9d6dffd01b0776347e63d5f8fcd09532c9437666c4c"
+  },
+  {
+    "index": 71,
+    "timestamp": "2026-11-22T09:05:26.140163+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "708Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "b3ebf9f27f9e4589cf61998f1d0f8c8baf7e7815dc83ff6b896e212b0ec2c70b",
+    "hash": "2c283d12c0410b4963181607ca31e9180958317fcdfab77cf79d2d66a071bb1b",
+    "hmac_sig": "28365a9d7ea0b6e5f95a4ae6dcd9c4e1acf315f9eb70ef150071d97a4cfcdcd8"
+  },
+  {
+    "index": 72,
+    "timestamp": "2026-11-22T09:05:26.468764+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "2c283d12c0410b4963181607ca31e9180958317fcdfab77cf79d2d66a071bb1b",
+    "hash": "fec441bc8971550bdf573f3412496ad0357082f7866850bcf29b3c61cf793c64",
+    "hmac_sig": "9c21016b1aa42adafc35cb3c8e0fd481ca528c38b14a5e7e8e5daf40934f7e51"
+  },
+  {
+    "index": 73,
+    "timestamp": "2026-11-22T09:05:26.470912+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_12",
+      "reason": "load_check cycle 12"
+    },
+    "previous_hash": "fec441bc8971550bdf573f3412496ad0357082f7866850bcf29b3c61cf793c64",
+    "hash": "a5b33460b829ce7f1cbd507d5474bac582a84930755a0bf2932794b58e57edff",
+    "hmac_sig": "c9b0495a1797bb5a6c1d833e8ab481fe6e8848f408418feda583146647f92102"
+  },
+  {
+    "index": 74,
+    "timestamp": "2026-11-22T09:06:00.506666+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.06,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "a5b33460b829ce7f1cbd507d5474bac582a84930755a0bf2932794b58e57edff",
+    "hash": "550ef74296e4c44b1011df434487fa5a13c96a6bb70aa13d4f4cef0beede6588",
+    "hmac_sig": "32ad96291e44e5b32073af26e2d11cbd45296bc46b7c8752fbb0ba43764ffd4a"
+  },
+  {
+    "index": 75,
+    "timestamp": "2026-11-22T09:06:01.149936+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "82m",
+        "cpu_pct": "4%",
+        "mem": "1730Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "550ef74296e4c44b1011df434487fa5a13c96a6bb70aa13d4f4cef0beede6588",
+    "hash": "c3d433a2e74f6016264f0d263f74c0cf70c22372684ecc9b5c626869a6a13c72",
+    "hmac_sig": "a33a37ae4e2ca25898e414c5e316dc3564e42f9bcc17c7a1ca334c01400ba09d"
+  },
+  {
+    "index": 76,
+    "timestamp": "2026-11-22T09:06:01.152173+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "24m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "c3d433a2e74f6016264f0d263f74c0cf70c22372684ecc9b5c626869a6a13c72",
+    "hash": "af2aff164a216099a9bff13239d751671418bc1522349ab224b721de33b62ecf",
+    "hmac_sig": "89945fb1f7f5761591e030bf366c8460d5b1e300c38a787834b87a9a512c14c3"
+  },
+  {
+    "index": 77,
+    "timestamp": "2026-11-22T09:06:01.154197+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "33m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "af2aff164a216099a9bff13239d751671418bc1522349ab224b721de33b62ecf",
+    "hash": "be4f55b46d9ac64562dc535189f590f8e123f248524937f0a372e292f41e9f71",
+    "hmac_sig": "8d7f30c1246ad1042910b9c6973efb970c06d80618ca6ebed004b2ef9d944dad"
+  },
+  {
+    "index": 78,
+    "timestamp": "2026-11-22T09:06:01.677981+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "be4f55b46d9ac64562dc535189f590f8e123f248524937f0a372e292f41e9f71",
+    "hash": "368bb9d8f9ecdb46adefb466a0e21524bd212e531a3cfa54c62a23d0327b3024",
+    "hmac_sig": "e5a5dc00394a37c6b37c8c1650655f48bd03fa4a37b3aa15c17699feebd56625"
+  },
+  {
+    "index": 79,
+    "timestamp": "2026-11-22T09:06:34.770855+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.047,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "368bb9d8f9ecdb46adefb466a0e21524bd212e531a3cfa54c62a23d0327b3024",
+    "hash": "7265994f81439b9ea2eba7bb9fce289e3e26d106f91b92ba2527d68320d5c17b",
+    "hmac_sig": "1f8966efc6324937a7322654ad5f2a074e2493c007a663825ded31acb4d23261"
+  },
+  {
+    "index": 80,
+    "timestamp": "2026-11-22T09:06:35.193578+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "97m",
+        "cpu_pct": "4%",
+        "mem": "1730Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "7265994f81439b9ea2eba7bb9fce289e3e26d106f91b92ba2527d68320d5c17b",
+    "hash": "76973cdef4a61311bb52d94f171f40060f3e9bfb793b9a117443962348448415",
+    "hmac_sig": "bdb95ebaafd96dfecd6cb2bd51af099c52eecf80b2bdd5332a85fc6afa0156e9"
+  },
+  {
+    "index": 81,
+    "timestamp": "2026-11-22T09:06:35.195863+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "726Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "76973cdef4a61311bb52d94f171f40060f3e9bfb793b9a117443962348448415",
+    "hash": "3d1391e86a7a8c4ca5c9f2271d0b9b0cbed98cf90ab54868e2ca8bb5a7b86499",
+    "hmac_sig": "02664248055778d31d49cda8249de4035b08ed2b579951b0f4adc843d7d24e7f"
+  },
+  {
+    "index": 82,
+    "timestamp": "2026-11-22T09:06:35.197885+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "35m",
+        "cpu_pct": "1%",
+        "mem": "708Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "3d1391e86a7a8c4ca5c9f2271d0b9b0cbed98cf90ab54868e2ca8bb5a7b86499",
+    "hash": "69b92d8316fdcea5dda4af0f8b764f6b82f36c5e873f1eab89c0d045bfe42368",
+    "hmac_sig": "b0efe92264af3815f62eba777910bcd72bd744a7355b503700adf4c1ac0e6055"
+  },
+  {
+    "index": 83,
+    "timestamp": "2026-11-22T09:06:35.507216+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "69b92d8316fdcea5dda4af0f8b764f6b82f36c5e873f1eab89c0d045bfe42368",
+    "hash": "70f0afc946889636e8f895c7c3cebabe564aad470ad69dffe812af270bdb9603",
+    "hmac_sig": "df3fddc013858b1e098bd1765ff65f38c72cd8bd120293941347d362d52f4661"
+  },
+  {
+    "index": 84,
+    "timestamp": "2026-11-22T09:07:08.562465+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.046,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "70f0afc946889636e8f895c7c3cebabe564aad470ad69dffe812af270bdb9603",
+    "hash": "d40333382ae792440565d73e8c97b5add855ba3f89a4b9a243e16b17d7101351",
+    "hmac_sig": "796028d555c1cf7590cd7a705e38cd878b4ab5cd718d7971118e64af1f91fdfe"
+  },
+  {
+    "index": 85,
+    "timestamp": "2026-11-22T09:07:09.201378+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "67m",
+        "cpu_pct": "3%",
+        "mem": "1724Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "d40333382ae792440565d73e8c97b5add855ba3f89a4b9a243e16b17d7101351",
+    "hash": "87a3429c9912ce72330595823ed8d565115991403f34db5e14cb9edd30650cf1",
+    "hmac_sig": "daea727c0ef7305949eaea630444aa298e54112ed64e79d0e58de2e7dced6a9b"
+  },
+  {
+    "index": 86,
+    "timestamp": "2026-11-22T09:07:09.203703+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "21m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "87a3429c9912ce72330595823ed8d565115991403f34db5e14cb9edd30650cf1",
+    "hash": "47a53710b1ba1fe9a00c23deecfc5cda593833df7f218c7577a97985c06ae694",
+    "hmac_sig": "747ee2d5e653e691ec1072a0b25be6ed410ece2c33b114eb7e835f9346bff712"
+  },
+  {
+    "index": 87,
+    "timestamp": "2026-11-22T09:07:09.205821+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "37m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "47a53710b1ba1fe9a00c23deecfc5cda593833df7f218c7577a97985c06ae694",
+    "hash": "7e0b6bede1a8965278854c6334e4f8ad81449d56e0ddd6428ac6e278d7c082c0",
+    "hmac_sig": "34b017378d2393b6ad5ecc5815a1d86eae85d61f6b15dcac405138a359e57dc6"
+  },
+  {
+    "index": 88,
+    "timestamp": "2026-11-22T09:07:09.727921+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "7e0b6bede1a8965278854c6334e4f8ad81449d56e0ddd6428ac6e278d7c082c0",
+    "hash": "fbc7ecfc691191e217d874ade585d94be70f70746f58c489f83f39c7a4a2348a",
+    "hmac_sig": "56978a4f80eb84b1e6d95f563ef87ec2431cfbaf9e8acc78066323acb6443207"
+  },
+  {
+    "index": 89,
+    "timestamp": "2026-11-22T09:07:09.730718+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_15",
+      "reason": "load_check cycle 15"
+    },
+    "previous_hash": "fbc7ecfc691191e217d874ade585d94be70f70746f58c489f83f39c7a4a2348a",
+    "hash": "adc71277ae25b641e40faaca5e95f28b25af6c3badf5514a81e4858509b9e5a2",
+    "hmac_sig": "442978b7434d1552e78fdca4fdf418425c15727da623e6c5ce805d9080a1c764"
+  },
+  {
+    "index": 90,
+    "timestamp": "2026-11-22T09:07:42.802485+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.043,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "adc71277ae25b641e40faaca5e95f28b25af6c3badf5514a81e4858509b9e5a2",
+    "hash": "0b55ab60713bc77833f43e4d0e0a291b64ec91317714805f102b0ed767df3132",
+    "hmac_sig": "dbbd7d11fc96ee62a2e030b2fd4af3efff16ad65e710c9f1b55aff3b727f4037"
+  },
+  {
+    "index": 91,
+    "timestamp": "2026-11-22T09:07:43.218368+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "68m",
+        "cpu_pct": "3%",
+        "mem": "1733Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "0b55ab60713bc77833f43e4d0e0a291b64ec91317714805f102b0ed767df3132",
+    "hash": "2e657a090fa4cd211d07981425cc686269e832d38d86491de20ba40b5ae55be4",
+    "hmac_sig": "6a9db4b9b74ebe2d43da7d5de018876cebb0e25c2c69cbac5180c8c4085e17ad"
+  },
+  {
+    "index": 92,
+    "timestamp": "2026-11-22T09:07:43.220811+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "22m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "2e657a090fa4cd211d07981425cc686269e832d38d86491de20ba40b5ae55be4",
+    "hash": "f4031e2872941e2434618d8862582dbcd8859505a351bc1d64ef522c2b01508f",
+    "hmac_sig": "54219e072579fda59017fa9e8f8574b0df44888e125a17545f5f8eb7be9baae2"
+  },
+  {
+    "index": 93,
+    "timestamp": "2026-11-22T09:07:43.223083+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "37m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "f4031e2872941e2434618d8862582dbcd8859505a351bc1d64ef522c2b01508f",
+    "hash": "88004b5e0f7fd77ed53cec045f9fc8381901291bf8ab0665467fdda85a5c4cbe",
+    "hmac_sig": "b6224d4297d9aefc6c627845a79c28c7797e6a146cb0d0e60901598fd403d779"
+  },
+  {
+    "index": 94,
+    "timestamp": "2026-11-22T09:07:43.540618+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "88004b5e0f7fd77ed53cec045f9fc8381901291bf8ab0665467fdda85a5c4cbe",
+    "hash": "81a11de0f90ba407ad2b1fbda253585708a09fc138706bdfd721b3b9fadd3a10",
+    "hmac_sig": "c3dadf1ca28147e1963271c6dd00682e8b9a5bc35ba13d6c61aef763df845bc1"
+  },
+  {
+    "index": 95,
+    "timestamp": "2026-11-22T09:08:16.594479+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.043,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "81a11de0f90ba407ad2b1fbda253585708a09fc138706bdfd721b3b9fadd3a10",
+    "hash": "7543b04cfe42522cdaccb7886f8f5d3db54a4211140c882d81aca0f3c05db1c9",
+    "hmac_sig": "76d2c0eb429bfd20e6fbe8e9ce25249c7d34022606951eb109514309a389c588"
+  },
+  {
+    "index": 96,
+    "timestamp": "2026-11-22T09:08:17.234627+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "65m",
+        "cpu_pct": "3%",
+        "mem": "1736Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "7543b04cfe42522cdaccb7886f8f5d3db54a4211140c882d81aca0f3c05db1c9",
+    "hash": "13184f0489cacd247ba9388e541364e519bc917b9deb0feacb52f4c82b337f1c",
+    "hmac_sig": "3f099a3a20089e0cd6d93cea6ca8538f6df48e35f3fb2fdaecd5f6499125b5af"
+  },
+  {
+    "index": 97,
+    "timestamp": "2026-11-22T09:08:17.237133+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "26m",
+        "cpu_pct": "1%",
+        "mem": "724Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "13184f0489cacd247ba9388e541364e519bc917b9deb0feacb52f4c82b337f1c",
+    "hash": "7f4c93e9e4cbcb4fb832f0e1f0df0b2ecd0c518d06ec6c65b665d309760f47b2",
+    "hmac_sig": "897ec043fb0d76975df0d82e141ad5e5dad1cf95703e438386289db0ebc8f30d"
+  },
+  {
+    "index": 98,
+    "timestamp": "2026-11-22T09:08:17.239352+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "37m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "7f4c93e9e4cbcb4fb832f0e1f0df0b2ecd0c518d06ec6c65b665d309760f47b2",
+    "hash": "f8973334ddaf8fccc855d02f5c49d6588a74691cbca4ac886815d16861bf9cef",
+    "hmac_sig": "5aa98455b14cc17136d5fa235bae1817d2a5e84751f60547d9839a3ac20f98e5"
+  },
+  {
+    "index": 99,
+    "timestamp": "2026-11-22T09:08:17.780464+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "f8973334ddaf8fccc855d02f5c49d6588a74691cbca4ac886815d16861bf9cef",
+    "hash": "6b83473099c82cbb08bf555b7dad0cdd9001636d22f8ea2ddeb4a9a5666d8fee",
+    "hmac_sig": "cbdb50f01fdb59af55ed7f0691f287de4bb59e1eba2571308b75087f918ecb3b"
+  },
+  {
+    "index": 100,
+    "timestamp": "2026-11-22T09:08:50.834905+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.034,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "6b83473099c82cbb08bf555b7dad0cdd9001636d22f8ea2ddeb4a9a5666d8fee",
+    "hash": "9fd97a9160126c59ded3707172a2423a694b3bc76b10c1f5860c9fa7df886c89",
+    "hmac_sig": "fade8e0fb0f909015b8c22b6c9f306481513e3c14d2289522c886590e4fef021"
+  },
+  {
+    "index": 101,
+    "timestamp": "2026-11-22T09:08:51.250212+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "63m",
+        "cpu_pct": "3%",
+        "mem": "1738Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "9fd97a9160126c59ded3707172a2423a694b3bc76b10c1f5860c9fa7df886c89",
+    "hash": "588c653866de24433a9608295e4683f518849c949937e2d3dd8ed56eb33b5e0b",
+    "hmac_sig": "e99f4e33594e655f5e096816a693455894af17f5e653016f633c60085ceed2af"
+  },
+  {
+    "index": 102,
+    "timestamp": "2026-11-22T09:08:51.252615+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "17m",
+        "cpu_pct": "0%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "588c653866de24433a9608295e4683f518849c949937e2d3dd8ed56eb33b5e0b",
+    "hash": "b723be0eafdb30875e6602a968521bbf89e342f8c73afb07b9d4cc0dd2c4e0fe",
+    "hmac_sig": "062089c0ea5a7926d2ddc623a2d482486ad31f3d217a57c7e43a60985e5610af"
+  },
+  {
+    "index": 103,
+    "timestamp": "2026-11-22T09:08:51.255149+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "34m",
+        "cpu_pct": "1%",
+        "mem": "709Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "b723be0eafdb30875e6602a968521bbf89e342f8c73afb07b9d4cc0dd2c4e0fe",
+    "hash": "7a0517b90cd36673002c0282e7721c954a4c1c1cc483f79294b4f3cf0338e3c0",
+    "hmac_sig": "9a46d8bb0568298807f52961d13661fac96436189536439112d5b011d0af06a9"
+  },
+  {
+    "index": 104,
+    "timestamp": "2026-11-22T09:08:51.564080+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "7a0517b90cd36673002c0282e7721c954a4c1c1cc483f79294b4f3cf0338e3c0",
+    "hash": "dac95e21b61f31326a00f36457e6658d58807a3a5c973e3923340c3933c72e6e",
+    "hmac_sig": "548f8549dd169640cf890800e9f56fa794a3a825b7076c4543e1e50260ff73aa"
+  },
+  {
+    "index": 105,
+    "timestamp": "2026-11-22T09:08:51.566519+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_18",
+      "reason": "load_check cycle 18"
+    },
+    "previous_hash": "dac95e21b61f31326a00f36457e6658d58807a3a5c973e3923340c3933c72e6e",
+    "hash": "cbd9c4f9dfcbe60c2fc5d4c2dea6e3bfb0cb43c4a10dbb73e8eae7339d01e25c",
+    "hmac_sig": "5235b69844ada8c0e4476618dee18bac92927af7f110c2b9b61e8a8ae0751d04"
+  },
+  {
+    "index": 106,
+    "timestamp": "2026-11-22T09:09:24.626495+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.065,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "cbd9c4f9dfcbe60c2fc5d4c2dea6e3bfb0cb43c4a10dbb73e8eae7339d01e25c",
+    "hash": "7b29bbb1c7ecdca243e124811a69e9250e887c6e00aab0a1010d5c6972100803",
+    "hmac_sig": "50c974784c7fa5dbce53e825eb3097101934d3483d2ca1899a52c3203f8ccb1c"
+  },
+  {
+    "index": 107,
+    "timestamp": "2026-11-22T09:09:25.254817+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "87m",
+        "cpu_pct": "4%",
+        "mem": "1741Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "7b29bbb1c7ecdca243e124811a69e9250e887c6e00aab0a1010d5c6972100803",
+    "hash": "ec9340ca0a456809a471a0108d9f7be0cd6d42a013135cf8d43b87be54e019c9",
+    "hmac_sig": "6d81a894eef6bd007db7bfae0fe917e4e2238281e9c0cc6ee3eb79302e57d691"
+  },
+  {
+    "index": 108,
+    "timestamp": "2026-11-22T09:09:25.257361+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "726Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "ec9340ca0a456809a471a0108d9f7be0cd6d42a013135cf8d43b87be54e019c9",
+    "hash": "5473050c67ebe0c941d578da1a23d1aa2221f9d25506da0d27d5d486d06ff6fc",
+    "hmac_sig": "32ced55b24ed89f75f3f4a6c2a919789acd88da28f0ad5cc9464d18cdd05cdd4"
+  },
+  {
+    "index": 109,
+    "timestamp": "2026-11-22T09:09:25.259941+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "35m",
+        "cpu_pct": "1%",
+        "mem": "710Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "5473050c67ebe0c941d578da1a23d1aa2221f9d25506da0d27d5d486d06ff6fc",
+    "hash": "2a053fe6734c3de1ffc1869b3a92d43ad5a019c1d7c5b8b0040da766ec52091b",
+    "hmac_sig": "1580e1bf7f4a12ba3220958c5e7ec4889ae2a7990ea7b3b276d806e158a5c8a5"
+  },
+  {
+    "index": 110,
+    "timestamp": "2026-11-22T09:09:25.781962+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "2a053fe6734c3de1ffc1869b3a92d43ad5a019c1d7c5b8b0040da766ec52091b",
+    "hash": "28d2bc58b88af5734b4ff1b174bdcae16ee352d330f5252cc6893cd83d599eea",
+    "hmac_sig": "fd03c3d41abd3069ef49ef2d9cc8882a14498247e61707fabd06e0a5b51506d0"
+  },
+  {
+    "index": 111,
+    "timestamp": "2026-11-22T09:09:58.866411+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.058,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "28d2bc58b88af5734b4ff1b174bdcae16ee352d330f5252cc6893cd83d599eea",
+    "hash": "f2adbba3571f901b09350b3b3055477343dfcd6e1d2d6a8ace89e5225248defd",
+    "hmac_sig": "09e354dcafd8a38c965815e6e5f0ff51a21a99dadb340cbac6b274c2ad20b038"
+  },
+  {
+    "index": 112,
+    "timestamp": "2026-11-22T09:09:59.287483+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "64m",
+        "cpu_pct": "3%",
+        "mem": "1742Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "f2adbba3571f901b09350b3b3055477343dfcd6e1d2d6a8ace89e5225248defd",
+    "hash": "ff71477739a4d32746a2a0d6fd01266ac7674992c221c71b016f42d8fc0ff898",
+    "hmac_sig": "00abd85b1c7996eed27e43eafe9dc964da9365b5ed26dcb816b81010231b6472"
+  },
+  {
+    "index": 113,
+    "timestamp": "2026-11-22T09:09:59.290195+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "726Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "ff71477739a4d32746a2a0d6fd01266ac7674992c221c71b016f42d8fc0ff898",
+    "hash": "5c26002b9429140d1cd047c4877ba0d3024cfc9bcc4688e74109f333c1f1d3df",
+    "hmac_sig": "77b2e7d9058f36a3d99bc10f2a1f0490caafc4776bc9d833d1d7e7c6813b6d8a"
+  },
+  {
+    "index": 114,
+    "timestamp": "2026-11-22T09:09:59.292563+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "711Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "5c26002b9429140d1cd047c4877ba0d3024cfc9bcc4688e74109f333c1f1d3df",
+    "hash": "cfdf72bb638be3a73172ba0cd0ccbc18988c428f37c97b7019215d82d17a028b",
+    "hmac_sig": "bbb59bdec9e7b96c311efd4bffbd6320a18dbef7d2bde73118a6c8c10d37f9e6"
+  },
+  {
+    "index": 115,
+    "timestamp": "2026-11-22T09:09:59.604098+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "cfdf72bb638be3a73172ba0cd0ccbc18988c428f37c97b7019215d82d17a028b",
+    "hash": "a9e5046044d13b977fc9752efdb2d9ba5489a29e9fb90cb9ad1c517be6257188",
+    "hmac_sig": "1da9acd9289ca748308171f29d77bf006f08609591d6378e7fa835d6f60af563"
+  },
+  {
+    "index": 116,
+    "timestamp": "2026-11-22T09:10:32.658439+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.643,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "a9e5046044d13b977fc9752efdb2d9ba5489a29e9fb90cb9ad1c517be6257188",
+    "hash": "9d275127d3895edda2af9c79406474cc928626973d796cece8a511c5e57ae370",
+    "hmac_sig": "ce19c6c8465c29977a619433fc81398c9740f720e64df8dd1d922211dfb6fa00"
+  },
+  {
+    "index": 117,
+    "timestamp": "2026-11-22T09:10:33.312603+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "86m",
+        "cpu_pct": "4%",
+        "mem": "1742Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "9d275127d3895edda2af9c79406474cc928626973d796cece8a511c5e57ae370",
+    "hash": "507ab34a96e6c97885cd79f420cd9d27bbba50003ce5c2bc2424bec3cad8f55e",
+    "hmac_sig": "b6f5fecccff755f12a69cf61083cedd098a0d21da48a047643c5cc2409923ce7"
+  },
+  {
+    "index": 118,
+    "timestamp": "2026-11-22T09:10:33.315283+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "24m",
+        "cpu_pct": "1%",
+        "mem": "726Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "507ab34a96e6c97885cd79f420cd9d27bbba50003ce5c2bc2424bec3cad8f55e",
+    "hash": "2cdfee31ea0287334fe7818f55e48c86a3e3279ed6224a51e0078dec99af03c5",
+    "hmac_sig": "dce1b221b334fa97d621b980be04b12944a490221f89c52eea719c86aea4114a"
+  },
+  {
+    "index": 119,
+    "timestamp": "2026-11-22T09:10:33.318256+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "709Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "2cdfee31ea0287334fe7818f55e48c86a3e3279ed6224a51e0078dec99af03c5",
+    "hash": "536cf7858e88c1546cb77021f582d83536bafc47bfe28ccc7b17aea5123ba1c4",
+    "hmac_sig": "9d30cef6f0b27a8a07aaaa76db309f63f4eae2326a1d40eb3e54b60a69d29119"
+  },
+  {
+    "index": 120,
+    "timestamp": "2026-11-22T09:10:33.852793+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "536cf7858e88c1546cb77021f582d83536bafc47bfe28ccc7b17aea5123ba1c4",
+    "hash": "34bd0622c7023f7b6f4c2c9259d63cff602f5e48168fa7c82ae9a26e458932cc",
+    "hmac_sig": "660685f1c0d415a1e0c4a5a4322d5da03db16dce26b58bdab1b85dcd8b83a09d"
+  },
+  {
+    "index": 121,
+    "timestamp": "2026-11-22T09:10:33.856064+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_21",
+      "reason": "load_check cycle 21"
+    },
+    "previous_hash": "34bd0622c7023f7b6f4c2c9259d63cff602f5e48168fa7c82ae9a26e458932cc",
+    "hash": "0f085382b0fdfb4fe5ce949539e5c2547c24367cc33c845e78b4b4eefa479138",
+    "hmac_sig": "3a5ede8c815d163f6829f0f18be3daea1e40ce49a7d5bc8fcbc5bd69a5a87a23"
+  },
+  {
+    "index": 122,
+    "timestamp": "2026-11-22T09:11:06.898816+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.042,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "0f085382b0fdfb4fe5ce949539e5c2547c24367cc33c845e78b4b4eefa479138",
+    "hash": "e75bdde1c6f7e23dbd03fb60d7629a6a90cd8b96ed4369c11e83a1aaf998a9e1",
+    "hmac_sig": "1eda960fcd090c11d5737954661b2fe82bd9000c900e3540ad4a37f345faa135"
+  },
+  {
+    "index": 123,
+    "timestamp": "2026-11-22T09:11:07.317188+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "68m",
+        "cpu_pct": "3%",
+        "mem": "1743Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "e75bdde1c6f7e23dbd03fb60d7629a6a90cd8b96ed4369c11e83a1aaf998a9e1",
+    "hash": "a930d5dfb6f2cd39f0bd27c449811c50cb849424f40f5996f7b89a857cf73292",
+    "hmac_sig": "a8817638e4fe47eda5cc1a775ffd28af0b183b48cc8a6783635feac97bfb91ed"
+  },
+  {
+    "index": 124,
+    "timestamp": "2026-11-22T09:11:07.319918+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "a930d5dfb6f2cd39f0bd27c449811c50cb849424f40f5996f7b89a857cf73292",
+    "hash": "1da13c3629bfccccb9da28835ffb3f723dded2373eb7a62e38bc2596b3d9c56a",
+    "hmac_sig": "e3e265f3dc60eb335035d1283982479bfb72380d9b27c020dfd9fe0cc56b8db0"
+  },
+  {
+    "index": 125,
+    "timestamp": "2026-11-22T09:11:07.323002+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "707Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "1da13c3629bfccccb9da28835ffb3f723dded2373eb7a62e38bc2596b3d9c56a",
+    "hash": "b8b6e9841665e9111c746ddc2bbaad0bb0242146638d37057acd67991914c4b4",
+    "hmac_sig": "a7d029818962dde826ea3b6d0eb39a6733edad7dd10865aaf235684ec2db04ee"
+  },
+  {
+    "index": 126,
+    "timestamp": "2026-11-22T09:11:07.638215+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "b8b6e9841665e9111c746ddc2bbaad0bb0242146638d37057acd67991914c4b4",
+    "hash": "0d16a0e8cca29de3be2e4d9a8e4e7718bc9136dbacd2884b7faef5e09078e1d2",
+    "hmac_sig": "62a6d68806cd04a510e449d6182a6bada03d00c55ab67e425b87fbbc0ddc3106"
+  },
+  {
+    "index": 127,
+    "timestamp": "2026-11-22T09:11:40.690509+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.042,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "0d16a0e8cca29de3be2e4d9a8e4e7718bc9136dbacd2884b7faef5e09078e1d2",
+    "hash": "aad1f23ac3c02e0f0b2512b616cacc8a3eebdede8aa000d63e879a458aa5e631",
+    "hmac_sig": "6bf571f6f13ccf005c71e683d093209e2f6b1cab035912699a6937cd620c9507"
+  },
+  {
+    "index": 128,
+    "timestamp": "2026-11-22T09:11:41.332057+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "66m",
+        "cpu_pct": "3%",
+        "mem": "1743Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "aad1f23ac3c02e0f0b2512b616cacc8a3eebdede8aa000d63e879a458aa5e631",
+    "hash": "479825b723eebec1cca2659bf3dc2ebb5ff43780b2f6a7c0de6a604d9c785e98",
+    "hmac_sig": "9c9ae7769bbc3446ac65128af24cc89310d80b18debd4a2377d003232ab73658"
+  },
+  {
+    "index": 129,
+    "timestamp": "2026-11-22T09:11:41.334783+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "24m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "479825b723eebec1cca2659bf3dc2ebb5ff43780b2f6a7c0de6a604d9c785e98",
+    "hash": "cd0d8c802f3477ca4684eddea444910680a5f58d3d70ddb6b4904bdddc25fae1",
+    "hmac_sig": "e2047d8e35b49f1cfacbf0d810209d2da264a38700e0dafb2705df1ab80e95c7"
+  },
+  {
+    "index": 130,
+    "timestamp": "2026-11-22T09:11:41.337588+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "39m",
+        "cpu_pct": "1%",
+        "mem": "708Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "cd0d8c802f3477ca4684eddea444910680a5f58d3d70ddb6b4904bdddc25fae1",
+    "hash": "9c4e7dd793b4f864821efa19745e32b9a7640dfcb4e96ae855850ef5ad557296",
+    "hmac_sig": "7cf4821d3d2b3c34266bd14b49c2c4eee707d2afc3187a0a5bda669679703d2f"
+  },
+  {
+    "index": 131,
+    "timestamp": "2026-11-22T09:11:41.869062+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "9c4e7dd793b4f864821efa19745e32b9a7640dfcb4e96ae855850ef5ad557296",
+    "hash": "b01e1c62c300eb01582f1743baef00195f13c5a476b84c5443008a417b90852f",
+    "hmac_sig": "3c7d0c5c2d5a6aca0d65c5960fd90b20f1ed06460412a5c1116a3d5444f4f924"
+  },
+  {
+    "index": 132,
+    "timestamp": "2026-11-22T09:12:15.930641+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.058,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "b01e1c62c300eb01582f1743baef00195f13c5a476b84c5443008a417b90852f",
+    "hash": "ea335c62b332a6f28a462f55e52770ca514529b5c30911b3accc833f55aaddaa",
+    "hmac_sig": "3209e11eacad77007f341a063209fc0ab46fa84e072fa957d07da04a52d3dbe5"
+  },
+  {
+    "index": 133,
+    "timestamp": "2026-11-22T09:12:16.360106+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "67m",
+        "cpu_pct": "3%",
+        "mem": "1746Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "ea335c62b332a6f28a462f55e52770ca514529b5c30911b3accc833f55aaddaa",
+    "hash": "63b30f8c5915c6e49047a1edc596afbafbd30944d846b3695142af0eb9ec6542",
+    "hmac_sig": "fdafa7561d0815dbc1368768395181ee781297cb97f172eddb459b8fc4e967a8"
+  },
+  {
+    "index": 134,
+    "timestamp": "2026-11-22T09:12:16.362804+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "22m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "63b30f8c5915c6e49047a1edc596afbafbd30944d846b3695142af0eb9ec6542",
+    "hash": "1bf7e7f33423e9d6b6dc59a6ef85ec444459aae5c09b4648324e3175049a68ef",
+    "hmac_sig": "99f5cf0f80bd5139c691cca2f915a8aab3171b440634b0b422737d7a3147db3d"
+  },
+  {
+    "index": 135,
+    "timestamp": "2026-11-22T09:12:16.365333+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "37m",
+        "cpu_pct": "1%",
+        "mem": "709Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "1bf7e7f33423e9d6b6dc59a6ef85ec444459aae5c09b4648324e3175049a68ef",
+    "hash": "48d1e9fc0271c844457e6ed926b3c7770222876cc574c4be1f6ade14981b9da6",
+    "hmac_sig": "a5dbf4e88663f77928c99be9684cf7f340ee65ba8caa24ab269b130e6a7d6e81"
+  },
+  {
+    "index": 136,
+    "timestamp": "2026-11-22T09:12:16.687599+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "48d1e9fc0271c844457e6ed926b3c7770222876cc574c4be1f6ade14981b9da6",
+    "hash": "7d72eda137f2fc1b23bd4cfa241ecf8555876dc2eca20653cc5de0f2a434daa7",
+    "hmac_sig": "4c794928312cb12ff11f4be37069cb6c8905a41a7302f558ea2e193f3c836aa1"
+  },
+  {
+    "index": 137,
+    "timestamp": "2026-11-22T09:12:16.690334+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_24",
+      "reason": "load_check cycle 24"
+    },
+    "previous_hash": "7d72eda137f2fc1b23bd4cfa241ecf8555876dc2eca20653cc5de0f2a434daa7",
+    "hash": "34931152577baafd3e5dc8c4d32e728c21ba30e01bfbb66ea985d4c0ec2a2d66",
+    "hmac_sig": "6164e0bbcea4d93ce1fe62dd69cb54ffad67e78f0550d334f32ef1db30509ee5"
+  },
+  {
+    "index": 138,
+    "timestamp": "2026-11-22T09:12:49.747082+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.039,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "34931152577baafd3e5dc8c4d32e728c21ba30e01bfbb66ea985d4c0ec2a2d66",
+    "hash": "edb6157d1348b314c92acc30b4fae3aa44937684e24178eb4006fd8cc29df1b8",
+    "hmac_sig": "38e86c8e83a1d47dce12d4c81782f6371f93761af7d479a0ad2c59c1fcaf3843"
+  },
+  {
+    "index": 139,
+    "timestamp": "2026-11-22T09:12:50.375371+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "61m",
+        "cpu_pct": "3%",
+        "mem": "1748Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "edb6157d1348b314c92acc30b4fae3aa44937684e24178eb4006fd8cc29df1b8",
+    "hash": "c675095e14a3fbaf7f437020b0bc982bcaba34142c5323faf6d5e6b12a815ef9",
+    "hmac_sig": "35b6460c9b7e7071f2c4fdd68557140405ec40eeebe39b538a6e2d4258e67703"
+  },
+  {
+    "index": 140,
+    "timestamp": "2026-11-22T09:12:50.378120+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "18m",
+        "cpu_pct": "0%",
+        "mem": "727Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "c675095e14a3fbaf7f437020b0bc982bcaba34142c5323faf6d5e6b12a815ef9",
+    "hash": "f114881cc2f16ecf03cd4cf395cf4ed17edbea967438e948db9c36d1f9af8d7c",
+    "hmac_sig": "dc25011c6fe11b7696f74c7d96bb986167f7711dbfa954cfeeecf275e7acde3b"
+  },
+  {
+    "index": 141,
+    "timestamp": "2026-11-22T09:12:50.380833+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "40m",
+        "cpu_pct": "2%",
+        "mem": "709Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "f114881cc2f16ecf03cd4cf395cf4ed17edbea967438e948db9c36d1f9af8d7c",
+    "hash": "b64310bd4d0a9ff9f084144114acf3b60ad27672b9665042425d04dffda27c56",
+    "hmac_sig": "37405354558af48515bbb9ea1f4a2e0c0d693cd399558ce2f65efa9ebf80d359"
+  },
+  {
+    "index": 142,
+    "timestamp": "2026-11-22T09:12:50.912195+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "b64310bd4d0a9ff9f084144114acf3b60ad27672b9665042425d04dffda27c56",
+    "hash": "4c9fa34cf8f2ded8a4f7622266d25cc37bd33eef6dbec0010fd152d6756c36bf",
+    "hmac_sig": "d276d91a0497dc681c79022affab4f8d3cc68917f2904a568d9365d10d281d1b"
+  },
+  {
+    "index": 143,
+    "timestamp": "2026-11-22T09:13:23.987759+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.043,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "4c9fa34cf8f2ded8a4f7622266d25cc37bd33eef6dbec0010fd152d6756c36bf",
+    "hash": "dd7a05e76e42334d6b43bc651011a53767903812d2a8b997d101d1c46e10f6d2",
+    "hmac_sig": "844266621289055cefa5c69fb2cb3e8fea12a13231322e1f8c697ed384081656"
+  },
+  {
+    "index": 144,
+    "timestamp": "2026-11-22T09:13:24.409571+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "69m",
+        "cpu_pct": "3%",
+        "mem": "1749Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "dd7a05e76e42334d6b43bc651011a53767903812d2a8b997d101d1c46e10f6d2",
+    "hash": "4e1b078fd95fe0e80032e62c5d0d7d8b94c188279ca4f657cfa1055c3f74f66d",
+    "hmac_sig": "c17df2bbc6e6de9b6ed84cb8f245a79ba4096c07a47d2e28526bef66e95c80af"
+  },
+  {
+    "index": 145,
+    "timestamp": "2026-11-22T09:13:24.412578+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "20m",
+        "cpu_pct": "1%",
+        "mem": "726Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "4e1b078fd95fe0e80032e62c5d0d7d8b94c188279ca4f657cfa1055c3f74f66d",
+    "hash": "0dace1a238752961796ec1a166ade8ecdaca4459bfea625fae6f6bf9548083b6",
+    "hmac_sig": "737746e711d8ec5c290c4446507605c693e7862ad4e1b7f326caf6f76bd3eac8"
+  },
+  {
+    "index": 146,
+    "timestamp": "2026-11-22T09:13:24.415600+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "35m",
+        "cpu_pct": "1%",
+        "mem": "712Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "0dace1a238752961796ec1a166ade8ecdaca4459bfea625fae6f6bf9548083b6",
+    "hash": "b881de06f37ffcfc802a36c84a22a0b949eb6e173ef0c94c6ee8d6b369f0784f",
+    "hmac_sig": "b681fc75ea0409b2c3bbb535002ce9f48e41acb8b37310554fae77389d9824f0"
+  },
+  {
+    "index": 147,
+    "timestamp": "2026-11-22T09:13:24.728595+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "b881de06f37ffcfc802a36c84a22a0b949eb6e173ef0c94c6ee8d6b369f0784f",
+    "hash": "cc5056fbb9864b6c8a020223ce57b762603d9c8454436d0f78fc0918f70b9ef4",
+    "hmac_sig": "9e8c78403d292aa9f2137143f0cf6ee62f21de6d3f2f47dc5230c75802428f4e"
+  },
+  {
+    "index": 148,
+    "timestamp": "2026-11-22T09:13:57.778404+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.043,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "cc5056fbb9864b6c8a020223ce57b762603d9c8454436d0f78fc0918f70b9ef4",
+    "hash": "9b235f0308d710313d2f454467f08e20f1670c7c4b5b2e887d84f37c3ab3fb7b",
+    "hmac_sig": "17c44abe0d8e9ed087e4a2f3df08b012735d50e2fb3567dca3d5f10dcccb0b53"
+  },
+  {
+    "index": 149,
+    "timestamp": "2026-11-22T09:13:58.448993+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "69m",
+        "cpu_pct": "3%",
+        "mem": "1749Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "9b235f0308d710313d2f454467f08e20f1670c7c4b5b2e887d84f37c3ab3fb7b",
+    "hash": "2353c2a737f1b79230fa35dded24073d0fc672344c857071d3d79e285dc3b6e8",
+    "hmac_sig": "b52ce31ea3f6ab3c38580e36e7ba5b133fccd5769bcd7070e145d78e64c93985"
+  },
+  {
+    "index": 150,
+    "timestamp": "2026-11-22T09:13:58.451994+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "25m",
+        "cpu_pct": "1%",
+        "mem": "727Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "2353c2a737f1b79230fa35dded24073d0fc672344c857071d3d79e285dc3b6e8",
+    "hash": "4c824226e52240205f632f0b94f7a9470f12bcb15afff96b7d13f5be8a0bd870",
+    "hmac_sig": "7305320ee6732c3f67e3bb1223b382eaf12f885678f6c6c813b0bc6182ef0738"
+  },
+  {
+    "index": 151,
+    "timestamp": "2026-11-22T09:13:58.454571+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "38m",
+        "cpu_pct": "1%",
+        "mem": "713Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "4c824226e52240205f632f0b94f7a9470f12bcb15afff96b7d13f5be8a0bd870",
+    "hash": "1c5461aa1bdd9af8766445e4691f45ab2090f02077e1d32bab57fd0d5852134d",
+    "hmac_sig": "675813e047a9bb4c8f0d12a8b82563109eeecb2f76ddc22e99f4f610344cec3f"
+  },
+  {
+    "index": 152,
+    "timestamp": "2026-11-22T09:13:58.988188+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "1c5461aa1bdd9af8766445e4691f45ab2090f02077e1d32bab57fd0d5852134d",
+    "hash": "6cedbfc16caa61a7bd880d14835b03b3d8f2b24f721d846d0e9cfc0cc9b96903",
+    "hmac_sig": "4f7589003740a0600de5a28254bd7923762e9f18b02c0d66f52832a42b9beb98"
+  },
+  {
+    "index": 153,
+    "timestamp": "2026-11-22T09:13:58.991132+00:00",
+    "data": {
+      "type": "AMF_DECISION",
+      "component": "AMF",
+      "decision": "slice_rebalance",
+      "target": "UE_batch_27",
+      "reason": "load_check cycle 27"
+    },
+    "previous_hash": "6cedbfc16caa61a7bd880d14835b03b3d8f2b24f721d846d0e9cfc0cc9b96903",
+    "hash": "862029012f53441b6b6f1ed986d7170b68327f8d03e9079022247a6a2a15350b",
+    "hmac_sig": "aaa05da655e5c6a7adea09bad2b9a54333c62a181862ac0b6c6f8890d8a662c4"
+  },
+  {
+    "index": 154,
+    "timestamp": "2026-11-22T09:14:32.082481+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.04,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "862029012f53441b6b6f1ed986d7170b68327f8d03e9079022247a6a2a15350b",
+    "hash": "4a5fcef6078055207ea90170d70d840a5dd8bb789963e068c77555dd92314b2b",
+    "hmac_sig": "8023399875df21335d4895d529a8f9433f17c4b103a9844cf6ffb1cee7d5b547"
+  },
+  {
+    "index": 155,
+    "timestamp": "2026-11-22T09:14:32.509250+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "109m",
+        "cpu_pct": "5%",
+        "mem": "1748Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "4a5fcef6078055207ea90170d70d840a5dd8bb789963e068c77555dd92314b2b",
+    "hash": "c9c7c0773ae7245a9f9b9cfef3fb2cf06be81566423c19523d3cb0301f46fe19",
+    "hmac_sig": "5f597eea4e927f52e9aff54de53521956c6a8c93312802abe83374b1878b728e"
+  },
+  {
+    "index": 156,
+    "timestamp": "2026-11-22T09:14:32.512272+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "23m",
+        "cpu_pct": "1%",
+        "mem": "727Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "c9c7c0773ae7245a9f9b9cfef3fb2cf06be81566423c19523d3cb0301f46fe19",
+    "hash": "fb071047b10285966192a407b037beee4fd21a1d559c634f754a54166b6fd4f5",
+    "hmac_sig": "b94cad002a5b68fb2178c9c61920e9ca27b5fe98ca116cef9923f03d751f8149"
+  },
+  {
+    "index": 157,
+    "timestamp": "2026-11-22T09:14:32.515184+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "37m",
+        "cpu_pct": "1%",
+        "mem": "714Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "fb071047b10285966192a407b037beee4fd21a1d559c634f754a54166b6fd4f5",
+    "hash": "3256527b660382719e27a904429dee6577bf96005cb501c1faac51abaf6957c2",
+    "hmac_sig": "ffe0ab176fb5707832420e53d5a555b3ffba031fcc0ac4a338bc2b67ef1c6431"
+  },
+  {
+    "index": 158,
+    "timestamp": "2026-11-22T09:14:32.833856+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "3256527b660382719e27a904429dee6577bf96005cb501c1faac51abaf6957c2",
+    "hash": "e9cfde87db525c2b4c7b955d0ac1411fbf303c3edbc647ace55434085946509e",
+    "hmac_sig": "4f0df5695cb5ec9702a8f7a0314d9782d7c150d6daba9d4685b6f9b826edf90b"
+  },
+  {
+    "index": 159,
+    "timestamp": "2026-11-22T09:15:05.874987+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "upf_latency_ms",
+      "value": 0.06,
+      "unit": "ms",
+      "source": "ping",
+      "node": "6g->ogstun->UPF"
+    },
+    "previous_hash": "e9cfde87db525c2b4c7b955d0ac1411fbf303c3edbc647ace55434085946509e",
+    "hash": "b43e0ca38851d8ba09c18ee0d068a0a52881000f4d181739d2d3b412c0aa1d16",
+    "hmac_sig": "6d53fb37b7940856fd3b8843f231dc45830a18118d97a779f8ae929943e87458"
+  },
+  {
+    "index": 160,
+    "timestamp": "2026-11-22T09:15:06.554893+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "58m",
+        "cpu_pct": "2%",
+        "mem": "1748Mi",
+        "mem_pct": "22%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-cp"
+    },
+    "previous_hash": "b43e0ca38851d8ba09c18ee0d068a0a52881000f4d181739d2d3b412c0aa1d16",
+    "hash": "23b883ef10377311c393a3e92d25452f478105c4d106c05d6ce620021e17ddb7",
+    "hmac_sig": "37e936d715e5c22e1217f7ec81331fbc815f9e5e6b731e13036d293df97c1a30"
+  },
+  {
+    "index": 161,
+    "timestamp": "2026-11-22T09:15:06.557955+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "20m",
+        "cpu_pct": "1%",
+        "mem": "725Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-ran"
+    },
+    "previous_hash": "23b883ef10377311c393a3e92d25452f478105c4d106c05d6ce620021e17ddb7",
+    "hash": "fbd05e2ca88a32be9efb75435f85b127ecc1c56035b3fcf9d96377038fdd7fa5",
+    "hmac_sig": "3b34c89f07ebbc3121e60302c38a4fa68d8b6c3c3df8f1502b7313f063c3668d"
+  },
+  {
+    "index": 162,
+    "timestamp": "2026-11-22T09:15:06.560788+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "node_resources",
+      "value": {
+        "cpu": "36m",
+        "cpu_pct": "1%",
+        "mem": "712Mi",
+        "mem_pct": "9%"
+      },
+      "unit": "k3s_top",
+      "source": "kubectl_top",
+      "node": "vm-upf"
+    },
+    "previous_hash": "fbd05e2ca88a32be9efb75435f85b127ecc1c56035b3fcf9d96377038fdd7fa5",
+    "hash": "451d06f917ad98694c8fb1bc9d0aa909618306a8f41640bbfef72311885e94ce",
+    "hmac_sig": "5bafd7f2ae4358aea6611bf29c66343979d0d55fc9d2a6a7bea5580a558727e2"
+  },
+  {
+    "index": 163,
+    "timestamp": "2026-11-22T09:15:07.084497+00:00",
+    "data": {
+      "type": "QOS_METRIC",
+      "metric_name": "active_ue_count",
+      "value": 0,
+      "unit": "count",
+      "source": "ssh_vmran",
+      "node": "vmran"
+    },
+    "previous_hash": "451d06f917ad98694c8fb1bc9d0aa909618306a8f41640bbfef72311885e94ce",
+    "hash": "9d7528d8b0bff18107ff522292ebd54a4f26aa5e3c89e9f19f91072bf3b52d1f",
+    "hmac_sig": "d842cde12f2fac9268a144c66c097f295e58ef3ddd26c5f596c5cd25ca5a67c0"
+  }
+]

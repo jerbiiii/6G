@@ -1,0 +1,8 @@
+=== AT12 : Health Edge ===
+{"status": "UP", "node": "vm-ran-edge"}
+=== AT12 : Health Cloud ===
+{"status": "UP", "node": "vm-cp-cloud"}
+=== AT12 : Prediction Edge (URLLC) ===
+{"node": "vm-ran-edge", "inputs": {"latence_ms": 2.5, "debit_mbps": 80.0, "pertes_pct": 0.05}, "prediction": "URLLC", "classe": 1, "confiance": 1.0, "inference_ms": 0.6518}
+=== AT12 : Prediction Cloud (eMBB) ===
+{"node": "vm-cp-cloud", "inputs": {"latence_ms": 12.0, "debit_mbps": 150.0, "pertes_pct": 0.3}, "prediction": "eMBB", "classe": 0, "confiance": 1.0, "inference_ms": 0.6738}

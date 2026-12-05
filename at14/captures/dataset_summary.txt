@@ -1,0 +1,33 @@
+=== STATISTIQUES DESCRIPTIVES DU DATASET 6G TELECOM ===
+
+Nombre total d'echantillons : 597
+
+--- Répartition par Atelier Source ---
+  - AT12-EdgeIA : 40 echantillons (6.7%)
+  - AT13-ORAN : 100 echantillons (16.8%)
+  - AT5-QoS : 16 echantillons (2.7%)
+  - AT6-at6_dynamique_charge : 147 echantillons (24.6%)
+  - AT6-at6_dynamique_charge_r2 : 147 echantillons (24.6%)
+  - AT6-at6_dynamique_v2_r1 : 147 echantillons (24.6%)
+
+--- Répartition par Slice (S-NSSAI) ---
+  - eMBB : 183 echantillons (30.7%)
+  - URLLC : 202 echantillons (33.8%)
+  - mMTC : 212 echantillons (35.5%)
+
+--- Statut de Congestion ---
+  - Nominal (is_congested=0)     : 405 (67.8%)
+  - Congestionne (is_congested=1) : 192 (32.2%)
+
+--- Actions O-RAN / RIC ---
+  - HOLD : 447 (74.9%)
+  - THROTTLE : 112 (18.8%)
+  - BOOST : 38 (6.4%)
+
+--- Moyennes et Dispersions des Variables Métriques ---
+  - throughput_mbps    : min=0.10     max=207.00   moy=36.59    std=44.87   
+  - latency_ms         : min=0.21     max=7.00     moy=2.17     std=1.32    
+  - loss_pct           : min=0.00     max=0.00     moy=0.00     std=0.00    
+  - jitter_ms          : min=0.01     max=3.33     moy=0.75     std=1.18    
+  - cpu_usage_pct      : min=32.10    max=98.50    moy=77.04    std=18.46   
+  - qos_limit_mbps     : min=5.00     max=225.00   moy=53.08    std=43.79   

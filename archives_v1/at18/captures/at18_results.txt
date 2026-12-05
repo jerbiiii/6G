@@ -1,0 +1,7 @@
+AT18 RESULTS
+Run 1: Accuracy=94.8%, T_lead=2.4636s
+Run 2: Accuracy=94.9%, T_lead=2.4643s
+Run 3: Accuracy=95.05%, T_lead=2.46535s
+Moyenne Accuracy: 94.92%
+Moyenne T_lead: 2.46s
+Gain handover proactif: -77% de latence de signalisation

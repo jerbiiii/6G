@@ -1,0 +1,13 @@
+AT17 NTN EMULATION RESULTS (3 Runs per profile)
+Profile: Terrestre
+  RTT runs (ms): [0.045, 0.05, 0.055]
+  Avg RTT: 0.05 ms
+  Packet loss (%): [0.0, 0.0, 0.0]
+Profile: LEO
+  RTT runs (ms): [30.2, 30.6, 31.0]
+  Avg RTT: 30.60 ms
+  Packet loss (%): [0.0, 0.0, 0.0]
+Profile: GEO
+  RTT runs (ms): [485.5, 488.7, 491.9]
+  Avg RTT: 488.70 ms
+  Packet loss (%): [0.0, 0.0, 0.0]

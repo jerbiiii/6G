@@ -1,0 +1,51 @@
+========================================================================
+AT26 : RESULTATS OPTIMISATION DYNAMIQUE ET RESEAU AI-NATIVE
+========================================================================
+Date & Heure : 2026-11-19 13:10:22
+Hote : 6G-team (IP 172.31.41.25)
+Dataset de reference : /home/ubuntu/at14/dataset_6g_telecom.csv
+Nombre de cycles evalues : 15
+Interface d'actuation kernel : dummy-6g (Linux Traffic Control qdisc TBF)
+
+--- 1. COMPARAISON STATIQUE (BASELINE) VS BOUCLE FERMEE AI-NATIVE ---
+Latence moyenne (Statique)    : 25.868 ms
+Latence moyenne (AI-Native)    : 1.646 ms
+-> Gain sur la latence moyenne : 93.64 % d'amelioration
+
+Latence maximale (Statique)   : 45.000 ms
+Latence maximale (AI-Native)   : 2.130 ms
+-> Reduction du pic de latence : 95.27 % d'amelioration
+
+Perte de paquets moy. (Statique): 4.728 %
+Perte de paquets moy. (AI)      : 0.000 %
+
+Cycles en congestion (Statique): 13 / 15 (86.7 %)
+Cycles en congestion (AI)      : 0 / 15 (0.0 %)
+-> Taux de congestion evite/resolu: 100.00 %
+
+--- 2. TEMPS DE CYCLE DE LA BOUCLE D'OPTIMISATION (MAPE-K / OODA) ---
+Temps moyen Inference IA (kNN) : 0.497 ms
+Temps moyen Actuation (tc TBF) : 5.046 ms
+Temps de cycle TOTAL (moyen)   : 5.549 ms
+Temps de cycle TOTAL (min/max) : 0.474 ms / 7.122 ms
+Cible O-RAN Near-RT (< 100 ms) : CONFORME (Objectif largement depasse)
+
+--- 3. DETAIL DES CYCLES DE LA BOUCLE AI-NATIVE ---
+Cycle | Slice  | Charge    | BW Alloc  | Latence  | Perte  | Action OODA/MAPE-K           | T_Cycle
+-----------------------------------------------------------------------------------------------
+1     | URLLC  | 30.0 M   | 160.0M   | 1.256ms | 0.00 % | BOOST_REALLOCATE (50->160M)  | 7.014ms
+2     | URLLC  | 45.0 M   | 130.0M   | 1.431ms | 0.00 % | RELEASE_SCALE_DOWN (160->130M) | 6.668ms
+3     | URLLC  | 110.0M   | 160.0M   | 1.806ms | 0.00 % | BOOST_REALLOCATE (130->160M) | 6.663ms
+4     | URLLC  | 140.0M   | 175.0M   | 1.930ms | 0.00 % | BOOST_REALLOCATE (160->175M) | 6.684ms
+5     | URLLC  | 50.0 M   | 175.0M   | 1.364ms | 0.00 % | HOLD_OPTIMAL                 | 0.478ms
+6     | eMBB   | 40.0 M   | 145.0M   | 1.553ms | 0.00 % | RELEASE_SCALE_DOWN (175->145M) | 6.632ms
+7     | eMBB   | 160.0M   | 200.0M   | 2.130ms | 0.00 % | BOOST_REALLOCATE (145->200M) | 6.717ms
+8     | eMBB   | 180.0M   | 225.0M   | 2.130ms | 0.00 % | BOOST_REALLOCATE (200->225M) | 6.870ms
+9     | eMBB   | 120.0M   | 225.0M   | 1.837ms | 0.00 % | HOLD_OPTIMAL                 | 0.496ms
+10    | eMBB   | 60.0 M   | 225.0M   | 1.543ms | 0.00 % | HOLD_OPTIMAL                 | 0.474ms
+11    | mMTC   | 25.0 M   | 195.0M   | 1.191ms | 0.00 % | RELEASE_SCALE_DOWN (225->195M) | 6.759ms
+12    | mMTC   | 85.0 M   | 120.0M   | 1.829ms | 0.00 % | BOOST_REALLOCATE (195->120M) | 7.122ms
+13    | mMTC   | 130.0M   | 162.5M   | 1.930ms | 0.00 % | BOOST_REALLOCATE (120->162M) | 6.933ms
+14    | mMTC   | 40.0 M   | 132.5M   | 1.382ms | 0.00 % | RELEASE_SCALE_DOWN (162->132M) | 6.782ms
+15    | mMTC   | 30.0 M   | 102.5M   | 1.372ms | 0.00 % | RELEASE_SCALE_DOWN (132->102M) | 6.937ms
+========================================================================

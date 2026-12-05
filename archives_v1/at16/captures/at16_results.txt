@@ -1,0 +1,7 @@
+=== AT16 V2X & 6G COMMUNICATIONS RESULTS ===
+Run 1 | V2I-Urban (50 km/h) | PDR: 100.00% | Latency Avg: 0.05 ms (Min: 0.03 ms, Max: 0.06 ms) | Jitter: 0.01 ms
+Run 1 | V2V-Highway (130 km/h) | PDR: 98.80% | Latency Avg: 0.07 ms (Min: 0.03 ms, Max: 0.10 ms) | Jitter: 0.01 ms
+Run 2 | V2I-Urban (50 km/h) | PDR: 100.00% | Latency Avg: 0.04 ms (Min: 0.03 ms, Max: 0.06 ms) | Jitter: 0.01 ms
+Run 2 | V2V-Highway (130 km/h) | PDR: 98.80% | Latency Avg: 0.06 ms (Min: 0.03 ms, Max: 0.09 ms) | Jitter: 0.01 ms
+Run 3 | V2I-Urban (50 km/h) | PDR: 100.00% | Latency Avg: 0.05 ms (Min: 0.03 ms, Max: 0.07 ms) | Jitter: 0.01 ms
+Run 3 | V2V-Highway (130 km/h) | PDR: 98.80% | Latency Avg: 0.07 ms (Min: 0.03 ms, Max: 0.11 ms) | Jitter: 0.01 ms

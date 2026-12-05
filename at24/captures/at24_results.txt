@@ -1,0 +1,20 @@
+===== AT24 : IA Predictive 6G =====
+Dataset : /home/ubuntu/at14/dataset_6g_telecom.csv
+Echantillons totaux: 597
+Split : 478 train / 119 test (sequentiel, sans shuffle)
+
+--- Modele 1 : kNN natif (k=5) --- Cible: is_congested ---
+  TP=46  TN=19  FP=54  FN=0
+  Accuracy  : 0.5462
+  Precision : 0.4600
+  Rappel    : 1.0000
+  F1-Score  : 0.6301
+
+--- Modele 2 : Regression lineaire Ridge (lambda=1e-3, features normalisees) ---
+  Cible : latency_ms
+  Features : ['throughput_mbps', 'cpu_usage_pct', 'qos_limit_mbps', 'loss_pct', 'jitter_ms']
+  MSE : 21.9077 ms^2
+  MAE : 4.0880 ms
+  R2  : -7.1272
+
+===== FIN RESULTATS AT24 =====

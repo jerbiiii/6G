@@ -1,0 +1,814 @@
+{
+  "last_metrics": {
+    "latency_ms": 1.28,
+    "throughput_mbps": 60.62,
+    "loss_pct": 0.321,
+    "timestamp": 1795091194.220783
+  },
+  "last_decision": "THROTTLE",
+  "qos_limit_mbps": 20.0,
+  "control_loop_ms": 3.33,
+  "loop_count": 190,
+  "decisions": [
+    {
+      "t": 1795091144.903,
+      "lat_ms": 1.622,
+      "loss": 0.246,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 3.0345916748046875
+    },
+    {
+      "t": 1795091145.405,
+      "lat_ms": 1.837,
+      "loss": 0.218,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.882314682006836
+    },
+    {
+      "t": 1795091145.907,
+      "lat_ms": 2.679,
+      "loss": 0.082,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.135038375854492
+    },
+    {
+      "t": 1795091146.41,
+      "lat_ms": 2.493,
+      "loss": 0.252,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.330303192138672
+    },
+    {
+      "t": 1795091146.912,
+      "lat_ms": 2.425,
+      "loss": 0.18,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7595291137695312
+    },
+    {
+      "t": 1795091147.414,
+      "lat_ms": 3.877,
+      "loss": 0.351,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9049644470214844
+    },
+    {
+      "t": 1795091147.916,
+      "lat_ms": 3.002,
+      "loss": 0.343,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8999576568603516
+    },
+    {
+      "t": 1795091148.418,
+      "lat_ms": 4.379,
+      "loss": 0.027,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0818710327148438
+    },
+    {
+      "t": 1795091148.92,
+      "lat_ms": 2.809,
+      "loss": 0.044,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9042491912841797
+    },
+    {
+      "t": 1795091149.422,
+      "lat_ms": 2.581,
+      "loss": 0.366,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7619132995605469
+    },
+    {
+      "t": 1795091149.924,
+      "lat_ms": 0.863,
+      "loss": 0.068,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.88446044921875
+    },
+    {
+      "t": 1795091150.426,
+      "lat_ms": 1.115,
+      "loss": 0.089,
+      "decision": "BOOST",
+      "qos_mbps": 40.0,
+      "loop_ms": 1.9559860229492188
+    },
+    {
+      "t": 1795091150.928,
+      "lat_ms": 1.229,
+      "loss": 0.389,
+      "decision": "THROTTLE",
+      "qos_mbps": 32.0,
+      "loop_ms": 1.8384456634521484
+    },
+    {
+      "t": 1795091151.43,
+      "lat_ms": 4.465,
+      "loss": 0.435,
+      "decision": "THROTTLE",
+      "qos_mbps": 25.6,
+      "loop_ms": 1.7855167388916016
+    },
+    {
+      "t": 1795091151.932,
+      "lat_ms": 2.031,
+      "loss": 0.092,
+      "decision": "HOLD",
+      "qos_mbps": 25.6,
+      "loop_ms": 1.9185543060302734
+    },
+    {
+      "t": 1795091152.434,
+      "lat_ms": 1.475,
+      "loss": 0.406,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.480000000000004,
+      "loop_ms": 2.3946762084960938
+    },
+    {
+      "t": 1795091152.936,
+      "lat_ms": 3.917,
+      "loss": 0.012,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.760721206665039
+    },
+    {
+      "t": 1795091153.438,
+      "lat_ms": 1.6,
+      "loss": 0.428,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8613338470458984
+    },
+    {
+      "t": 1795091153.94,
+      "lat_ms": 4.004,
+      "loss": 0.022,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8925666809082031
+    },
+    {
+      "t": 1795091154.443,
+      "lat_ms": 2.081,
+      "loss": 0.208,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.6886463165283203
+    },
+    {
+      "t": 1795091154.945,
+      "lat_ms": 1.939,
+      "loss": 0.333,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0630359649658203
+    },
+    {
+      "t": 1795091155.447,
+      "lat_ms": 3.484,
+      "loss": 0.158,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9545555114746094
+    },
+    {
+      "t": 1795091155.949,
+      "lat_ms": 2.796,
+      "loss": 0.19,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9311904907226562
+    },
+    {
+      "t": 1795091156.452,
+      "lat_ms": 2.183,
+      "loss": 0.079,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.196788787841797
+    },
+    {
+      "t": 1795091156.953,
+      "lat_ms": 3.755,
+      "loss": 0.489,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8033981323242188
+    },
+    {
+      "t": 1795091157.455,
+      "lat_ms": 1.0,
+      "loss": 0.489,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8396377563476562
+    },
+    {
+      "t": 1795091157.957,
+      "lat_ms": 3.102,
+      "loss": 0.057,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.863718032836914
+    },
+    {
+      "t": 1795091158.46,
+      "lat_ms": 2.862,
+      "loss": 0.415,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.2270679473876953
+    },
+    {
+      "t": 1795091158.962,
+      "lat_ms": 3.358,
+      "loss": 0.297,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.878499984741211
+    },
+    {
+      "t": 1795091159.464,
+      "lat_ms": 3.352,
+      "loss": 0.318,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8761157989501953
+    },
+    {
+      "t": 1795091159.966,
+      "lat_ms": 2.877,
+      "loss": 0.085,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.049684524536133
+    },
+    {
+      "t": 1795091160.468,
+      "lat_ms": 2.438,
+      "loss": 0.484,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9330978393554688
+    },
+    {
+      "t": 1795091160.97,
+      "lat_ms": 3.236,
+      "loss": 0.451,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7991065979003906
+    },
+    {
+      "t": 1795091161.472,
+      "lat_ms": 3.076,
+      "loss": 0.377,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.950979232788086
+    },
+    {
+      "t": 1795091161.974,
+      "lat_ms": 3.083,
+      "loss": 0.038,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.3920536041259766
+    },
+    {
+      "t": 1795091162.476,
+      "lat_ms": 1.153,
+      "loss": 0.136,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.867532730102539
+    },
+    {
+      "t": 1795091162.978,
+      "lat_ms": 3.702,
+      "loss": 0.096,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.772165298461914
+    },
+    {
+      "t": 1795091163.48,
+      "lat_ms": 1.157,
+      "loss": 0.074,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 2.17437744140625
+    },
+    {
+      "t": 1795091163.982,
+      "lat_ms": 3.048,
+      "loss": 0.334,
+      "decision": "THROTTLE",
+      "qos_mbps": 24.0,
+      "loop_ms": 1.886606216430664
+    },
+    {
+      "t": 1795091164.485,
+      "lat_ms": 3.018,
+      "loss": 0.22,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.1905899047851562
+    },
+    {
+      "t": 1795091164.987,
+      "lat_ms": 1.254,
+      "loss": 0.388,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.192258834838867
+    },
+    {
+      "t": 1795091165.489,
+      "lat_ms": 3.14,
+      "loss": 0.089,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9862651824951172
+    },
+    {
+      "t": 1795091165.992,
+      "lat_ms": 4.412,
+      "loss": 0.25,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0775794982910156
+    },
+    {
+      "t": 1795091166.494,
+      "lat_ms": 2.074,
+      "loss": 0.161,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9230842590332031
+    },
+    {
+      "t": 1795091166.996,
+      "lat_ms": 3.237,
+      "loss": 0.02,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.951456069946289
+    },
+    {
+      "t": 1795091167.498,
+      "lat_ms": 3.61,
+      "loss": 0.111,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0215511322021484
+    },
+    {
+      "t": 1795091168.0,
+      "lat_ms": 2.09,
+      "loss": 0.1,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.913309097290039
+    },
+    {
+      "t": 1795091168.502,
+      "lat_ms": 1.467,
+      "loss": 0.207,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8258094787597656
+    },
+    {
+      "t": 1795091169.005,
+      "lat_ms": 4.41,
+      "loss": 0.207,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.521991729736328
+    },
+    {
+      "t": 1795091169.507,
+      "lat_ms": 4.337,
+      "loss": 0.437,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0682811737060547
+    },
+    {
+      "t": 1795091170.009,
+      "lat_ms": 1.967,
+      "loss": 0.1,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0051002502441406
+    },
+    {
+      "t": 1795091170.511,
+      "lat_ms": 4.442,
+      "loss": 0.117,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8346309661865234
+    },
+    {
+      "t": 1795091171.013,
+      "lat_ms": 0.832,
+      "loss": 0.06,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.819610595703125
+    },
+    {
+      "t": 1795091171.515,
+      "lat_ms": 1.78,
+      "loss": 0.197,
+      "decision": "HOLD",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.9412040710449219
+    },
+    {
+      "t": 1795091172.017,
+      "lat_ms": 3.452,
+      "loss": 0.123,
+      "decision": "THROTTLE",
+      "qos_mbps": 24.0,
+      "loop_ms": 1.7809867858886719
+    },
+    {
+      "t": 1795091172.519,
+      "lat_ms": 4.342,
+      "loss": 0.241,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9009113311767578
+    },
+    {
+      "t": 1795091173.021,
+      "lat_ms": 2.235,
+      "loss": 0.489,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8279552459716797
+    },
+    {
+      "t": 1795091173.523,
+      "lat_ms": 3.162,
+      "loss": 0.393,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.3560523986816406
+    },
+    {
+      "t": 1795091174.025,
+      "lat_ms": 1.916,
+      "loss": 0.371,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8398761749267578
+    },
+    {
+      "t": 1795091174.528,
+      "lat_ms": 2.133,
+      "loss": 0.202,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.2497177124023438
+    },
+    {
+      "t": 1795091175.03,
+      "lat_ms": 2.707,
+      "loss": 0.351,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0852088928222656
+    },
+    {
+      "t": 1795091175.532,
+      "lat_ms": 1.412,
+      "loss": 0.219,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9543170928955078
+    },
+    {
+      "t": 1795091176.034,
+      "lat_ms": 1.715,
+      "loss": 0.061,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7752647399902344
+    },
+    {
+      "t": 1795091176.536,
+      "lat_ms": 1.127,
+      "loss": 0.095,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.847982406616211
+    },
+    {
+      "t": 1795091177.038,
+      "lat_ms": 3.938,
+      "loss": 0.394,
+      "decision": "THROTTLE",
+      "qos_mbps": 24.0,
+      "loop_ms": 1.8665790557861328
+    },
+    {
+      "t": 1795091177.54,
+      "lat_ms": 2.986,
+      "loss": 0.191,
+      "decision": "HOLD",
+      "qos_mbps": 24.0,
+      "loop_ms": 2.1865367889404297
+    },
+    {
+      "t": 1795091178.042,
+      "lat_ms": 4.133,
+      "loss": 0.151,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8587112426757812
+    },
+    {
+      "t": 1795091178.544,
+      "lat_ms": 1.686,
+      "loss": 0.069,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8033981323242188
+    },
+    {
+      "t": 1795091179.046,
+      "lat_ms": 1.884,
+      "loss": 0.361,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9593238830566406
+    },
+    {
+      "t": 1795091179.548,
+      "lat_ms": 4.194,
+      "loss": 0.17,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9783973693847656
+    },
+    {
+      "t": 1795091180.052,
+      "lat_ms": 4.19,
+      "loss": 0.058,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 3.225088119506836
+    },
+    {
+      "t": 1795091180.554,
+      "lat_ms": 2.954,
+      "loss": 0.343,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9855499267578125
+    },
+    {
+      "t": 1795091181.057,
+      "lat_ms": 1.429,
+      "loss": 0.483,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.1126270294189453
+    },
+    {
+      "t": 1795091181.559,
+      "lat_ms": 1.993,
+      "loss": 0.181,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.294301986694336
+    },
+    {
+      "t": 1795091182.061,
+      "lat_ms": 1.881,
+      "loss": 0.305,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.046823501586914
+    },
+    {
+      "t": 1795091182.564,
+      "lat_ms": 3.53,
+      "loss": 0.331,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.105236053466797
+    },
+    {
+      "t": 1795091183.066,
+      "lat_ms": 3.645,
+      "loss": 0.14,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0494461059570312
+    },
+    {
+      "t": 1795091183.568,
+      "lat_ms": 3.731,
+      "loss": 0.443,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8885135650634766
+    },
+    {
+      "t": 1795091184.07,
+      "lat_ms": 3.556,
+      "loss": 0.327,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.8460750579833984
+    },
+    {
+      "t": 1795091184.572,
+      "lat_ms": 2.558,
+      "loss": 0.495,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.1295547485351562
+    },
+    {
+      "t": 1795091185.074,
+      "lat_ms": 1.697,
+      "loss": 0.219,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7924308776855469
+    },
+    {
+      "t": 1795091185.601,
+      "lat_ms": 2.531,
+      "loss": 0.44,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.882791519165039
+    },
+    {
+      "t": 1795091186.103,
+      "lat_ms": 3.347,
+      "loss": 0.111,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9948482513427734
+    },
+    {
+      "t": 1795091186.605,
+      "lat_ms": 4.421,
+      "loss": 0.483,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0563602447509766
+    },
+    {
+      "t": 1795091187.108,
+      "lat_ms": 3.469,
+      "loss": 0.395,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.2513866424560547
+    },
+    {
+      "t": 1795091187.61,
+      "lat_ms": 1.078,
+      "loss": 0.083,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.8448829650878906
+    },
+    {
+      "t": 1795091188.112,
+      "lat_ms": 1.423,
+      "loss": 0.248,
+      "decision": "HOLD",
+      "qos_mbps": 30.0,
+      "loop_ms": 1.947164535522461
+    },
+    {
+      "t": 1795091188.614,
+      "lat_ms": 1.464,
+      "loss": 0.402,
+      "decision": "THROTTLE",
+      "qos_mbps": 24.0,
+      "loop_ms": 1.943349838256836
+    },
+    {
+      "t": 1795091189.116,
+      "lat_ms": 3.302,
+      "loss": 0.02,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.9075870513916016
+    },
+    {
+      "t": 1795091189.618,
+      "lat_ms": 4.12,
+      "loss": 0.29,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.79290771484375
+    },
+    {
+      "t": 1795091190.12,
+      "lat_ms": 0.897,
+      "loss": 0.353,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0627975463867188
+    },
+    {
+      "t": 1795091190.622,
+      "lat_ms": 1.492,
+      "loss": 0.154,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.0494461059570312
+    },
+    {
+      "t": 1795091191.125,
+      "lat_ms": 1.318,
+      "loss": 0.082,
+      "decision": "BOOST",
+      "qos_mbps": 30.0,
+      "loop_ms": 2.2187232971191406
+    },
+    {
+      "t": 1795091191.627,
+      "lat_ms": 1.602,
+      "loss": 0.243,
+      "decision": "HOLD",
+      "qos_mbps": 30.0,
+      "loop_ms": 2.2330284118652344
+    },
+    {
+      "t": 1795091192.129,
+      "lat_ms": 2.208,
+      "loss": 0.092,
+      "decision": "HOLD",
+      "qos_mbps": 30.0,
+      "loop_ms": 2.081155776977539
+    },
+    {
+      "t": 1795091192.632,
+      "lat_ms": 2.035,
+      "loss": 0.342,
+      "decision": "THROTTLE",
+      "qos_mbps": 24.0,
+      "loop_ms": 2.308368682861328
+    },
+    {
+      "t": 1795091193.134,
+      "lat_ms": 2.391,
+      "loss": 0.065,
+      "decision": "HOLD",
+      "qos_mbps": 24.0,
+      "loop_ms": 1.970052719116211
+    },
+    {
+      "t": 1795091193.636,
+      "lat_ms": 4.395,
+      "loss": 0.435,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 1.7704963684082031
+    },
+    {
+      "t": 1795091194.138,
+      "lat_ms": 1.632,
+      "loss": 0.251,
+      "decision": "HOLD",
+      "qos_mbps": 20.0,
+      "loop_ms": 2.346515655517578
+    },
+    {
+      "t": 1795091194.642,
+      "lat_ms": 1.28,
+      "loss": 0.321,
+      "decision": "THROTTLE",
+      "qos_mbps": 20.0,
+      "loop_ms": 3.3304691314697266
+    }
+  ]
+}

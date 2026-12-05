@@ -1,0 +1,4 @@
+NAME             READY   STATUS      RESTARTS   AGE    IP           NODE     NOMINATED NODE   READINESS GATES
+e2-node          1/1     Running     0          116s   10.42.1.16   vm-ran   <none>           <none>
+near-rt-ric      1/1     Running     0          99s    10.42.0.25   vm-cp    <none>           <none>
+xapp-ran-z5mlh   0/1     Completed   0          62s    10.42.2.19   vm-upf   <none>           <none>

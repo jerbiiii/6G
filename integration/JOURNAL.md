@@ -205,3 +205,13 @@
 - Action : 6g-gnb.service + 6g-ue@.service (vmran), 6g-gnb-b.service (6g), 6g-v2x.service (vmupf), wrappers 6g-gnb-watch / 6g-ue-watch ; sessions tmux supprimées ; `integration/systemd/verif_plateforme.py`.
 - Résultat : redémarrage simultané des 4 VM n°1 : 17/18 (UE URLLC : « TUN allocation failure ... Device or resource busy ») -> démarrages espacés (flock) + 6g-ue-watch ; n°2 : 18/18 sans intervention.
 - Fichier de preuve : integration/systemd/verif_plateforme_20261205_144216.log (OK) ; le log du 1er essai (KO) était dans /tmp de 6g, effacé par le 2e redémarrage : sortie citée ci-dessus.
+
+## [2026-12-05 15:00] AT10 v2 - remesure Edge/Fog/Cloud depuis une UE
+- Constat : test-at10-v2.sh code uesimtun0/10.45.0.2 en dur (uesimtun0 = ISAC après redémarrage) ; audit point 9 ouvert.
+- Action : `at10v2/at10_mesure.py captures/mesure_20261205_1458 3 50 eMBB` (vmran, UE uesimtun5 10.45.0.2).
+- Résultat : OK, depuis l UE p50 Fog 1,10-1,13 ms < Edge 1,39-1,42 < Cloud 1,44-1,51 ; depuis l hôte Edge 0,45 < Fog 0,53-0,55 < Cloud 0,60-0,66 ; 0 erreur / 900.
+- Fichier de preuve : at10v2/captures/mesure_20261205_1458/at10_mesure.json
+
+## [2026-12-05 15:10] Clôture
+- Action : scripts hors dépôt copiés (at12, at13 [export ConfigMap k3s], at14, at21, at23, at24, at25 ; v1 invalides dans archives_v1/ avec README) ; doublon avancement archivé ; AT6-bis : chemin de preuve corrigé ; BILAN_FINAL.md.
+- Constat : vmran 65 mises à jour de sécurité en attente (apt-daily-upgrade 06/12 ~06:45 UTC) ; pods AT13 non déployés ; ancien cœur 6g + LXD conservés (AT4-AT7).

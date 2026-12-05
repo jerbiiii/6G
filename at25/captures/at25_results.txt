@@ -1,0 +1,41 @@
+============================================================
+METHODE 1 — Z-Score (seuil |z| > 2.5 sur latency/throughput/cpu)
+============================================================
+Anomalies détectées : 52/597
+Precision : 0.0769
+Recall    : 0.0208
+F1        : 0.0328
+Confusion : TP=4 FP=48 FN=188 TN=357
+
+============================================================
+METHODE 2 — Distance Mahalanobis simplifiée (latency/cpu/loss_pct, seuil percentile 95)
+============================================================
+Seuil distance (percentile 95) : 3.4681
+Anomalies détectées : 20/597
+Precision : 0.0000
+Recall    : 0.0000
+F1        : 0.0000
+Confusion : TP=0 FP=20 FN=192 TN=385
+
+============================================================
+METHODE 3 — Règles expertes (latency>3.5 OU cpu>90 OU loss>0.1)
+============================================================
+Anomalies détectées : 89/597
+Precision : 0.4494
+Recall    : 0.2083
+F1        : 0.2847
+Confusion : TP=40 FP=49 FN=152 TN=356
+
+============================================================
+TOP 10 ANOMALIES (par score Mahalanobis decroissant)
+============================================================
+# 1 sample=485 lat=7.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=4.310 congested=0
+# 2 sample=487 lat=7.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=4.310 congested=0
+# 3 sample=489 lat=7.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=4.310 congested=0
+# 4 sample=492 lat=7.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=4.310 congested=0
+# 5 sample=478 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0
+# 6 sample=479 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0
+# 7 sample=480 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0
+# 8 sample=481 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0
+# 9 sample=482 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0
+#10 sample=483 lat=6.00ms cpu=35.0% loss=0.0000 thr=120.00Mbps score=3.690 congested=0

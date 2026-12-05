@@ -1,0 +1,211 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"e2-node-svc","namespace":"at13-oran-ric"},"spec":{"ports":[{"port":8080,"targetPort":8080}],"selector":{"app":"e2-node"}}}
+    creationTimestamp: "2026-11-19T12:24:38Z"
+    name: e2-node-svc
+    namespace: at13-oran-ric
+    resourceVersion: "9866"
+    uid: 742db305-6251-4714-9675-df1c699f9bd2
+  spec:
+    clusterIP: 10.43.9.131
+    clusterIPs:
+    - 10.43.9.131
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: e2-node
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"near-rt-ric-svc","namespace":"at13-oran-ric"},"spec":{"ports":[{"port":8081,"targetPort":8081}],"selector":{"app":"near-rt-ric"}}}
+    creationTimestamp: "2026-11-19T12:24:55Z"
+    name: near-rt-ric-svc
+    namespace: at13-oran-ric
+    resourceVersion: "9893"
+    uid: e7e8a62b-3077-4b15-9dc7-c70b368a0f7d
+  spec:
+    clusterIP: 10.43.4.118
+    clusterIPs:
+    - 10.43.4.118
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8081
+      protocol: TCP
+      targetPort: 8081
+    selector:
+      app: near-rt-ric
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    server.py: |
+      #!/usr/bin/env python3
+      """E2 Node simule - expose des metriques JSON (latence, debit, pertes UE)"""
+      import http.server, json, time, random, threading
+
+      metrics = {"latency_ms": 1.5, "throughput_mbps": 95.0, "loss_pct": 0.0, "timestamp": 0}
+
+      def update_metrics():
+          while True:
+              metrics["latency_ms"] = round(random.uniform(0.8, 4.5), 3)
+              metrics["throughput_mbps"] = round(random.uniform(60.0, 120.0), 2)
+              metrics["loss_pct"] = round(random.uniform(0.0, 0.5), 3)
+              metrics["timestamp"] = time.time()
+              time.sleep(0.5)
+
+      class Handler(http.server.BaseHTTPRequestHandler):
+          def log_message(self, fmt, *args): pass
+          def do_GET(self):
+              if self.path == "/metrics":
+                  body = json.dumps(metrics).encode()
+                  self.send_response(200)
+                  self.send_header("Content-Type","application/json")
+                  self.end_headers()
+                  self.wfile.write(body)
+              else:
+                  self.send_response(404); self.end_headers()
+
+      t = threading.Thread(target=update_metrics, daemon=True); t.start()
+      print("E2 Node listening on :8080", flush=True)
+      http.server.HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"server.py":"#!/usr/bin/env python3\n\"\"\"E2 Node simule - expose des metriques JSON (latence, debit, pertes UE)\"\"\"\nimport http.server, json, time, random, threading\n\nmetrics = {\"latency_ms\": 1.5, \"throughput_mbps\": 95.0, \"loss_pct\": 0.0, \"timestamp\": 0}\n\ndef update_metrics():\n    while True:\n        metrics[\"latency_ms\"] = round(random.uniform(0.8, 4.5), 3)\n        metrics[\"throughput_mbps\"] = round(random.uniform(60.0, 120.0), 2)\n        metrics[\"loss_pct\"] = round(random.uniform(0.0, 0.5), 3)\n        metrics[\"timestamp\"] = time.time()\n        time.sleep(0.5)\n\nclass Handler(http.server.BaseHTTPRequestHandler):\n    def log_message(self, fmt, *args): pass\n    def do_GET(self):\n        if self.path == \"/metrics\":\n            body = json.dumps(metrics).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\",\"application/json\")\n            self.end_headers()\n            self.wfile.write(body)\n        else:\n            self.send_response(404); self.end_headers()\n\nt = threading.Thread(target=update_metrics, daemon=True); t.start()\nprint(\"E2 Node listening on :8080\", flush=True)\nhttp.server.HTTPServer((\"0.0.0.0\", 8080), Handler).serve_forever()\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"e2node-script","namespace":"at13-oran-ric"}}
+    creationTimestamp: "2026-11-19T12:24:38Z"
+    name: e2node-script
+    namespace: at13-oran-ric
+    resourceVersion: "9861"
+    uid: 21693247-1db6-49b7-8da2-fd90115a4a4f
+- apiVersion: v1
+  data:
+    ric.py: "#!/usr/bin/env python3\n\"\"\"Near-RT RIC simule - lit metriques E2 Node,
+      prend decision QoS, expose commandes\"\"\"\nimport http.server, json, time,
+      urllib.request, threading, os\n\nE2_URL = os.environ.get(\"E2_NODE_URL\", \"http://e2-node-svc:8080/metrics\")\n\nstate
+      = {\n    \"last_metrics\": {},\n    \"last_decision\": \"IDLE\",\n    \"qos_limit_mbps\":
+      100.0,\n    \"control_loop_ms\": 0.0,\n    \"loop_count\": 0,\n    \"decisions\":
+      []\n}\n\ndef control_loop():\n    while True:\n        t0 = time.time()\n        try:\n
+      \           with urllib.request.urlopen(E2_URL, timeout=2) as r:\n                m
+      = json.loads(r.read())\n            state[\"last_metrics\"] = m\n            \n
+      \           # Decision QoS Near-RT RIC\n            lat = m.get(\"latency_ms\",
+      0)\n            loss = m.get(\"loss_pct\", 0)\n            \n            if
+      lat > 3.0 or loss > 0.3:\n                decision = \"THROTTLE\"\n                state[\"qos_limit_mbps\"]
+      = max(20.0, state[\"qos_limit_mbps\"] * 0.8)\n            elif lat < 1.5 and
+      loss < 0.1:\n                decision = \"BOOST\"\n                state[\"qos_limit_mbps\"]
+      = min(150.0, state[\"qos_limit_mbps\"] + 10.0)\n            else:\n                decision
+      = \"HOLD\"\n            \n            state[\"last_decision\"] = decision\n
+      \           state[\"loop_count\"] += 1\n            elapsed_ms = (time.time()
+      - t0) * 1000\n            state[\"control_loop_ms\"] = round(elapsed_ms, 3)\n
+      \           state[\"decisions\"].append({\n                \"t\": round(time.time(),
+      3),\n                \"lat_ms\": lat, \"loss\": loss,\n                \"decision\":
+      decision,\n                \"qos_mbps\": state[\"qos_limit_mbps\"],\n                \"loop_ms\":
+      elapsed_ms\n            })\n            if len(state[\"decisions\"]) > 100:\n
+      \               state[\"decisions\"] = state[\"decisions\"][-100:]\n            \n
+      \       except Exception as e:\n            state[\"last_decision\"] = f\"ERROR:{e}\"\n
+      \       \n        time.sleep(0.5)  # boucle Near-RT : 500ms\n\nclass Handler(http.server.BaseHTTPRequestHandler):\n
+      \   def log_message(self, fmt, *args): pass\n    def do_GET(self):\n        if
+      self.path == \"/status\":\n            body = json.dumps(state, indent=2).encode()\n
+      \           self.send_response(200)\n            self.send_header(\"Content-Type\",\"application/json\")\n
+      \           self.end_headers()\n            self.wfile.write(body)\n        elif
+      self.path == \"/command\":\n            cmd = {\"action\": state[\"last_decision\"],
+      \"qos_limit_mbps\": state[\"qos_limit_mbps\"]}\n            body = json.dumps(cmd).encode()\n
+      \           self.send_response(200)\n            self.send_header(\"Content-Type\",\"application/json\")\n
+      \           self.end_headers()\n            self.wfile.write(body)\n        else:\n
+      \           self.send_response(404); self.end_headers()\n\nt = threading.Thread(target=control_loop,
+      daemon=True); t.start()\nprint(\"Near-RT RIC listening on :8081\", flush=True)\nhttp.server.HTTPServer((\"0.0.0.0\",
+      8081), Handler).serve_forever()\n"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"ric.py":"#!/usr/bin/env python3\n\"\"\"Near-RT RIC simule - lit metriques E2 Node, prend decision QoS, expose commandes\"\"\"\nimport http.server, json, time, urllib.request, threading, os\n\nE2_URL = os.environ.get(\"E2_NODE_URL\", \"http://e2-node-svc:8080/metrics\")\n\nstate = {\n    \"last_metrics\": {},\n    \"last_decision\": \"IDLE\",\n    \"qos_limit_mbps\": 100.0,\n    \"control_loop_ms\": 0.0,\n    \"loop_count\": 0,\n    \"decisions\": []\n}\n\ndef control_loop():\n    while True:\n        t0 = time.time()\n        try:\n            with urllib.request.urlopen(E2_URL, timeout=2) as r:\n                m = json.loads(r.read())\n            state[\"last_metrics\"] = m\n            \n            # Decision QoS Near-RT RIC\n            lat = m.get(\"latency_ms\", 0)\n            loss = m.get(\"loss_pct\", 0)\n            \n            if lat \u003e 3.0 or loss \u003e 0.3:\n                decision = \"THROTTLE\"\n                state[\"qos_limit_mbps\"] = max(20.0, state[\"qos_limit_mbps\"] * 0.8)\n            elif lat \u003c 1.5 and loss \u003c 0.1:\n                decision = \"BOOST\"\n                state[\"qos_limit_mbps\"] = min(150.0, state[\"qos_limit_mbps\"] + 10.0)\n            else:\n                decision = \"HOLD\"\n            \n            state[\"last_decision\"] = decision\n            state[\"loop_count\"] += 1\n            elapsed_ms = (time.time() - t0) * 1000\n            state[\"control_loop_ms\"] = round(elapsed_ms, 3)\n            state[\"decisions\"].append({\n                \"t\": round(time.time(), 3),\n                \"lat_ms\": lat, \"loss\": loss,\n                \"decision\": decision,\n                \"qos_mbps\": state[\"qos_limit_mbps\"],\n                \"loop_ms\": elapsed_ms\n            })\n            if len(state[\"decisions\"]) \u003e 100:\n                state[\"decisions\"] = state[\"decisions\"][-100:]\n            \n        except Exception as e:\n            state[\"last_decision\"] = f\"ERROR:{e}\"\n        \n        time.sleep(0.5)  # boucle Near-RT : 500ms\n\nclass Handler(http.server.BaseHTTPRequestHandler):\n    def log_message(self, fmt, *args): pass\n    def do_GET(self):\n        if self.path == \"/status\":\n            body = json.dumps(state, indent=2).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\",\"application/json\")\n            self.end_headers()\n            self.wfile.write(body)\n        elif self.path == \"/command\":\n            cmd = {\"action\": state[\"last_decision\"], \"qos_limit_mbps\": state[\"qos_limit_mbps\"]}\n            body = json.dumps(cmd).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\",\"application/json\")\n            self.end_headers()\n            self.wfile.write(body)\n        else:\n            self.send_response(404); self.end_headers()\n\nt = threading.Thread(target=control_loop, daemon=True); t.start()\nprint(\"Near-RT RIC listening on :8081\", flush=True)\nhttp.server.HTTPServer((\"0.0.0.0\", 8081), Handler).serve_forever()\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"near-rt-ric-script","namespace":"at13-oran-ric"}}
+    creationTimestamp: "2026-11-19T12:24:55Z"
+    name: near-rt-ric-script
+    namespace: at13-oran-ric
+    resourceVersion: "9888"
+    uid: dbb0fb98-bb6e-451c-b081-3963fcea9cf3
+- apiVersion: v1
+  data:
+    xapp.py: "#!/usr/bin/env python3\n\"\"\"xApp RAN Optimizer - boucle de controle
+      Near-RT RIC (mesure -> decision -> commande -> verification)\"\"\"\nimport json,
+      time, urllib.request, os\n\nRIC_URL = os.environ.get(\"RIC_URL\", \"http://near-rt-ric-svc:8081\")\nE2_URL
+      = os.environ.get(\"E2_URL\", \"http://e2-node-svc:8080/metrics\")\nN_LOOPS =
+      int(os.environ.get(\"N_LOOPS\", \"3\"))\n\nresults = []\n\nprint(f\"xApp RAN
+      Optimizer - {N_LOOPS} boucles de controle\", flush=True)\nprint(f\"E2 Node:
+      {E2_URL}\", flush=True)\nprint(f\"Near-RT RIC: {RIC_URL}\", flush=True)\nprint(\"-\"
+      * 60, flush=True)\n\nfor i in range(N_LOOPS):\n    t0 = time.time()\n    \n
+      \   # 1. MESURE : lire metriques E2 Node (interface E2 simulee)\n    t_read
+      = time.time()\n    with urllib.request.urlopen(E2_URL, timeout=2) as r:\n        metrics
+      = json.loads(r.read())\n    t_read_ms = (time.time() - t_read) * 1000\n    \n
+      \   # 2. DECISION : interroger le Near-RT RIC\n    t_decide = time.time()\n
+      \   with urllib.request.urlopen(f\"{RIC_URL}/command\", timeout=2) as r:\n        command
+      = json.loads(r.read())\n    t_decide_ms = (time.time() - t_decide) * 1000\n
+      \   \n    # 3. ACTION : simuler l'application de la commande QoS\n    t_act
+      = time.time()\n    # Simulation de l'application (tc qdisc serait appele ici
+      sur un vrai noeud)\n    qos_applied = command.get(\"qos_limit_mbps\", 100.0)\n
+      \   time.sleep(0.001)  # 1ms simulation de l'appel API\n    t_act_ms = (time.time()
+      - t_act) * 1000\n    \n    # 4. VERIFICATION : relire les metriques pour confirmer\n
+      \   t_verify = time.time()\n    with urllib.request.urlopen(E2_URL, timeout=2)
+      as r:\n        metrics_after = json.loads(r.read())\n    t_verify_ms = (time.time()
+      - t_verify) * 1000\n    \n    total_ms = (time.time() - t0) * 1000\n    \n    result
+      = {\n        \"loop\": i + 1,\n        \"metrics\": {\n            \"latency_ms\":
+      metrics[\"latency_ms\"],\n            \"throughput_mbps\": metrics[\"throughput_mbps\"],\n
+      \           \"loss_pct\": metrics[\"loss_pct\"]\n        },\n        \"decision\":
+      command[\"action\"],\n        \"qos_applied_mbps\": qos_applied,\n        \"timings_ms\":
+      {\n            \"read_e2\": round(t_read_ms, 3),\n            \"decide_ric\":
+      round(t_decide_ms, 3),\n            \"act\": round(t_act_ms, 3),\n            \"verify\":
+      round(t_verify_ms, 3),\n            \"total\": round(total_ms, 3)\n        },\n
+      \       \"within_near_rt_target\": total_ms < 1000  # cible Near-RT RIC < 1s\n
+      \   }\n    results.append(result)\n    \n    print(f\"Loop {i+1}: lat={metrics['latency_ms']}ms
+      loss={metrics['loss_pct']}% \"\n          f\"-> {command['action']} QoS={qos_applied:.0f}Mbps
+      \"\n          f\"| total={total_ms:.1f}ms {'OK(<1s)' if result['within_near_rt_target']
+      else 'FAIL(>1s)'}\", flush=True)\n    \n    time.sleep(0.2)\n\n# Resume\nprint(\"-\"
+      * 60, flush=True)\ntotals = [r[\"timings_ms\"][\"total\"] for r in results]\nprint(f\"RESUME:
+      {N_LOOPS} boucles | moy={sum(totals)/len(totals):.1f}ms | \"\n      f\"min={min(totals):.1f}ms
+      | max={max(totals):.1f}ms\", flush=True)\nall_ok = all(r[\"within_near_rt_target\"]
+      for r in results)\nprint(f\"Cible Near-RT RIC (<1000ms): {'ATTEINTE' if all_ok
+      else 'NON ATTEINTE'}\", flush=True)\n\nwith open(\"/tmp/xapp_results.json\",
+      \"w\") as f:\n    json.dump(results, f, indent=2)\nprint(\"Resultats: /tmp/xapp_results.json\",
+      flush=True)\n"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"xapp.py":"#!/usr/bin/env python3\n\"\"\"xApp RAN Optimizer - boucle de controle Near-RT RIC (mesure -\u003e decision -\u003e commande -\u003e verification)\"\"\"\nimport json, time, urllib.request, os\n\nRIC_URL = os.environ.get(\"RIC_URL\", \"http://near-rt-ric-svc:8081\")\nE2_URL = os.environ.get(\"E2_URL\", \"http://e2-node-svc:8080/metrics\")\nN_LOOPS = int(os.environ.get(\"N_LOOPS\", \"3\"))\n\nresults = []\n\nprint(f\"xApp RAN Optimizer - {N_LOOPS} boucles de controle\", flush=True)\nprint(f\"E2 Node: {E2_URL}\", flush=True)\nprint(f\"Near-RT RIC: {RIC_URL}\", flush=True)\nprint(\"-\" * 60, flush=True)\n\nfor i in range(N_LOOPS):\n    t0 = time.time()\n    \n    # 1. MESURE : lire metriques E2 Node (interface E2 simulee)\n    t_read = time.time()\n    with urllib.request.urlopen(E2_URL, timeout=2) as r:\n        metrics = json.loads(r.read())\n    t_read_ms = (time.time() - t_read) * 1000\n    \n    # 2. DECISION : interroger le Near-RT RIC\n    t_decide = time.time()\n    with urllib.request.urlopen(f\"{RIC_URL}/command\", timeout=2) as r:\n        command = json.loads(r.read())\n    t_decide_ms = (time.time() - t_decide) * 1000\n    \n    # 3. ACTION : simuler l'application de la commande QoS\n    t_act = time.time()\n    # Simulation de l'application (tc qdisc serait appele ici sur un vrai noeud)\n    qos_applied = command.get(\"qos_limit_mbps\", 100.0)\n    time.sleep(0.001)  # 1ms simulation de l'appel API\n    t_act_ms = (time.time() - t_act) * 1000\n    \n    # 4. VERIFICATION : relire les metriques pour confirmer\n    t_verify = time.time()\n    with urllib.request.urlopen(E2_URL, timeout=2) as r:\n        metrics_after = json.loads(r.read())\n    t_verify_ms = (time.time() - t_verify) * 1000\n    \n    total_ms = (time.time() - t0) * 1000\n    \n    result = {\n        \"loop\": i + 1,\n        \"metrics\": {\n            \"latency_ms\": metrics[\"latency_ms\"],\n            \"throughput_mbps\": metrics[\"throughput_mbps\"],\n            \"loss_pct\": metrics[\"loss_pct\"]\n        },\n        \"decision\": command[\"action\"],\n        \"qos_applied_mbps\": qos_applied,\n        \"timings_ms\": {\n            \"read_e2\": round(t_read_ms, 3),\n            \"decide_ric\": round(t_decide_ms, 3),\n            \"act\": round(t_act_ms, 3),\n            \"verify\": round(t_verify_ms, 3),\n            \"total\": round(total_ms, 3)\n        },\n        \"within_near_rt_target\": total_ms \u003c 1000  # cible Near-RT RIC \u003c 1s\n    }\n    results.append(result)\n    \n    print(f\"Loop {i+1}: lat={metrics['latency_ms']}ms loss={metrics['loss_pct']}% \"\n          f\"-\u003e {command['action']} QoS={qos_applied:.0f}Mbps \"\n          f\"| total={total_ms:.1f}ms {'OK(\u003c1s)' if result['within_near_rt_target'] else 'FAIL(\u003e1s)'}\", flush=True)\n    \n    time.sleep(0.2)\n\n# Resume\nprint(\"-\" * 60, flush=True)\ntotals = [r[\"timings_ms\"][\"total\"] for r in results]\nprint(f\"RESUME: {N_LOOPS} boucles | moy={sum(totals)/len(totals):.1f}ms | \"\n      f\"min={min(totals):.1f}ms | max={max(totals):.1f}ms\", flush=True)\nall_ok = all(r[\"within_near_rt_target\"] for r in results)\nprint(f\"Cible Near-RT RIC (\u003c1000ms): {'ATTEINTE' if all_ok else 'NON ATTEINTE'}\", flush=True)\n\nwith open(\"/tmp/xapp_results.json\", \"w\") as f:\n    json.dump(results, f, indent=2)\nprint(\"Resultats: /tmp/xapp_results.json\", flush=True)\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"xapp-script","namespace":"at13-oran-ric"}}
+    creationTimestamp: "2026-11-19T12:25:19Z"
+    name: xapp-script
+    namespace: at13-oran-ric
+    resourceVersion: "9917"
+    uid: 194cd25d-ece8-45f4-8680-cced986ec06c
+kind: List
+metadata:
+  resourceVersion: ""

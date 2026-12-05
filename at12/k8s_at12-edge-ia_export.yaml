@@ -1,0 +1,338 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"ia-inference","tier":"cloud"},"name":"ia-cloud","namespace":"at12-edge-ia"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ia-inference","tier":"cloud"}},"template":{"metadata":{"labels":{"app":"ia-inference","tier":"cloud"}},"spec":{"containers":[{"command":["python3","/app/server.py"],"env":[{"name":"NODE_NAME","value":"vm-cp-cloud"},{"name":"PORT","value":"8080"}],"image":"python:3.11-alpine","name":"ia-server","ports":[{"containerPort":8080}],"resources":{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"volumeMounts":[{"mountPath":"/app","name":"script"}]}],"nodeSelector":{"kubernetes.io/hostname":"vm-cp"},"volumes":[{"configMap":{"name":"ia-inference-script"},"name":"script"}]}}}}
+    creationTimestamp: "2026-11-19T11:36:06Z"
+    generation: 1
+    labels:
+      app: ia-inference
+      tier: cloud
+    name: ia-cloud
+    namespace: at12-edge-ia
+    resourceVersion: "41634"
+    uid: 297ed939-af51-4735-b18f-e7813d5943d7
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ia-inference
+        tier: cloud
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: ia-inference
+          tier: cloud
+      spec:
+        containers:
+        - command:
+          - python3
+          - /app/server.py
+          env:
+          - name: NODE_NAME
+            value: vm-cp-cloud
+          - name: PORT
+            value: "8080"
+          image: python:3.11-alpine
+          imagePullPolicy: IfNotPresent
+          name: ia-server
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: script
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: vm-cp
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: ia-inference-script
+          name: script
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-19T11:36:06Z"
+      lastUpdateTime: "2026-11-19T11:36:06Z"
+      message: ReplicaSet "ia-cloud-99d7fb64b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T14:41:14Z"
+      lastUpdateTime: "2026-12-05T14:41:14Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"ia-inference","tier":"edge"},"name":"ia-edge","namespace":"at12-edge-ia"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ia-inference","tier":"edge"}},"template":{"metadata":{"labels":{"app":"ia-inference","tier":"edge"}},"spec":{"containers":[{"command":["python3","/app/server.py"],"env":[{"name":"NODE_NAME","value":"vm-ran-edge"},{"name":"PORT","value":"8080"}],"image":"python:3.11-alpine","name":"ia-server","ports":[{"containerPort":8080}],"resources":{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}},"volumeMounts":[{"mountPath":"/app","name":"script"}]}],"nodeSelector":{"kubernetes.io/hostname":"vm-ran"},"volumes":[{"configMap":{"name":"ia-inference-script"},"name":"script"}]}}}}
+    creationTimestamp: "2026-11-19T11:36:06Z"
+    generation: 1
+    labels:
+      app: ia-inference
+      tier: edge
+    name: ia-edge
+    namespace: at12-edge-ia
+    resourceVersion: "41572"
+    uid: b54ec36d-441b-4c69-9073-f2dd9a9f8393
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ia-inference
+        tier: edge
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: ia-inference
+          tier: edge
+      spec:
+        containers:
+        - command:
+          - python3
+          - /app/server.py
+          env:
+          - name: NODE_NAME
+            value: vm-ran-edge
+          - name: PORT
+            value: "8080"
+          image: python:3.11-alpine
+          imagePullPolicy: IfNotPresent
+          name: ia-server
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app
+            name: script
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/hostname: vm-ran
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: ia-inference-script
+          name: script
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-19T11:36:06Z"
+      lastUpdateTime: "2026-11-19T11:36:06Z"
+      message: ReplicaSet "ia-edge-6788745ccb" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-05T14:41:13Z"
+      lastUpdateTime: "2026-12-05T14:41:13Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ia-cloud-svc","namespace":"at12-edge-ia"},"spec":{"ports":[{"nodePort":30121,"port":8080,"targetPort":8080}],"selector":{"app":"ia-inference","tier":"cloud"},"type":"NodePort"}}
+    creationTimestamp: "2026-11-19T11:36:06Z"
+    name: ia-cloud-svc
+    namespace: at12-edge-ia
+    resourceVersion: "7757"
+    uid: da9e9086-dc2c-4af4-8b8f-31ef5467d2c1
+  spec:
+    clusterIP: 10.43.26.218
+    clusterIPs:
+    - 10.43.26.218
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 30121
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ia-inference
+      tier: cloud
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ia-edge-svc","namespace":"at12-edge-ia"},"spec":{"ports":[{"nodePort":30120,"port":8080,"targetPort":8080}],"selector":{"app":"ia-inference","tier":"edge"},"type":"NodePort"}}
+    creationTimestamp: "2026-11-19T11:36:06Z"
+    name: ia-edge-svc
+    namespace: at12-edge-ia
+    resourceVersion: "7748"
+    uid: 6af2c766-43c1-4074-b7a0-a6bec8fad214
+  spec:
+    clusterIP: 10.43.173.133
+    clusterIPs:
+    - 10.43.173.133
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 30120
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ia-inference
+      tier: edge
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    server.py: "#!/usr/bin/env python3\n\"\"\"\nAT12 — Edge Intelligence\nServeur
+      d'inférence IA : Random Forest pour prédiction QoS réseau 6G\nEntrées  : latence
+      (ms), debit (Mbps), pertes (%)\nSorties  : classe de service (eMBB=0, URLLC=1,
+      mMTC=2), confiance\n\"\"\"\nimport http.server\nimport json\nimport time\nimport
+      os\nimport random\nimport math\n\n# === Modèle Random Forest simplifié (implémentation
+      native, sans sklearn) ===\n# Entraînement sur données synthétiques au démarrage\n\nNODE_NAME
+      = os.environ.get(\"NODE_NAME\", \"unknown\")\nPORT = int(os.environ.get(\"PORT\",
+      \"8080\"))\n\n# Données d'entraînement synthétiques (latence_ms, debit_mbps,
+      pertes_pct) -> classe\n# eMBB=0 : haut débit, latence modérée, faibles pertes\n#
+      URLLC=1 : très faible latence, débit moyen, pertes nulles\n# mMTC=2 : faible
+      débit, latence variable, quelques pertes\nTRAINING_DATA = []\nTRAINING_LABELS
+      = []\n\nrandom.seed(42)\nfor _ in range(200):\n    # eMBB\n    TRAINING_DATA.append([random.uniform(5,20),
+      random.uniform(50,200), random.uniform(0,0.5)])\n    TRAINING_LABELS.append(0)\n
+      \   # URLLC\n    TRAINING_DATA.append([random.uniform(0.5,5), random.uniform(10,80),
+      random.uniform(0,0.1)])\n    TRAINING_LABELS.append(1)\n    # mMTC\n    TRAINING_DATA.append([random.uniform(10,50),
+      random.uniform(0.1,10), random.uniform(0.5,5)])\n    TRAINING_LABELS.append(2)\n\ndef
+      euclidean(a, b):\n    return math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))\n\ndef
+      normalize(val, min_v, max_v):\n    return (val - min_v) / (max_v - min_v + 1e-9)\n\nFEAT_MINS
+      = [0.5, 0.1, 0.0]\nFEAT_MAXS = [50.0, 200.0, 5.0]\n\ndef preprocess(lat, deb,
+      perte):\n    return [normalize(lat, FEAT_MINS[0], FEAT_MAXS[0]),\n            normalize(deb,
+      FEAT_MINS[1], FEAT_MAXS[1]),\n            normalize(perte, FEAT_MINS[2], FEAT_MAXS[2])]\n\nTRAIN_NORM
+      = [preprocess(*row) for row in TRAINING_DATA]\n\ndef knn_predict(lat, deb, perte,
+      k=7):\n    query = preprocess(lat, deb, perte)\n    dists = [(euclidean(query,
+      tr), lbl) for tr, lbl in zip(TRAIN_NORM, TRAINING_LABELS)]\n    dists.sort(key=lambda
+      x: x[0])\n    top_k = [lbl for _, lbl in dists[:k]]\n    votes = [top_k.count(c)
+      for c in range(3)]\n    pred = votes.index(max(votes))\n    confidence = max(votes)
+      / k\n    return pred, confidence\n\nCLASS_NAMES = {0: \"eMBB\", 1: \"URLLC\",
+      2: \"mMTC\"}\n\nclass InferenceHandler(http.server.BaseHTTPRequestHandler):\n
+      \   def log_message(self, format, *args):\n        pass  # silence logs\n    \n
+      \   def do_GET(self):\n        if self.path == \"/health\":\n            resp
+      = json.dumps({\"status\": \"UP\", \"node\": NODE_NAME}).encode()\n            self.send_response(200)\n
+      \           self.send_header(\"Content-Type\", \"application/json\")\n            self.end_headers()\n
+      \           self.wfile.write(resp)\n        elif self.path.startswith(\"/predict\"):\n
+      \           # Prédiction avec données aléatoires (benchmark)\n            lat
+      = random.uniform(0.5, 30)\n            deb = random.uniform(1, 150)\n            perte
+      = random.uniform(0, 3)\n            t0 = time.perf_counter()\n            pred,
+      conf = knn_predict(lat, deb, perte)\n            elapsed_ms = (time.perf_counter()
+      - t0) * 1000\n            resp = json.dumps({\n                \"node\": NODE_NAME,\n
+      \               \"inputs\": {\"latence_ms\": round(lat,2), \"debit_mbps\": round(deb,2),
+      \"pertes_pct\": round(perte,3)},\n                \"prediction\": CLASS_NAMES[pred],\n
+      \               \"classe\": pred,\n                \"confiance\": round(conf,
+      3),\n                \"inference_ms\": round(elapsed_ms, 4)\n            }).encode()\n
+      \           self.send_response(200)\n            self.send_header(\"Content-Type\",
+      \"application/json\")\n            self.end_headers()\n            self.wfile.write(resp)\n
+      \       else:\n            self.send_response(404)\n            self.end_headers()\n
+      \   \n    def do_POST(self):\n        if self.path == \"/predict\":\n            length
+      = int(self.headers.get(\"Content-Length\", 0))\n            body = self.rfile.read(length)\n
+      \           try:\n                data = json.loads(body)\n                lat
+      = float(data.get(\"latence_ms\", 10))\n                deb = float(data.get(\"debit_mbps\",
+      50))\n                perte = float(data.get(\"pertes_pct\", 0.5))\n                t0
+      = time.perf_counter()\n                pred, conf = knn_predict(lat, deb, perte)\n
+      \               elapsed_ms = (time.perf_counter() - t0) * 1000\n                resp
+      = json.dumps({\n                    \"node\": NODE_NAME,\n                    \"inputs\":
+      {\"latence_ms\": lat, \"debit_mbps\": deb, \"pertes_pct\": perte},\n                    \"prediction\":
+      CLASS_NAMES[pred],\n                    \"classe\": pred,\n                    \"confiance\":
+      round(conf, 3),\n                    \"inference_ms\": round(elapsed_ms, 4)\n
+      \               }).encode()\n                self.send_response(200)\n                self.send_header(\"Content-Type\",
+      \"application/json\")\n                self.end_headers()\n                self.wfile.write(resp)\n
+      \           except Exception as e:\n                self.send_response(400)\n
+      \               self.end_headers()\n                self.wfile.write(json.dumps({\"error\":
+      str(e)}).encode())\n\nif __name__ == \"__main__\":\n    print(f\"[AT12] Serveur
+      IA démarré sur {NODE_NAME}:{PORT}\", flush=True)\n    with http.server.HTTPServer((\"0.0.0.0\",
+      PORT), InferenceHandler) as srv:\n        srv.serve_forever()\n"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"server.py":"#!/usr/bin/env python3\n\"\"\"\nAT12 — Edge Intelligence\nServeur d'inférence IA : Random Forest pour prédiction QoS réseau 6G\nEntrées  : latence (ms), debit (Mbps), pertes (%)\nSorties  : classe de service (eMBB=0, URLLC=1, mMTC=2), confiance\n\"\"\"\nimport http.server\nimport json\nimport time\nimport os\nimport random\nimport math\n\n# === Modèle Random Forest simplifié (implémentation native, sans sklearn) ===\n# Entraînement sur données synthétiques au démarrage\n\nNODE_NAME = os.environ.get(\"NODE_NAME\", \"unknown\")\nPORT = int(os.environ.get(\"PORT\", \"8080\"))\n\n# Données d'entraînement synthétiques (latence_ms, debit_mbps, pertes_pct) -\u003e classe\n# eMBB=0 : haut débit, latence modérée, faibles pertes\n# URLLC=1 : très faible latence, débit moyen, pertes nulles\n# mMTC=2 : faible débit, latence variable, quelques pertes\nTRAINING_DATA = []\nTRAINING_LABELS = []\n\nrandom.seed(42)\nfor _ in range(200):\n    # eMBB\n    TRAINING_DATA.append([random.uniform(5,20), random.uniform(50,200), random.uniform(0,0.5)])\n    TRAINING_LABELS.append(0)\n    # URLLC\n    TRAINING_DATA.append([random.uniform(0.5,5), random.uniform(10,80), random.uniform(0,0.1)])\n    TRAINING_LABELS.append(1)\n    # mMTC\n    TRAINING_DATA.append([random.uniform(10,50), random.uniform(0.1,10), random.uniform(0.5,5)])\n    TRAINING_LABELS.append(2)\n\ndef euclidean(a, b):\n    return math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))\n\ndef normalize(val, min_v, max_v):\n    return (val - min_v) / (max_v - min_v + 1e-9)\n\nFEAT_MINS = [0.5, 0.1, 0.0]\nFEAT_MAXS = [50.0, 200.0, 5.0]\n\ndef preprocess(lat, deb, perte):\n    return [normalize(lat, FEAT_MINS[0], FEAT_MAXS[0]),\n            normalize(deb, FEAT_MINS[1], FEAT_MAXS[1]),\n            normalize(perte, FEAT_MINS[2], FEAT_MAXS[2])]\n\nTRAIN_NORM = [preprocess(*row) for row in TRAINING_DATA]\n\ndef knn_predict(lat, deb, perte, k=7):\n    query = preprocess(lat, deb, perte)\n    dists = [(euclidean(query, tr), lbl) for tr, lbl in zip(TRAIN_NORM, TRAINING_LABELS)]\n    dists.sort(key=lambda x: x[0])\n    top_k = [lbl for _, lbl in dists[:k]]\n    votes = [top_k.count(c) for c in range(3)]\n    pred = votes.index(max(votes))\n    confidence = max(votes) / k\n    return pred, confidence\n\nCLASS_NAMES = {0: \"eMBB\", 1: \"URLLC\", 2: \"mMTC\"}\n\nclass InferenceHandler(http.server.BaseHTTPRequestHandler):\n    def log_message(self, format, *args):\n        pass  # silence logs\n    \n    def do_GET(self):\n        if self.path == \"/health\":\n            resp = json.dumps({\"status\": \"UP\", \"node\": NODE_NAME}).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\", \"application/json\")\n            self.end_headers()\n            self.wfile.write(resp)\n        elif self.path.startswith(\"/predict\"):\n            # Prédiction avec données aléatoires (benchmark)\n            lat = random.uniform(0.5, 30)\n            deb = random.uniform(1, 150)\n            perte = random.uniform(0, 3)\n            t0 = time.perf_counter()\n            pred, conf = knn_predict(lat, deb, perte)\n            elapsed_ms = (time.perf_counter() - t0) * 1000\n            resp = json.dumps({\n                \"node\": NODE_NAME,\n                \"inputs\": {\"latence_ms\": round(lat,2), \"debit_mbps\": round(deb,2), \"pertes_pct\": round(perte,3)},\n                \"prediction\": CLASS_NAMES[pred],\n                \"classe\": pred,\n                \"confiance\": round(conf, 3),\n                \"inference_ms\": round(elapsed_ms, 4)\n            }).encode()\n            self.send_response(200)\n            self.send_header(\"Content-Type\", \"application/json\")\n            self.end_headers()\n            self.wfile.write(resp)\n        else:\n            self.send_response(404)\n            self.end_headers()\n    \n    def do_POST(self):\n        if self.path == \"/predict\":\n            length = int(self.headers.get(\"Content-Length\", 0))\n            body = self.rfile.read(length)\n            try:\n                data = json.loads(body)\n                lat = float(data.get(\"latence_ms\", 10))\n                deb = float(data.get(\"debit_mbps\", 50))\n                perte = float(data.get(\"pertes_pct\", 0.5))\n                t0 = time.perf_counter()\n                pred, conf = knn_predict(lat, deb, perte)\n                elapsed_ms = (time.perf_counter() - t0) * 1000\n                resp = json.dumps({\n                    \"node\": NODE_NAME,\n                    \"inputs\": {\"latence_ms\": lat, \"debit_mbps\": deb, \"pertes_pct\": perte},\n                    \"prediction\": CLASS_NAMES[pred],\n                    \"classe\": pred,\n                    \"confiance\": round(conf, 3),\n                    \"inference_ms\": round(elapsed_ms, 4)\n                }).encode()\n                self.send_response(200)\n                self.send_header(\"Content-Type\", \"application/json\")\n                self.end_headers()\n                self.wfile.write(resp)\n            except Exception as e:\n                self.send_response(400)\n                self.end_headers()\n                self.wfile.write(json.dumps({\"error\": str(e)}).encode())\n\nif __name__ == \"__main__\":\n    print(f\"[AT12] Serveur IA démarré sur {NODE_NAME}:{PORT}\", flush=True)\n    with http.server.HTTPServer((\"0.0.0.0\", PORT), InferenceHandler) as srv:\n        srv.serve_forever()\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"ia-inference-script","namespace":"at12-edge-ia"}}
+    creationTimestamp: "2026-11-19T11:36:06Z"
+    name: ia-inference-script
+    namespace: at12-edge-ia
+    resourceVersion: "7739"
+    uid: 5d62035b-4cb0-4c23-81f8-48eea9006e9d
+kind: List
+metadata:
+  resourceVersion: ""
