@@ -179,3 +179,19 @@
 ## [2026-12-04 19:35] AT28 v2 - préparation
 - Action : `at26v2/mapek.py` : step(t, extra) (annonce de demande, rétro-compatible, sauvegarde mapek.py.bak-at28) ; `at28v2/demo_finale.py` (6g) et `vmran_actions.py` (6g + vmran ~/at28v2) déployés, syntaxe vérifiée.
 - Résultat : non exécuté (arrêt des VM demandé). Avant exécution : relancer gNB B sur 6g (tmux gnb-b), vérifier v2x-server sur vmupf.
+
+## [2026-12-05 13:46] AT28 v2 - remise en route après redémarrage des VM
+- Constat : IP publiques changées (ip.txt) ; cœur et UPF actifs ; RAN vmran arrêté.
+- Action : `~/6g/start-ran-6g.sh start` (vmran), gNB B (6g, tmux gnb-b), `v2x_server.py 10.48.0.1` (vmupf, tmux v2x-server).
+- Résultat : OK, 11 uesimtun, NG Setup gNB B réussi, jumeau 11 sessions.
+
+## [2026-12-05 13:48] AT28 v2 - exécution 1 : ÉCHEC
+- Constat : IndexError dans predicteur.charge_annoncee à t = 61 s (trajectoires t = 0..60) ; à t = 100 s, la création de qdisc prio/netem fait planter systemd-networkd (segfault 13:50:03), puis gNB A et 6 UE (« sendto failed: Network is unreachable »).
+- Action : t borné à 60 s dans demo_finale.py ; `vmran_actions.py preparer` (file netem posée une fois, RAN arrêté, délai 0) puis seulement `tc qdisc change` ; envoi V2X tolérant aux erreurs. RAN relancé.
+- Résultat : `tc qdisc change` testé sans plantage ; 11 sessions.
+- Fichier de preuve : at28v2/captures/demo_20261205_1347_ECHEC_networkd_predicteur/
+
+## [2026-12-05 13:54-14:08] AT28 v2 - campagne (2 integre + 2 base)
+- Action : `demo_finale.py captures/<run> <mode> <T0>` (6g) + `vmran_actions.py <dossier> <T0> 0x20=172.31.41.25` (vmran) ; `analyse_demo.py`.
+- Résultat : OK, SLA en crise 7/7 (integre) contre 4/4 (base) ; V2X livré 100 % contre 68-71 % en crise ; QUBO ratio 1,0 ; alerte 2,3-4,3 s ; mobilité 2/2 par exécution.
+- Fichier de preuve : at28v2/captures/synthese.md ; rapport visuel (artifact) : https://claude.ai/artifact/1QNcNNxhX4c9YBJYXJMTa3

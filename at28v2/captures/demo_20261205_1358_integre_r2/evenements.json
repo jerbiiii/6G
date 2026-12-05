@@ -1,0 +1,57 @@
+[
+ {
+  "t": 1.7,
+  "type": "debut",
+  "mode": "integre"
+ },
+ {
+  "t": 45.92,
+  "type": "crise_debut",
+  "eMBB_mbps": 200
+ },
+ {
+  "t": 46.01,
+  "type": "verification_qubo",
+  "utilite_exact": 36.258,
+  "utilite_glouton": 36.258,
+  "ratio": 1.0
+ },
+ {
+  "t": 75.72,
+  "type": "incident_debut",
+  "slice": "mMTC",
+  "direction": "montant",
+  "mbps": 12
+ },
+ {
+  "t": 80.72,
+  "type": "alerte_securite",
+  "detection_s": 4.29,
+  "alerte": {
+   "ts": 1796479184.0066192,
+   "host": "vm-upf",
+   "type": "slice_flood",
+   "severity": "elevee",
+   "src": "mMTC",
+   "detail": "debit montant 5.004 Mbit/s > profil 5 Mbit/s (slice mMTC)"
+  }
+ },
+ {
+  "t": 80.73,
+  "type": "mitigation",
+  "limiteur_mbps": 2,
+  "apres_s": 5.02
+ },
+ {
+  "t": 100.93,
+  "type": "crise_fin"
+ },
+ {
+  "t": 100.95,
+  "type": "mitigation_retiree"
+ },
+ {
+  "t": 181.25,
+  "type": "fin"
+ }
+]

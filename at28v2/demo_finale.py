@@ -109,16 +109,17 @@ def main():
                     st_["mitig"] = True
             except Exception as e:
                 event("erreur_capteur", erreur=str(e))
-        if t >= 100 and st_["mitig"] and MODE == "integre":
+        if t >= 100 and st_["mitig"] is True and MODE == "integre":
             post(SEC + "/mitigate", {"action": "slice_policer", "slice": "mMTC", "enable": False})
             st_["mitig"] = "retire"
             event("mitigation_retiree")
         dec = None
         if brain and ts - st_["last_brain"] >= 2.0:
             st_["last_brain"] = ts
-            ann = pr.charge_annoncee(CONVOI, int(t), 3)
-            extra = {"V2X": NOMINAL["V2X"] + PAR_VEH * ann, "XR": NOMINAL["XR"] + PAR_VEH * ann}
             try:
+                # trajectoires du predicteur definies pour t = 0..60 s (convoi entierement passe a 34 s)
+                ann = pr.charge_annoncee(CONVOI, min(int(t), len(CONVOI[0]["pos"]) - 1), 3)
+                extra = {"V2X": NOMINAL["V2X"] + PAR_VEH * ann, "XR": NOMINAL["XR"] + PAR_VEH * ann}
                 dec = brain.step(t, extra)
                 if st_["crise"] and not st_["exact_check"] and dec.get("plan"):
                     st_["exact_check"] = True

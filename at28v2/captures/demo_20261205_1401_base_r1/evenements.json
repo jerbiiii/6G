@@ -1,0 +1,40 @@
+[
+ {
+  "t": 1.67,
+  "type": "debut",
+  "mode": "base"
+ },
+ {
+  "t": 45.89,
+  "type": "crise_debut",
+  "eMBB_mbps": 200
+ },
+ {
+  "t": 75.69,
+  "type": "incident_debut",
+  "slice": "mMTC",
+  "direction": "montant",
+  "mbps": 12
+ },
+ {
+  "t": 78.69,
+  "type": "alerte_securite",
+  "detection_s": 2.34,
+  "alerte": {
+   "ts": 1796479410.0314164,
+   "host": "vm-upf",
+   "type": "slice_flood",
+   "severity": "elevee",
+   "src": "mMTC",
+   "detail": "debit montant 5.014 Mbit/s > profil 5 Mbit/s (slice mMTC)"
+  }
+ },
+ {
+  "t": 100.9,
+  "type": "crise_fin"
+ },
+ {
+  "t": 181.22,
+  "type": "fin"
+ }
+]
