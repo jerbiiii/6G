@@ -1,125 +1,79 @@
-# AT24 — IA Prédictive pour les Ressources et la Congestion Réseau 6G
+# Livrable AT24 (v2) : IA prédictive des violations de SLA (8 slices)
 
-## Objectif
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT24-livrable-v1.md`). La v2 est entraînée sur le jeu de données AT14 v2 (8 slices, mesures réelles, labels définis par le SLA du catalogue).
 
-Implémenter en Python pur (bibliothèque standard, sans pandas/sklearn) deux modèles d'IA prédictive :
-1. **kNN natif (k=5)** : classification binaire de la congestion réseau (`is_congested`).
-2. **Régression linéaire Ridge** : prédiction de la latence (`latency_ms`).
+## 1. Objectif
 
-Évaluer leurs performances sur le dataset `dataset_6g_telecom.csv` (597 échantillons, données issues des AT5–AT8).
+L'objectif est de prédire, 5 s à l'avance, si une slice violera son SLA de latence, puis de comparer honnêtement les modèles à des références simples. En complément, on prévoit le débit offert à 5 s.
 
----
+## 2. Protocole
 
-## Architecture
+- **Données.** `at14v2/dataset_6g_v2.csv.gz`, lignes actives uniquement (offert > 0,5 Mbit/s).
+- **Découpage temporel**, sans mélange :
+  - apprentissage avant le 05/12 : 39 358 lignes, 29,43 % de violations ;
+  - test le 05/12 : 6 545 lignes, 32,96 % de violations, 268 transitions.
+- **Variables (28).** Catalogue (SST, 5QI, ARP, priorité, SLA) ; état courant ; retards à t−1, t−3 et t−5 du débit offert, du p95 et de la charge de la cellule ; variations sur 3 s ; marge au SLA ; mode de la cellule. Aucune colonne de prédiction du jumeau n'est utilisée.
+- **Tâche A : violation à t+5.**
+  - Références : classe majoritaire, et persistance (« l'état dans 5 s sera l'état actuel »).
+  - Modèles : régression logistique (standardisée, classes pondérées) et HistGradientBoosting (classes pondérées).
+- **Tâche A2 : anticipation du début d'une violation.** Lignes sans violation à t. Le seuil est choisi sur une validation interne (apprentissage avant le 04/12 12:00), et non sur le test. Un prédicteur hybride combine persistance et anticipation.
+- **Tâche B : régression du débit offert à t+5**, comparée à la persistance.
+- **2 exécutions** (graines 1 et 2) : `at24v2/captures/r1`, `r2`.
 
-```
-VM principale (ubuntu@16.171.171.2)
-├── ~/at14/dataset_6g_telecom.csv       ← dataset source (597 lignes, 14 colonnes)
-├── ~/at24/train_predict.py             ← script IA (kNN + Ridge OLS natif)
-├── ~/at24/captures/at24_results.txt    ← métriques
-└── ~/at24/predictions_knn.csv          ← prédictions kNN (sample_id, true, pred)
-```
+## 3. Résultats mesurés
 
-**Features utilisées :** `throughput_mbps`, `latency_ms`, `cpu_usage_pct`, `qos_limit_mbps`, `loss_pct`, `jitter_ms`  
-**Split :** 478 train / 119 test — séquentiel (pas de shuffle, respect de l'ordre temporel)
+**Tâche A** (F1 sur le test ; r1 / r2) :
 
----
+| Prédicteur | F1 global | F1 sur les 268 transitions |
+|---|---|---|
+| Majoritaire | 0 / 0 | 0 |
+| **Persistance** | **0,9377** / 0,9377 | 0 (par construction) |
+| Régression logistique | 0,8074 / 0,8074 (déterministe) | 0,052 (r1) |
+| Gradient boosting | 0,8202 / 0,8184 | 0,213 / 0,214 |
+| Hybride (persistance + anticipation) | 0,8879 / 0,9002 | 0,189 (r1) |
 
-## Procédure
+F1 du gradient boosting par slice (r1) :
 
-### 1. Vérification des données
-```bash
-ls -lh ~/at14/dataset_6g_telecom.csv
-# -rw-rw-r-- 1 ubuntu ubuntu 46K  597 lignes confirmées
-head -2 ~/at14/dataset_6g_telecom.csv
-```
+| eMBB | XR | V2X | ISAC | URLLC | HMTC | HDLLC | mMTC |
+|---|---|---|---|---|---|---|---|
+| 0,993 | 0,886 | 0,881 | 0,648 | 0,045 | 0,031 | 0,030 | 0 |
 
-### 2. Création dossier
-```bash
-mkdir -p ~/at24/captures/
-```
+**Tâche A2** (anticipation sur 4 402 lignes, dont 141 débuts réels) :
 
-### 3. Script Python natif (`~/at24/train_predict.py`)
-- Lecture CSV via `csv.DictReader` (bibliothèque standard).
-- **kNN** : distance euclidienne, vote majoritaire, k=5.
-- **Régression Ridge** : OLS avec λ=1e-3 sur X^T X diagonal, normalisation Z-score préalable, inversion par pivot de Gauss-Jordan.
-- Métriques calculées manuellement : matrice de confusion, MSE, MAE, R².
+| Exécution | Précision | Rappel | F1 | Seuil validé |
+|---|---|---|---|---|
+| r1 | 0,092 | 0,199 | 0,126 | 0,1 |
+| r2 | 0,10 | 0,163 | 0,124 | 0,1 |
 
-### 4. Exécution
-```bash
-python3 ~/at24/train_predict.py
-```
+La persistance ne détecte aucun début (F1 = 0).
 
----
+**Tâche B** (MAE du débit offert à t+5, en Mbit/s) :
 
-## Résultats
+| Sous-ensemble | Persistance | Gradient boosting (r1 / r2) |
+|---|---|---|
+| Tout le test (6 545) | 0,666 | 1,683 / 1,588 |
+| Variations > 2 Mbit/s (489) | 8,099 | 5,724 / 5,893 |
 
-### Modèle 1 — kNN natif (k=5), Cible : `is_congested`
+## 4. Analyse
 
-| Métrique   | Valeur  |
-|------------|---------|
-| Accuracy   | **0.5462** |
-| Précision  | **0.4600** |
-| Rappel     | **1.0000** |
-| F1-Score   | **0.6301** |
+- **Mesuré.** Sur l'ensemble du test, la persistance est le meilleur prédicteur : les violations durent longtemps (crises de 30 s et plus), et l'état présent prédit donc très bien l'état dans 5 s. Un F1 élevé obtenu par un modèle ne prouve rien s'il n'est pas comparé à cette référence ; la v1 ne faisait pas cette comparaison.
+- **Mesuré.** Là où la persistance échoue par construction, c'est-à-dire aux changements d'état, les modèles apportent un signal faible mais réel : F1 de 0,21 sur les transitions, et rappel de 16 à 20 % sur les débuts de violation. En régression, le gradient boosting réduit l'erreur de 29 % sur les fortes variations (de 8,10 à 5,72 Mbit/s en r1), mais la dégrade en régime stable.
+- **Déduit.** Les débuts de crise sont provoqués par des événements exogènes (arrivée de trafic, mobilité, incident) que les mesures passées d'une slice ne contiennent pas. Pour anticiper réellement, il faut des informations annoncées : planification de trafic, trajectoires de mobilité (AT15, AT19), alertes de sécurité (AT27). C'est l'argument d'une IA « native » 6G alimentée par les données de plusieurs domaines, et non d'un modèle plus complexe.
+- **Mesuré.** Les slices à faible taux de violation (mMTC, URLLC, HMTC, HDLLC) ont un F1 presque nul : trop peu d'exemples positifs.
+- **Usage recommandé** : le prédicteur hybride (F1 de 0,89 à 0,90), qui conserve la persistance et y ajoute l'alerte d'anticipation.
 
-**Matrice de confusion :**
-|               | Prédit 0 | Prédit 1 |
-|---------------|----------|----------|
-| **Réel 0**    | TN = 19  | FP = 54  |
-| **Réel 1**    | FN = 0   | TP = 46  |
+## 5. Limites
 
-### Modèle 2 — Régression linéaire Ridge (λ=1e-3), Cible : `latency_ms`
+- Un seul jour de test (05/12) ; le déséquilibre entre slices est fort.
+- Les crises sont scénarisées : la généralisation à un trafic réel n'est pas démontrée.
+- Les modèles ne sont pas déployés dans la boucle de contrôle. Le jumeau AT20 v2 a son propre prédicteur, évalué à l'AT20.
 
-| Métrique | Valeur       |
-|----------|--------------|
-| MSE      | **21.9077 ms²** |
-| MAE      | **4.0880 ms**  |
-| R²       | **-7.1272**   |
-
----
-
-## Analyse
-
-### kNN (classification)
-- **Rappel = 1.0** : le modèle détecte **tous les cas de congestion** (aucun FN). Comportement conservateur adéquat pour un système réseau où manquer une congestion est critique.
-- **Précision = 0.46** : taux de faux positifs élevé (54 FP) — le modèle sur-alerte.
-- **Accuracy = 0.55** : modeste mais cohérente avec l'imbalance train/test (le segment test contient majoritairement des cas congestionnés — 46 positifs vs 73 au total dans les 119).
-- L'architecture kNN est purement mémorielle (pas de paramètres), adaptée à un déploiement embarqué sur RIC ou contrôleur SDN 6G sans overhead de formation.
-
-### Régression linéaire (prédiction latence)
-- **R² = -7.13** : la latence dans ce dataset n'est **pas linéairement expliquée** par les 5 features sélectionnées. Les valeurs de latence sont fortement distribuées (pics liés aux slices eMBB/URLLC/mMTC), nécessitant un modèle non-linéaire (arbre de décision, réseau de neurones léger).
-- **MAE = 4.09 ms** : l'erreur absolue moyenne reste acceptable pour certains contextes eMBB, mais insuffisante pour URLLC (<1 ms cible).
-- Ce résultat confirme la nécessité d'un modèle plus expressif (AT25+).
-
----
-
-## Limites
-
-1. **kNN** : complexité O(n²) au test — peu scalable sur un dataset live de millions de flux. Une indexation KD-tree serait nécessaire en production.
-2. **Régression** : relation non-linéaire entre features et latence dans ce dataset synthétique multi-slice.
-3. **Pas de validation croisée** : split séquentiel unique ; les métriques peuvent varier selon la partition.
-4. **Features temporelles** : l'ordre temporel est respecté mais aucun feature lag n'est calculé (ARIMA, LSTM seraient plus adaptés).
-5. Le dataset est **synthétique** (généré AT5-AT8) : les performances sur un réseau réel pourraient différer.
-
----
-
-## Incidents
+## 6. Incidents
 
 | Incident | Cause | Parade |
-|----------|-------|--------|
-| `ValueError: Matrice singuliere` à la 1ère exécution | Collinéarité dans les features brutes (OLS pur) | Ajout régularisation Ridge λ=1e-3 + normalisation Z-score |
+|---|---|---|
+| Les modèles battus par la persistance | Les violations persistent longtemps | Ajout des références, de l'évaluation sur les transitions, de la tâche d'anticipation et du prédicteur hybride ; résultat rapporté tel quel |
 
----
+## 7. Preuves
 
-## Preuves
-
-- Script : `~/at24/train_predict.py`
-- Métriques : `~/at24/captures/at24_results.txt`
-- Prédictions : `~/at24/predictions_knn.csv` (119 lignes : sample_id, true_label, predicted_label)
-- Livrable : `~/6G/documentation/AT24-livrable.md`
-
----
-
-*Atelier AT24 — Projet Fédérateur 3 (réseau 6G) — 19/11/2026*  
-*Statut : **Terminé** (preuve : `~/at24/captures/at24_results.txt`)*
+`at24v2/captures/r{1,2}/resultats.json`, `at24_f1.png`, `r{1,2}.log` ; code `at24v2/at24_predictif.py`.

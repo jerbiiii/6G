@@ -1,41 +1,100 @@
-# Livrable AT13 : O-RAN, RIC et réseau programmable 6G
+# Livrable AT13 (v2) : O-RAN, Near-RT RIC et xApp sur la plateforme réelle
 
-## 1. Objectifs de l'atelier
-- Étudier l'architecture O-RAN (RU, DU, CU, O-DU, O-CU) et ses interfaces standardisées (E2, A1, O1).
-- Simuler un contrôleur Near-RT RIC et une xApp de contrôle radio dans un environnement Kubernetes.
-- Mesurer les temps de boucle de contrôle et vérifier la conformité aux cibles O-RAN 3GPP.
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT13-livrable-v1.md`). L'audit de cohérence du 08/12 (constat C2) a montré deux défauts de la v1. Le nœud E2 générait des métriques aléatoires (`random.uniform`), et les actions de l'xApp n'étaient appliquées à aucun élément réel. La v2 corrige ces deux points.
 
-## 2. Architecture O-RAN simulée (K8s namespace at13-oran-ric)
+## 1. Objectif
 
-| Composant | Pod K8s | Nœud | Port | Rôle |
-|---|---|---|---|---|
-| E2 Node simulé | e2-node | vm-ran | 8080 | Expose les métriques radio (lat, throughput, loss) via /metrics JSON |
-| Near-RT RIC | near-rt-ric | vm-cp | 8081 | Lit les métriques E2, décide THROTTLE/BOOST/HOLD, expose /status et /command |
-| xApp RAN Optimizer | xapp-ran (Job) | vm-upf | — | Boucle 3× : read E2 → décision RIC → commande QoS → vérification |
+L'objectif est de reproduire la chaîne O-RAN sur les 8 slices du catalogue `/etc/6g/slices.yaml` :
 
-## 3. Résultats des 3 boucles de contrôle xApp
+- la rApp (Non-RT RIC) pousse une politique A1 ;
+- le Near-RT RIC exécute une xApp ;
+- la xApp lit des indications E2 et renvoie des commandes E2 au nœud ;
+- le nœud applique ces commandes au plan utilisateur.
 
-| Boucle | Latence UE (ms) | Perte (%) | Décision RIC | QoS appliqué | Temps total | Conformité |
-|---|---|---|---|---|---|---|
-| 1 | 3.987 | 0.197 | THROTTLE | 20 Mbps | 109.5 ms | ✅ < 1s |
-| 2 | 1.696 | 0.016 | THROTTLE | 20 Mbps | 7.9 ms | ✅ < 1s |
-| 3 | 1.696 | 0.016 | HOLD | 20 Mbps | 6.7 ms | ✅ < 1s |
+La boucle est évaluée sur le même scénario que l'AT26 v2 (nominal, puis crise, puis retour ; 30 s par phase), et comparée à une cellule statique.
 
-**Statistiques :** moy=41.3 ms, min=6.7 ms, max=109.5 ms
+## 2. Architecture (namespace k3s `at13v2-oran`)
 
-## 4. Near-RT RIC : 171 boucles E2 internes
-- Intervalle de boucle : 500 ms
-- Temps de boucle mesuré : **1.792 ms** (très en deçà du plafond 1000 ms Near-RT)
-- Toutes les cibles O-RAN 3GPP respectées.
+| Composant | Nœud k3s | Rôle | Interface |
+|---|---|---|---|
+| `e2-node` (Deployment) | vm-ran | Interroge chaque seconde l'agent RAN (`/state`) et l'agent UPF (`/state`). Expose une indication E2 par slice : débit offert, allocation, RTT, p95, perte, sessions. Relaie les commandes E2 vers l'agent UPF (`/alloc`, HTB réel sur N3). | NodePort 30130 |
+| `near-rt-ric` (Deployment) | vm-cp | Stocke la politique A1. La xApp « slice-SLA » tourne une fois par seconde : lecture E2, puis plan par priorité, puis commande E2 si violation ou pression (offert > 0,9 × alloc) et si le plan change d'au moins 1 Mbit/s. | NodePort 30131 |
+| `rapp-a1` (Job) | vm-upf | Lit le catalogue (ConfigMap issue de `slices.yaml`). Pousse la politique A1 : plancher = 0,5 × `rate_mbps`, priorité et SLA par slice. | A1 REST |
 
-## 5. Conformité aux cibles O-RAN
-| Cible | Valeur mesurée | Statut |
+Les adresses des agents sont lues dans `/etc/6g/agents.yaml` et passées en paramètre au script de déploiement ; aucune IP n'est écrite en dur dans le code. Le code est monté par ConfigMap dans l'image `python:3.11-alpine`.
+
+Correspondance avec O-RAN :
+
+- A1 : politique déclarative de la rApp vers le RIC ;
+- E2 : indications (REPORT) et commandes (CONTROL), sous forme d'API REST simplifiées et non ASN.1 ;
+- l'interface « fronthaul » n'existe pas, puisque le RAN est simulé par UERANSIM.
+
+## 3. Procédure
+
+```bash
+# vmcp : déploiement (relançable)
+bash ~/at13v2/deploy_at13v2.sh ~/at13v2/agents.yaml
+# 6g : campagne 2 exécutions x 2 modes, puis synthèse
+cd ~/6G/at13v2
+for r in 1 2; do for m in statique ric; do python3 run_at13.py $m captures/campagne_X/${m}_r$r http://<IP privée vmcp>:30131; done; done
+python3 run_at13.py analyse captures/campagne_X
+```
+
+Vérification préalable : l'indication E2 lue depuis 6g via le NodePort renvoie bien les mesures réelles. Pour eMBB, le RTT relu est de 0,78 ms, contre 0,781 ms lu directement sur l'agent RAN.
+
+## 4. Résultats mesurés (campagne `at13v2/captures/campagne_20261208_1013`, 2 exécutions par mode)
+
+**Nombre de SLA tenus sur 8** (p95 médian de la phase ≤ SLA du catalogue ; les 5 premières secondes de chaque phase sont exclues) :
+
+| Phase | Statique (r1 / r2) | RIC + xApp (r1 / r2) |
 |---|---|---|
-| Near-RT RIC loop < 1s | 1.792 ms | ✅ ATTEINTE |
-| xApp boucle complète < 1s | 6.7 ms à 109.5 ms (moy 41.3 ms) | ✅ ATTEINTE |
-| 3 boucles xApp validées | 3/3 | ✅ |
+| Nominal | 7 / 7 | 7 / 7 |
+| Crise | 4 / 4 | **6 / 6** |
+| Retour | 7 / 7 | 7 / 7 |
 
-## 6. Limites et incidents
-- Interface E2 et A1 simulées via HTTP REST (pas de stack O-RAN open-source complète déployée).
-- Métriques radio aléatoires (pas de vrai gNB UERANSIM connecté au RIC, pas de protocole E2AP SCTP).
-- Stack O-RAN complète (OpenRAN, FlexRIC, SD-RAN) nécessite du matériel/hyperviseur non disponible sur AWS.
+**p95 médian en crise (ms), r1 / r2 :**
+
+| Slice (SLA) | Statique | RIC + xApp |
+|---|---|---|
+| eMBB (20) | 134 / 133 | 267 / 271 |
+| URLLC (5) | 0,42 / 0,58 | 0,43 / 0,49 |
+| mMTC (100) | 0,50 / 0,55 | 0,52 / 0,60 |
+| V2X (10) | 386 / 386 | **1,51 / 1,49** |
+| HMTC (15) | 0,52 / 0,47 | 0,49 / 0,57 |
+| HDLLC (10) | 1,16 / 1,13 | 1,19 / 1,33 |
+| XR (15) | 141 / 141 | 118 / 118 |
+| ISAC (8) | 385 / 386 | **1,00 / 0,71** |
+
+**xApp** (`xapp_log.json`) :
+
+| Exécution | Cycles | Cycle médian (ms) | Cycle max (ms) | Commandes E2 appliquées | Erreurs |
+|---|---|---|---|---|---|
+| r1 | 101 | 3,4 | 25,7 | 42 | 0 |
+| r2 | 101 | 3,2 | 28,5 | 40 | 0 |
+
+Un cycle comprend la lecture E2 par le réseau du cluster, le plan et l'éventuelle commande. Sa durée se situe largement dans la fenêtre Near-RT d'O-RAN (10 ms à 1 s).
+
+## 5. Analyse
+
+- **Mesuré.** En crise, la xApp rétablit le SLA de V2X et d'ISAC : le p95 passe de 386 ms à 1–1,5 ms. Le nombre de SLA tenus passe ainsi de 4 à 6 sur 8. Les deux exécutions donnent le même résultat.
+- **Mesuré.** Le gain se paie sur eMBB, dont le p95 passe de 134 à 270 ms. La xApp réserve la capacité aux slices de priorité élevée (V2X et ISAC ont la priorité 2, eMBB la priorité 6). Le flux eMBB est un flux TCP élastique qui sature toute file : son SLA de 20 ms n'est tenu dans aucun des deux modes.
+- **Déduit.** XR (SLA 15 ms) reste hors SLA, car la capacité de la cellule (100 Mbit/s) ne permet pas de servir toutes les demandes de crise. C'est le même constat qu'à l'AT26 v2 (boucle MAPE-K) ; la xApp O-RAN donne un résultat du même ordre que le contrôleur MAPE-K. Les deux mesures ne sont pas strictement comparables, car elles ont été prises à des dates différentes.
+- La boucle est réelle : chaque commande E2 modifie la classe HTB de l'UPF, comme le montre la trace du registre AT21 v2, où les blocs `DECISION_ORCHESTRATION` sont suivis de blocs `ALLOCATION`.
+
+## 6. Limites
+
+- Les interfaces E2 et A1 sont des API REST simplifiées : pas d'ASN.1, pas d'E2AP ni d'E2SM-KPM/RC normalisés. Il s'agit d'une émulation fonctionnelle et non d'une implémentation conforme O-RAN (spécifications O-RAN WG3 : version à vérifier).
+- Le RAN est UERANSIM : le RIC n'agit pas sur l'ordonnanceur radio (PRB) mais sur le partage de capacité HTB au point N3 de l'UPF, qui émule la cellule.
+- Une seule xApp, sans gestion de conflit entre xApps.
+
+## 7. Incidents
+
+| Incident | Cause | Parade |
+|---|---|---|
+| Premier déploiement interrompu (`FileNotFoundError: /etc/6g/agents.yaml`) | Le fichier des agents n'existe que sur 6g | Le chemin est passé en argument au script et le fichier est copié depuis 6g (source unique) ; `set -euo pipefail` a arrêté le script avant toute modification |
+| v1 : métriques E2 aléatoires et actions sans effet | Prototype autonome non relié aux agents | v2 : nœud E2 branché sur les agents RAN et UPF, commandes appliquées par `/alloc` |
+
+## 8. Preuves
+
+- `at13v2/captures/campagne_20261208_1013/` : `{statique,ric}_r{1,2}/samples.csv`, `summary.json`, `xapp_log.json`, `synthese.md`
+- Code : `at13v2/e2node.py`, `ric.py`, `rapp_a1.py`, `deploy_at13v2.sh`, `run_at13.py`

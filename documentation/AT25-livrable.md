@@ -1,154 +1,61 @@
-# AT25 — Détection intelligente des anomalies réseau 6G
+# Livrable AT25 (v2) : détection d'anomalies sur la plateforme intégrée
 
-**Date** : 19/11/2026  
-**Atelier** : AT25  
-**Statut** : Terminé (preuve : `/home/ubuntu/at25/captures/at25_results.txt`, `/home/ubuntu/at25/anomalies_detectees.csv`)
-
----
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT25-livrable-v1.md`). La vérité terrain est désormais constituée des **perturbations réellement injectées** pendant les démonstrations de l'AT28 (crise de trafic, incident de sécurité, lien satellite LEO), et non de labels construits par seuil.
 
 ## 1. Objectif
 
-Implémenter et comparer trois méthodes de détection d'anomalies réseau sur le dataset 6G télécom (597 échantillons, 14 colonnes), sans bibliothèque ML externe (Python stdlib uniquement). Évaluer chaque méthode via Precision, Recall et F1-score en comparant avec la colonne ground truth `is_congested`.
+L'objectif est de détecter, seconde par seconde, qu'une perturbation est en cours sur le réseau, puis de comparer :
 
----
+- une détection statistique non supervisée ;
+- une forêt d'isolement (IsolationForest) ;
+- des règles simples fondées sur le SLA.
 
-## 2. Architecture et données
+## 2. Protocole
 
-- **Dataset** : `/home/ubuntu/at14/dataset_6g_telecom.csv` — 597 échantillons
-- **Colonnes** : `sample_id`, `source`, `time_s`, `slice_type`, `slice_id`, `throughput_mbps`, `latency_ms`, `loss_pct`, `jitter_ms`, `cpu_usage_pct`, `qos_limit_mbps`, `ric_action`, `ric_action_id`, `is_congested`
-- **Ground truth** : `is_congested` — 192 cas positifs (congestion réelle), 405 négatifs
-- **Script** : `/home/ubuntu/at25/anomaly_detection.py` (Python 3.12, stdlib uniquement)
-- **VM** : VM principale 6G-team (172.31.41.25)
+- **Données.** Les 4 démonstrations valides de l'AT28 (`demo_*_{integre,base}_r{1,2}/timeline.jsonl`). La démonstration en échec n'est pas utilisée.
+- **Vérité.** Une seconde est anomale si elle appartient aux phases `3_crise`, `4_incident_securite` ou `5_satellite_LEO` ; elle est normale dans les phases `1_nominal` et `7_retour`. Cela donne 320 secondes anomales et 116 normales.
+- **Variables par slice** : log(p95 / SLA) et écart (offert − servi) / max(offert, 1).
+- **Validation « une exécution laissée de côté »** : on apprend sur les phases normales de 3 démonstrations et on teste sur la 4e.
 
----
-
-## 3. Méthodes implémentées
-
-### Méthode 1 — Z-Score (détection statistique univariée)
-
-**Principe** : Pour chaque feature numérique (`latency_ms`, `throughput_mbps`, `cpu_usage_pct`), calculer mean et std. Un point est anomalie si |z| > 2.5 sur au moins une feature.
-
-| Métrique | Valeur |
+| Détecteur | Principe |
 |---|---|
-| Anomalies détectées | 52 / 597 |
-| Precision | 0.0769 |
-| Recall | 0.0208 |
-| F1-score | 0.0328 |
-| TP / FP / FN / TN | 4 / 48 / 188 / 357 |
+| D1 | z-score robuste (médiane / MAD), seuil 4 |
+| D2 | IsolationForest, 300 arbres ; seuil au quantile 99 % des scores normaux |
+| R | une slice quelconque hors SLA |
+| Rc | une slice critique hors SLA (priorité ≤ 3 : URLLC, V2X, HDLLC, ISAC) |
 
-**Analyse** : Le Z-Score détecte principalement des outliers statistiques extrêmes (valeurs > 2.5σ). La faible performance s'explique par le fait que la congestion réseau ne se manifeste pas forcément par des valeurs statistiquement aberrantes, mais par des combinaisons de valeurs modérément élevées.
+- 2 exécutions (`captures/r1`, `r2`) ; une première tentative, invalide, est conservée dans `captures/essai1_INVALIDE`.
 
----
+## 3. Résultats mesurés (identiques en r1 et r2)
 
-### Méthode 2 — Distance Mahalanobis simplifiée (détection multivariée)
-
-**Principe** : Distance normalisée euclidienne à la moyenne sur 3 features (`latency_ms`, `cpu_usage_pct`, `loss_pct`). Seuil = percentile 95 de la distribution des distances (seuil observé : 3.4681).
-
-| Métrique | Valeur |
-|---|---|
-| Seuil (p95) | 3.4681 |
-| Anomalies détectées | 20 / 597 (top 5%) |
-| Precision | 0.0000 |
-| Recall | 0.0000 |
-| F1-score | 0.0000 |
-| TP / FP / FN / TN | 0 / 20 / 192 / 385 |
-
-**Analyse** : Les 20 points les plus éloignés de la moyenne (forte latence, débit élevé à 120 Mbps) ne correspondent pas à des congestions selon le label `is_congested`. Ce résultat contre-intuitif révèle que les anomalies statistiques sur ces features ne capturent pas le phénomène de congestion tel que défini dans le dataset — la congestion peut survenir dans les plages de valeurs "normales" mais selon d'autres critères (seuils QoS, contexte de slice).
-
----
-
-### Méthode 3 — Règles expertes (baseline métier)
-
-**Principe** : Anomalie si `latency_ms > 3.5` OU `cpu_usage_pct > 90` OU `loss_pct > 0.1`.
-
-| Métrique | Valeur |
-|---|---|
-| Anomalies détectées | 89 / 597 |
-| Precision | 0.4494 |
-| Recall | 0.2083 |
-| F1-score | 0.2847 |
-| TP / FP / FN / TN | 40 / 49 / 152 / 356 |
-
-**Analyse** : Les règles expertes obtiennent les meilleures performances (F1 = 0.285). La latence élevée (> 3.5 ms) ou le CPU > 90% sont des indicateurs pertinents de congestion. Cependant, le Recall reste faible (0.208), indiquant que 152 cas de congestion réelle ne déclenchent aucune de ces règles — la congestion a donc d'autres manifestations non capturées par ces 3 seuils.
-
----
-
-## 4. Tableau comparatif des résultats
-
-| Méthode | Anomalies | Precision | Recall | F1-score | TP | FP | FN | TN |
-|---|---|---|---|---|---|---|---|---|
-| Z-Score (seuil \|z\|>2.5) | 52 | 0.0769 | 0.0208 | 0.0328 | 4 | 48 | 188 | 357 |
-| Mahalanobis simplifié (p95) | 20 | 0.0000 | 0.0000 | 0.0000 | 0 | 20 | 192 | 385 |
-| Règles expertes | **89** | **0.4494** | **0.2083** | **0.2847** | **40** | **49** | **152** | **356** |
-
-> [!NOTE]
-> Les règles expertes dominent nettement sur ce dataset. L'absence de sklearn/pandas contraint à des implémentations statistiques simplifiées qui n'atteignent pas les performances d'algorithmes ML entraînés (Random Forest, Isolation Forest complet).
-
----
-
-## 5. Top 10 anomalies détectées (score Mahalanobis décroissant)
-
-| Rang | sample_id | latency_ms | cpu_usage_pct | loss_pct | throughput_Mbps | Score | Congestion réelle |
+| Détecteur | Précision | Rappel | F1 | Faux positifs | Faux négatifs | Perturbations détectées | Taux d'alerte en phase nominale |
 |---|---|---|---|---|---|---|---|
-| 1 | 485 | 7.00 | 35.0 | 0.0000 | 120.00 | 4.310 | Non |
-| 2 | 487 | 7.00 | 35.0 | 0.0000 | 120.00 | 4.310 | Non |
-| 3 | 489 | 7.00 | 35.0 | 0.0000 | 120.00 | 4.310 | Non |
-| 4 | 492 | 7.00 | 35.0 | 0.0000 | 120.00 | 4.310 | Non |
-| 5 | 478 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
-| 6 | 479 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
-| 7 | 480 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
-| 8 | 481 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
-| 9 | 482 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
-| 10 | 483 | 6.00 | 35.0 | 0.0000 | 120.00 | 3.690 | Non |
+| **D1 z robuste** | 0,818 | 0,888 | **0,852** | 63 | 36 | 12/12 (délai médian 0 s, max 2 s) | 0,566 |
+| D2 IsolationForest | 0 | 0 | 0 | 2 | 320 | 0/12 | 0,026 |
+| R | 0,737 | 1 | 0,849 | 114 | 0 | 12/12 | 0,974 |
+| Rc | 0,913 | 0,656 | 0,764 | 20 | 110 | 8/12 | 0 |
 
-**Observation** : Les points détectés comme "plus anormaux" statistiquement (latence 6-7 ms, débit 120 Mbps) ne correspondent pas à de la congestion selon le label du dataset. Ces points forment une plage de valeurs extrêmes qui caractérisent un comportement réseau différent (haut débit, latence légèrement élevée) mais pas congestionné au sens 5G/QoS.
+Selon le mode de la démonstration, Rc obtient F1 = 0,941 sur les démonstrations de base (sans contrôleurs), mais seulement 0,476 sur les démonstrations intégrées. D1 obtient 0,77 sur les démonstrations intégrées.
 
----
+## 4. Analyse
 
-## 6. Procédure de reproduction
+- **Mesuré.** Le F1 de R (0,849) est trompeur. R alerte presque tout le temps (97 % des secondes nominales), car le flux TCP élastique d'eMBB viole son SLA en permanence. Sa précision est égale à la proportion d'anomalies (0,737) et son exactitude équilibrée vaut environ 0,5 : il est inutilisable.
+- **Mesuré.** D1 est le meilleur compromis : il détecte toutes les perturbations, en moins de 2 s.
+- **Mesuré, puis déduit.** En mode intégré, les contrôleurs (AT26, AT27) **absorbent** les perturbations : les effets observables (latence, écart offert/servi) restent faibles, et la détection par les effets s'effondre (Rc passe de 0,941 à 0,476). La détection doit alors s'appuyer sur des indicateurs de cause. Le capteur de sécurité de l'AT27 a détecté l'incident en 4,29 s pendant l'AT28.
+- **D2 est dégénéré.** Les scores de l'IsolationForest saturent sur ces variables peu nombreuses et très asymétriques. C'est le 2e essai de cette approche ; conformément à la règle des deux échecs, elle n'a pas été réglée davantage et le résultat est rapporté tel quel.
 
-```bash
-# Prérequis : dataset présent
-ls -lh ~/at14/dataset_6g_telecom.csv
+## 5. Limites
 
-# Créer dossier et exécuter
-mkdir -p ~/at25/captures/
-python3 /home/ubuntu/at25/anomaly_detection.py
+- 4 démonstrations seulement (436 secondes étiquetées) ; les perturbations sont scénarisées.
+- Les secondes de transition entre phases sont comptées dans la phase annoncée, ce qui pénalise les détecteurs au début et à la fin des phases.
 
-# Vérifier résultats
-cat ~/at25/captures/at25_results.txt
-cat ~/at25/anomalies_detectees.csv
-```
-
----
-
-## 7. Limites et analyse critique
-
-| Limite | Impact |
-|---|---|
-| Pas de bibliothèques ML (pandas/sklearn non installées) | Isolation Forest réel non implémentable ; Mahalanobis sans matrice de covariance complète |
-| Mahalanobis simplifié = distance euclidienne normalisée | Ignore les corrélations inter-features ; sous-optimal |
-| Seuil Z-Score fixe (2.5) | Non calibré sur données d'apprentissage ; à optimiser par cross-validation |
-| `is_congested` : définition non documentée | Peut dépendre de critères non observés dans les 3 features (contexte slice, QoS limit) |
-| Dataset déséquilibré | 192/597 = 32% de positifs — métriques F1 pénalisées par FN élevés |
-| Pas de séparation train/test | Évaluation sur l'intégralité du dataset, sans holdout |
-
----
-
-## 8. Incidents
+## 6. Incidents
 
 | Incident | Cause | Parade |
 |---|---|---|
-| Mahalanobis F1=0.000 | Anomalies statistiques ≠ congestion réseau ; seuil p95 trop conservateur | Réduire seuil (p80) ou utiliser d'autres features (jitter, ric_action) |
-| Z-Score faible recall | Congestion n'implique pas de valeurs extrêmes univariées | Combiner Z-Scores en règle composée |
+| Essai 1 invalide : D1 et R à 100 % d'alerte, D2 à 0 | Apprentissage sur les journaux du 03 au 04/12, contaminés par des crises ; eMBB toujours hors SLA | Vérité terrain tirée des phases injectées de l'AT28, validation « une exécution laissée de côté », règle Rc |
+| D2 dégénéré | Saturation du score | Documenté, non réglé (règle des deux échecs) |
 
----
+## 7. Preuves
 
-## 9. Fichiers produits
-
-| Fichier | Contenu |
-|---|---|
-| `/home/ubuntu/at25/anomaly_detection.py` | Script Python stdlib — 3 méthodes de détection |
-| `/home/ubuntu/at25/captures/at25_results.txt` | Résultats complets : métriques + top 10 |
-| `/home/ubuntu/at25/anomalies_detectees.csv` | Top 10 anomalies CSV avec scores |
-| `/home/ubuntu/6G/documentation/AT25-livrable.md` | Ce livrable |
+`at25v2/captures/r{1,2}/resultats.json`, `decisions_par_seconde.csv`, `at25_detection.png` ; `captures/essai1_INVALIDE/` ; code `at25v2/at25_anomalies.py`.

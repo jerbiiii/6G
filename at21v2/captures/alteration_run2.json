@@ -1,0 +1,33 @@
+{
+ "1_modification_donnees_bloc_10": {
+  "valide": false,
+  "nb_erreurs": 1,
+  "premieres": [
+   "bloc 10 : contenu modifie (hash)"
+  ]
+ },
+ "2_modification_et_recalcul_du_hash": {
+  "valide": false,
+  "nb_erreurs": 2,
+  "premieres": [
+   "bloc 10 : signature invalide pour le participant near-rt-ric",
+   "bloc 11 : chainage rompu (prev)"
+  ]
+ },
+ "3_suppression_du_bloc": {
+  "valide": false,
+  "nb_erreurs": 73,
+  "premieres": [
+   "bloc 10 : index 11 (insertion ou suppression)",
+   "bloc 10 : chainage rompu (prev)"
+  ]
+ },
+ "4_usurpation_de_participant": {
+  "valide": false,
+  "nb_erreurs": 2,
+  "premieres": [
+   "bloc 10 : contenu modifie (hash)",
+   "bloc 10 : signature invalide pour le participant capteur-securite"
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+{"ok": true, "pod": "632973aa0721", "uptime_s": 1.7}
+8 {'mcc': '999', 'mnc': '70'}
+{"pod": "632973aa0721", "slice": "URLLC", "admis": false, "rate_mbps": 6}
+uid=10001(cnf) gid=10001(cnf) groups=10001(cnf)

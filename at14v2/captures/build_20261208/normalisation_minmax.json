@@ -1,0 +1,58 @@
+{
+ "offered_mbps": {
+  "min": 0.0,
+  "max": 96.618
+ },
+ "served_mbps": {
+  "min": -5330.142,
+  "max": 96.618
+ },
+ "rx_ue_mbps": {
+  "min": 0.0,
+  "max": 88.623
+ },
+ "rtt_ms": {
+  "min": 0.305,
+  "max": 642.455
+ },
+ "rtt_p95_ms": {
+  "min": 0.328,
+  "max": 1008.0
+ },
+ "loss_pct": {
+  "min": 0.0,
+  "max": 96.2
+ },
+ "sessions": {
+  "min": 0.0,
+  "max": 3.0
+ },
+ "cpu_ran_pct": {
+  "min": 0.5,
+  "max": 99.0
+ },
+ "cpu_upf_pct": {
+  "min": 0.0,
+  "max": 98.5
+ },
+ "backlog_bytes": {
+  "min": 0.0,
+  "max": 1372750.0
+ },
+ "capacity_mbps": {
+  "min": 50.0,
+  "max": 100.0
+ },
+ "load_ratio": {
+  "min": 0.0,
+  "max": 0.9662
+ },
+ "cell_offered_mbps": {
+  "min": 0.0,
+  "max": 131.237
+ },
+ "cell_load_ratio": {
+  "min": 0.0,
+  "max": 1.3124
+ }
+}

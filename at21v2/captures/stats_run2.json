@@ -1,0 +1,23 @@
+{
+ "blocs": 83,
+ "par_participant": {
+  "jumeau": 21,
+  "ran": 1,
+  "upf": 23,
+  "capteur-securite": 1,
+  "near-rt-ric": 37
+ },
+ "par_type": {
+  "GENESE": 1,
+  "ETAT_RAN": 1,
+  "ALLOCATION": 23,
+  "MITIGATION": 1,
+  "SLA_VIOLATION_DEBUT": 10,
+  "DECISION_ORCHESTRATION": 37,
+  "SLA_VIOLATION_FIN": 10
+ },
+ "periode_ts": [
+  1796725378.677,
+  1796725490.698
+ ]
+}

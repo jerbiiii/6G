@@ -1,0 +1,83 @@
+{
+ "sources": [
+  "twin3_20261203.csv",
+  "twin3_20261204.csv",
+  "twin3_20261205.csv"
+ ],
+ "nettoyage": {
+  "lu": 181816,
+  "doublon": 8344,
+  "rtt_absent": 10553,
+  "conserve": 162919
+ },
+ "lignes": 162919,
+ "episodes": 14,
+ "periode_utc": [
+  1796296280,
+  1796485992
+ ],
+ "par_slice": {
+  "HDLLC": 20387,
+  "HMTC": 20398,
+  "ISAC": 20381,
+  "URLLC": 20353,
+  "V2X": 20365,
+  "XR": 20312,
+  "eMBB": 20385,
+  "mMTC": 20338
+ },
+ "par_mode": {
+  "sliced": 98603,
+  "fifo": 4648,
+  "none": 59668
+ },
+ "actives": 51261,
+ "violations_sla": {
+  "eMBB": 6782,
+  "V2X": 2364,
+  "XR": 2550,
+  "ISAC": 1747,
+  "HMTC": 1156,
+  "HDLLC": 1218,
+  "URLLC": 1148,
+  "mMTC": 467
+ },
+ "taux_violation_actives_pct": 29.69,
+ "evenements_pertes": 5908,
+ "rtt_ms_actives": {
+  "med": 0.486,
+  "p95": 141.066
+ },
+ "colonnes": [
+  "ts",
+  "episode",
+  "slice",
+  "sst",
+  "sd",
+  "fiveqi",
+  "arp",
+  "prio",
+  "lat_sla_ms",
+  "ambr_dl_mbps",
+  "mode",
+  "offered_mbps",
+  "served_mbps",
+  "rx_ue_mbps",
+  "rtt_ms",
+  "rtt_p95_ms",
+  "loss_pct",
+  "sessions",
+  "cpu_ran_pct",
+  "cpu_upf_pct",
+  "backlog_bytes",
+  "capacity_mbps",
+  "load_ratio",
+  "cell_offered_mbps",
+  "cell_load_ratio",
+  "regime_jumeau",
+  "active",
+  "sla_violation",
+  "loss_event",
+  "sla_violation_t5"
+ ]
+}

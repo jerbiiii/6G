@@ -1,0 +1,123 @@
+{
+ "mode": "ric",
+ "phases": {
+  "nominal": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 67.2,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.48,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.53,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.52,
+     "viol_pct": 12.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.51,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.99,
+     "viol_pct": 8.0
+    },
+    "XR": {
+     "p95_med_ms": 1.47,
+     "viol_pct": 8.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.46,
+     "viol_pct": 0.0
+    }
+   }
+  },
+  "crise": {
+   "sla_tenus": 6,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 267.0,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.43,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.52,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 1.51,
+     "viol_pct": 8.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.49,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 1.19,
+     "viol_pct": 4.0
+    },
+    "XR": {
+     "p95_med_ms": 118.0,
+     "viol_pct": 100.0
+    },
+    "ISAC": {
+     "p95_med_ms": 1.0,
+     "viol_pct": 16.0
+    }
+   }
+  },
+  "retour": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 72.1,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.63,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.46,
+     "viol_pct": 8.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.49,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 1.3,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 1.42,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.49,
+     "viol_pct": 0.0
+    }
+   }
+  }
+ },
+ "xapp": {
+  "cycles": 101,
+  "cycle_ms_med": 3.4,
+  "cycle_ms_max": 25.7,
+  "e2_control": 42,
+  "erreurs": 0
+ }
+}

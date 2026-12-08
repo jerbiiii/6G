@@ -1,0 +1,53 @@
+{
+ "echantillon": 600,
+ "interface_ue": "uesimtun1",
+ "ue": {
+  "edge": {
+   "node": "vm-upf",
+   "n": 600,
+   "erreurs": 0,
+   "p50_ms": 1.22,
+   "moy_ms": 1.261,
+   "p95_ms": 1.56,
+   "inference_moy_ms": 0.007,
+   "ecart_max_proba_vs_sklearn": 1.2212453270876722e-15,
+   "f1_servi": 0.8242
+  },
+  "cloud": {
+   "node": "vm-cp",
+   "n": 600,
+   "erreurs": 0,
+   "p50_ms": 1.315,
+   "moy_ms": 1.384,
+   "p95_ms": 1.784,
+   "inference_moy_ms": 0.0063,
+   "ecart_max_proba_vs_sklearn": 1.2212453270876722e-15,
+   "f1_servi": 0.8242
+  }
+ },
+ "hote": {
+  "edge": {
+   "node": "vm-upf",
+   "n": 600,
+   "erreurs": 0,
+   "p50_ms": 0.646,
+   "moy_ms": 0.686,
+   "p95_ms": 0.911,
+   "inference_moy_ms": 0.0067,
+   "ecart_max_proba_vs_sklearn": 1.2212453270876722e-15,
+   "f1_servi": 0.8242
+  },
+  "cloud": {
+   "node": "vm-cp",
+   "n": 600,
+   "erreurs": 0,
+   "p50_ms": 0.611,
+   "moy_ms": 0.64,
+   "p95_ms": 0.832,
+   "inference_moy_ms": 0.0061,
+   "ecart_max_proba_vs_sklearn": 1.2212453270876722e-15,
+   "f1_servi": 0.8242
+  }
+ },
+ "ts": 1796726351.63511
+}

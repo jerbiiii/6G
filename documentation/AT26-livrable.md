@@ -72,6 +72,10 @@ Boucle MAPE-K (par exécution) :
 
 ---
 
+---
+
+> **ARCHIVE v1 (sections 1 à 8), conservée pour la traçabilité, à ne pas citer comme résultat.** Ces sections décrivent la version simulée du 2026-11 : latence calculée par une formule, `tc` sur une interface dummy, prédicteur kNN de l'AT24 v1 (478 échantillons). Les résultats valides sont ceux de la section 0 (v2 mesurée), de l'AT6-bis et de l'AT13 v2. Audit de cohérence du 08/12/2026, constat C5.
+
 ## 1. Objectifs de l'atelier
 
 1. Concevoir et déployer une boucle de contrôle fermée autonome (**Closed-Loop Control**) AI-native conforme aux architectures 6G / O-RAN Near-RT (modèles MAPE-K et OODA).

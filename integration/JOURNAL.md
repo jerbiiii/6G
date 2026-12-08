@@ -238,3 +238,11 @@
   - AT27 : NIA2/NEA2 ×9, `ciphering_order` = [NEA2, NEA1, NEA0].
 - 2 premiers essais non valides, chacun corrigé au 2e essai : awk sur la mauvaise colonne (AT9), chemin absolu de `blockchain.py` (AT21).
 - Fichiers de preuve : `audit_20261205/`, `membre1_infrastructure/resultats/at7/audit_20261205/`, rapport `documentation/AUDIT_FINAL_2026-12-05.md`.
+
+## [2026-12-08] Audit de cohérence inter-ateliers et corrections C1-C13
+- Constat : 13 incohérences (documentation/AUDIT_COHERENCE_2026-12-08.md) : AT14 à 3 slices, E2 aléatoire (AT13), AT21 sans décisions et avec une clé en dur, AT23 non ancré, AT9 sans image, AT8 sans HPA, AT12 kNN 3 classes et mesure UE hors tunnel.
+- Action : AT14 v2 (`at14v2/build_dataset_v2.py`), AT24 v2, AT25 v2, AT13 v2 (`at13v2/deploy_at13v2.sh` sur vmcp, ns at13v2-oran, NodePorts 30130/30131), AT21 v2 (`at21v2/collecteur.py`, clés `~/.at21v2_keys` en 600 hors dépôt), AT23 v2 (`at23v2/at23v2.py evaluer`), AT9/AT8 v2 (image `cnf-slice-api:v2-cd1b47da`, `k3s ctr images import` sur les 3 nœuds, ns at9v2-cnf, NodePort 30190, HPA de 1 à 4), AT12 v2 (ns at12v2-edge-ia, Edge vm-upf:30122, Cloud vm-cp:30123).
+- Résultat : OK. AT13 : crise 6/8 (RIC) contre 4/8 (statique) ×2 ; AT21 : 4/4 attaques détectées ×2 ; AT23 : 8/8 contre 0/8 ; HPA : 4 répliques après 47/58 s, 0 erreur ; AT12 : UE→Edge p50 1,21-1,24 ms contre Cloud 1,31-1,32 ms ×3.
+- Échecs (1 chacun, corrigés) : agents.yaml absent sur vmcp (AT13) ; dossier captures absent (AT23) ; chemin du jeu AT14 v2 (AT12) ; Edge sur vm-ran injoignable par le tunnel UE (déplacé sur vm-upf). AT25 : IsolationForest dégénéré au 2e essai, arrêt (règle des deux échecs).
+- Non-régression : verif_plateforme 18/18 (captures/non_regression/verif_plateforme_20261208_113132.log).
+- Fichiers de preuve : at{9,12,13,14,21,23,24,25}v2/captures/, livrables v2 dans documentation/.

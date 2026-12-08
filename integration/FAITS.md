@@ -86,3 +86,13 @@
 - AT12 : NodePort 30120 (ia-edge, vm-ran) et 30121 (ia-cloud, vm-cp), API `POST /predict` (JSON `latence_ms`, `debit_mbps`, `pertes_pct`).
 - AT21 : `blockchain.py` utilise le chemin absolu `BLOCKCHAIN_FILE=/home/ubuntu/at21/data/blockchain.json` ; API sur le port 8021, 164 blocs valides. AT23 : port 8023, routes `/health`, `/analyze`, `/generate_config`, `/chat`, `/dashboard`, `/history` ; Ollama sur 127.0.0.1:11434 (systemd).
 - Scripts AT24/AT25 : chemins codés en dur (`/home/ubuntu/at14/...`, `/home/ubuntu/at24/`, `/home/ubuntu/at25/`). Le dataset `~/at14` est identique à celui du dépôt (md5 8422cdb0...).
+
+## Ajouts 2026-12-08 (audit de cohérence)
+- vmran : 11 interfaces UE `uesimtun0..10` ; eMBB = `uesimtun1` 10.45.0.7 et `uesimtun7` 10.45.0.8 (`ip -br a`, 08/12). Pas d`ip rule` par source : `source_address` seul sort par `enp39s0` (`ip route get 172.31.47.81 from 10.45.0.7`) ; il faut `SO_BINDTODEVICE` pour passer par le tunnel.
+- Depuis l`UE (`ping -I uesimtun1`) : vmupf 0,83 ms moyen, vmcp 1,09 ms ; l`IP de vmran elle-même est injoignable par le tunnel (100 % de perte).
+- vmupf : HTB racine sur `enp39s0` (`tc qdisc show`), ogstun..ogstun8 = 10.45..10.52.0.1/16.
+- AMF (vmcp `/etc/open5gs/amf.yaml`) : plmn_support mcc 999 / mnc 70.
+- 6g : Docker 29.9.3 ; Ollama actif, modèle `tinyllama:latest` ; 7,6 Go de RAM, 2 vCPU (`free -m`, `nproc`).
+- NodePorts k3s ajoutés : 30122 (ia-edge v2, vm-upf), 30123 (ia-cloud v2, vm-cp), 30130 (e2-node), 30131 (near-rt-ric), 30190 (slice-api).
+- Image `docker.io/library/cnf-slice-api:v2-cd1b47da` présente dans containerd de vm-cp, vm-ran et vm-upf (`sudo k3s ctr images ls -q`).
+- Jeu AT14 v2 : `at14v2/captures/build_20261208/dataset_6g_v2.csv.gz` (162 919 lignes).

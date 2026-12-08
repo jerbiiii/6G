@@ -1,191 +1,105 @@
-# Atelier 21 (AT21) : Blockchain & Sécurité du Réseau 6G
+# Livrable AT21 (v2) : registre infalsifiable des événements et décisions du réseau 6G
 
-## 1. Objectifs pédagogiques
-- Implémenter une blockchain légère (hash-chain SHA-256 + HMAC) pour sécuriser le réseau 6G.
-- Enregistrer chaque tentative d'authentification UE dans un registre infalsifiable.
-- Horodater et chaîner les décisions AMF/RIC pour garantir l'auditabilité.
-- Protéger l'intégrité des métriques QoS collectées en production.
-- Démontrer la détection automatique de falsification (tamper detection).
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT21-livrable-v1.md`). L'audit de cohérence (constats C3 et C12) a relevé trois défauts de la v1 :
+> - la v1 ne contenait que 164 blocs collectés le 22/11 entre 08:58 et 09:15 ;
+> - elle n'enregistrait aucune décision d'orchestration ;
+> - elle signait tous les blocs avec une **clé HMAC unique écrite en dur dans le code du dépôt** : toute personne lisant le dépôt pouvait donc forger un bloc valide.
+
+## 1. Objectif
+
+L'objectif est d'enregistrer en continu, dans une chaîne de blocs privée à permission, les **événements réels** de la plateforme :
+
+- état RAN ;
+- allocations de la cellule ;
+- débuts et fins de violation de SLA ;
+- décisions du Near-RT RIC ;
+- alertes et mitigations de sécurité.
+
+Chaque domaine signe ses blocs avec sa propre clé. On démontre ensuite qu'une altération est détectée.
 
 ## 2. Architecture
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│                     VM 6G-team (172.31.41.25)                    │
-│                                                                  │
-│  ┌─────────────────────┐    ┌────────────────────────────────┐   │
-│  │  at21_collector.py  │───▶│      at21_app.py (Flask)       │   │
-│  │  (collecte 30s)     │    │      API REST port 8021        │   │
-│  │  - ping ogstun→UPF  │    │  POST /register_ue             │   │
-│  │  - kubectl top      │    │  POST /log_decision            │   │
-│  │  - ssh vmran UE cnt │    │  POST /log_metric              │   │
-│  └─────────────────────┘    │  GET  /chain /validate         │   │
-│                             │  GET  /dashboard               │   │
-│                             └──────────┬───────────────────┘    │
-│                                        │                         │
-│                             ┌──────────▼───────────────────┐    │
-│                             │       blockchain.py           │    │
-│                             │  Block: index, ts, data,      │    │
-│                             │        prev_hash, SHA256,     │    │
-│                             │        HMAC-SHA256            │    │
-│                             │  Persistance: data/           │    │
-│                             │  blockchain.json              │    │
-│                             └──────────────────────────────┘    │
-└──────────────────────────────────────────────────────────────────┘
-
-Sources de données:
-  vmcp (172.31.47.81) ──kubectl top──▶ CPU/RAM nœuds k3s
-  vmran (172.31.34.222) ──ssh──▶ nombre UE actifs (uesimtun)
-  ogstun (10.45.0.1) ──ping──▶ latence UPF
+agent RAN /state ─────────┐ (ran)
+agent UPF /cell ──────────┤ (upf)
+jumeau /api/state ────────┤ (jumeau)          collecteur.py (6g, période 2 s)
+RIC /xapp/log (AT13 v2) ──┤ (near-rt-ric)  ──►  Chain.add(participant, type, données)
+capteur AT27 /alerts,     │                     → bloc {index, ts, participant, type, data, prev, hash, sig}
+  /mitigation ────────────┘ (capteur-securite)  → registre JSON (écriture atomique)
 ```
 
-### Technologie choisie
-- **Blockchain Python maison** (aucune dépendance externe lourde)
-- Hash : SHA-256 sur `{index, timestamp, data, previous_hash}`
-- Signature : HMAC-SHA256 (clé secrète partagée `6G-AT21-secret-key-2024`)
-- Persistance JSON : `/home/ubuntu/at21/data/blockchain.json`
-- API REST : Flask 3.1.3, port 8021
-- Dashboard : HTML auto-refresh 5s, sans CDN
+- `hash` est le SHA-256 du contenu canonique du bloc ; `prev` est le hash du bloc précédent.
+- `sig` est un HMAC-SHA256 du hash calculé avec la **clé du participant**. Il y a 5 clés de 256 bits, générées au premier lancement dans `~/.at21v2_keys/` (dossier en 700, fichiers en 600), **hors du dépôt Git**.
+- Un événement n'est écrit que s'il y a un **changement** : transition de violation, variation d'allocation d'au moins 0,5 Mbit/s, nouvelle décision, nouvelle alerte. Le registre trace donc des faits, et non un échantillonnage périodique.
+- Les adresses des sources sont lues dans `/etc/6g/agents.yaml` ; l'URL du RIC est passée en argument.
 
-## 3. Procédure d'installation et de déploiement
+## 3. Procédure
 
-### 3.1 Prérequis
 ```bash
-# VM 6G-team — Python 3.12.3, pip 24.0
-pip3 install flask --break-system-packages
-# → Flask 3.1.3 installé
+cd ~/6G/at21v2
+tmux new -d -s at21v2 "python3 collecteur.py data/registre_v2.json \$HOME/.at21v2_keys http://<IP privée vmcp>:30131 300"
+python3 outil.py stats   data/registre_v2.json ~/.at21v2_keys
+python3 outil.py valider data/registre_v2.json ~/.at21v2_keys
+python3 outil.py alterer data/registre_v2.json ~/.at21v2_keys   # attaques sur une copie en mémoire
+python3 outil.py tracer  data/registre_v2.json ~/.at21v2_keys V2X
 ```
 
-### 3.2 Fichiers déployés
-```
-/home/ubuntu/at21/
-├── blockchain.py          # Hash-chain (Block, Blockchain)
-├── at21_app.py           # API REST Flask (204 lignes)
-├── at21_collector.py     # Collecteur métriques réseau (203 lignes)
-├── data/
-│   └── blockchain.json   # Persistance de la chain
-└── captures/
-    ├── chain_state.json   # État final de la blockchain
-    ├── validate_output.txt
-    ├── tamper_test.txt
-    └── kubectl_top.txt
-```
+Le collecteur a tourné pendant deux scénarios réels « nominal → crise → retour » pilotés par le RIC de l'AT13 v2.
 
-### 3.3 Lancement
-```bash
-# API (tmux at21-api)
-tmux new-session -d -s at21-api "cd /home/ubuntu/at21 && python3 at21_app.py"
+## 4. Résultats mesurés
 
-# Collecteur (tmux at21-collector)
-tmux new-session -d -s at21-collector "cd /home/ubuntu/at21 && python3 at21_collector.py"
-```
+| | Exécution 1 | Exécution 2 |
+|---|---|---|
+| Registre | `data/registre_v2.json` | `data/registre_v2_run2.json` |
+| Durée couverte | 202 s | 112 s |
+| Blocs | 93 | 83 |
+| `DECISION_ORCHESTRATION` (RIC) | 40 | 37 |
+| Commandes E2 comptées par le RIC sur la même exécution | 40 (campagne AT13, r2) | 37 (`scenario_run2_ric`) |
+| `ALLOCATION` (UPF) | 22 | 23 |
+| `SLA_VIOLATION_DEBUT` / `FIN` | 14 / 14 | 10 / 10 |
+| `ETAT_RAN` / `MITIGATION` / `GENESE` | 1 / 1 / 1 | 1 / 1 / 1 |
+| `ALERTE_SECURITE` | 0 (aucune attaque pendant ces scénarios) | 0 |
+| Validation complète | valide, 0 erreur | valide, 0 erreur |
 
-### 3.4 Vérification
-```bash
-curl localhost:8021/health
-curl localhost:8021/validate
-curl http://51.20.191.212:8021/dashboard   # dashboard web
-```
+Chaque décision du RIC a été enregistrée : 40 sur 40 et 37 sur 37.
 
-## 4. Résultats
+La trace de la slice V2X (exécution 1, `captures/trace_V2X_run1.txt`) montre la causalité sur une seconde :
 
-### 4.1 Blockchain opérationnelle
+1. bloc 12 : `ALLOCATION` 4,7 Mbit/s ;
+2. bloc 14 : `DECISION_ORCHESTRATION` 4,0 ;
+3. bloc 17 : `SLA_VIOLATION_DEBUT` (p95 46,6 ms) ;
+4. blocs 20 à 23 : décisions 4,9 et `ALLOCATION` 4,9.
 
-| Métrique | Valeur mesurée |
-|----------|----------------|
-| Blocs total dans la chain | **15** |
-| Blocs GENESIS | 1 |
-| Blocs UE_AUTH (authentifications UE) | **5** |
-| Blocs AMF_DECISION (décisions réseau) | **2** |
-| Blocs QOS_METRIC (métriques collectées) | **7** |
-| Intégrité de la chain | **✓ VALIDE** |
-| Erreurs détectées | 0 |
+**Test d'altération** (sur une copie en mémoire ; le fichier n'est jamais modifié). Les 4 attaques sont détectées dans les deux exécutions :
 
-Sortie de `/validate` (mesurée) :
-```json
-{
-  "checked_at": "2026-11-22T08:59:36.955979+00:00",
-  "errors": [],
-  "total_blocks": 15,
-  "valid": true
-}
-```
+| Attaque (exécution 1, bloc 14 = décision du RIC) | Détectée | Première erreur signalée |
+|---|---|---|
+| 1. Modification des données | oui | hash du bloc 14 incohérent |
+| 2. Modification des données et recalcul du hash | oui | signature invalide pour `near-rt-ric` ; chaînage rompu au bloc 15 |
+| 3. Suppression du bloc | oui | index et chaînage rompus (79 erreurs en cascade) |
+| 4. Usurpation (participant remplacé par `capteur-securite`) | oui | hash et signature invalides |
 
-### 4.2 Test d'intégrité — Tamper Detection
-
-**Procédure** : modification manuelle du bloc #3 (champ `imsi` remplacé par `imsi-FRAUDEUR-999`) sans recalcul du hash SHA-256.
-
-**Résultat** (mesuré, preuve : `captures/tamper_test.txt`) :
-```json
-{
-  "checked_at": "2026-11-22T08:58:48.724350+00:00",
-  "errors": ["Bloc 3: hash altéré (tamper détecté)"],
-  "total_blocks": 10,
-  "valid": false
-}
-```
-→ **La fraude est détectée immédiatement** via la comparaison SHA-256.
-
-### 4.3 Métriques réseau collectées (réelles)
-
-**kubectl top nodes** (mesurée le 2026-11-22, preuve : `captures/kubectl_top.txt`) :
-
-| Nœud | CPU (millicores) | CPU% | RAM | RAM% |
-|------|-----------------|------|-----|------|
-| vm-cp | 147m | 7% | 1719Mi | 22% |
-| vm-ran | 119m | 5% | 729Mi | 9% |
-| vm-upf | 47m | 2% | 705Mi | 9% |
-
-**UE actifs** : comptés via `ip -br a | grep uesimtun` sur vmran (inséré dans la blockchain comme `active_ue_count`).
-
-**Latence UPF** : tentée via ping ogstun→10.45.0.1 (selon disponibilité de l'interface ogstun).
-
-### 4.4 Hashes représentatifs
-```
-Bloc #0 (GENESIS)       : prev=0000...0000
-Bloc #1 (UE_AUTH)       : hash=22fa7c36bd54a93529bd...
-Bloc #5 (UE_AUTH)       : hash=6737c963af9fd7087a8d...
-Bloc #6 (AMF_DECISION)  : hash=58115f5d1adf884d0b82...
-Bloc #9 (QOS_METRIC)    : hash=0cfba4f3db761161f8df...
-```
+Avec la v1, l'attaque 2 aurait abouti en recalculant aussi le HMAC, puisque la clé était publique dans le dépôt. Avec la v2, elle échoue tant que la clé du participant n'est pas compromise.
 
 ## 5. Analyse
 
-### 5.1 Propriétés de sécurité démontrées
-- **Immuabilité** : toute modification d'un bloc casse le hash SHA-256 → détection garantie.
-- **Auditabilité** : chaque événement UE, décision AMF/RIC, métrique QoS est horodaté et chainé.
-- **Non-répudiation** : HMAC-SHA256 sur chaque bloc (clé secrète) empêche la création de blocs fictifs.
-- **Persistance** : la blockchain survit aux redémarrages (JSON sur disque).
-
-### 5.2 Comparaison mesuré vs généré
-
-| Données | Type | Source |
-|---------|------|--------|
-| Ressources CPU/RAM nœuds k3s | **Mesuré** | kubectl top nodes sur vmcp |
-| UE actifs (uesimtun) | **Mesuré** | ssh vmran, ip -br a |
-| Latence UPF | **Mesuré** (si ogstun actif) | ping 10.45.0.1 |
-| Authentifications UE (imsi-999...) | **Simulé** | curl test manuel |
-| Décisions AMF/RIC | **Mixte** | Manuel + cycle collecteur |
-
-### 5.3 Performance
-- Ajout d'un bloc : < 2ms (SHA-256 Python natif)
-- Validation d'une chain de 15 blocs : < 5ms
-- Collecte toutes les 30s : impact CPU négligeable (< 0.5% sur 6G-team)
+- **Mesuré.** Le registre est alimenté par des événements réels et cohérents avec les autres mesures : le nombre de décisions est égal au nombre de commandes E2 du RIC. Il sert de journal d'audit causal (qui a décidé quoi, quand, et dans quel état était le réseau).
+- **Déduit.** Pour la 6G, ce registre préfigure la traçabilité des décisions d'IA et d'orchestration multi-domaines (zero-touch, accords de niveau de service multi-opérateurs) : il permet de prouver *a posteriori* qu'une décision a été prise et par quel domaine.
 
 ## 6. Limites
 
-- **Blockchain centralisée** : un seul nœud, pas de consensus distribué (Proof-of-Work ou BFT). Dans un vrai déploiement 6G, plusieurs nœuds valideraient chaque bloc.
-- **Clé HMAC en dur** dans le code source — en production, utiliser un HSM ou un gestionnaire de secrets.
-- **Pas de chiffrement des données** dans les blocs — les IMSI sont en clair. Chiffrement AES recommandé.
-- **Latence ogstun** : non mesurée si l'UE n'est pas connecté (interface ogstun dépend d'une session UE active).
-- **Scalabilité** : au-delà de 100 000 blocs, le fichier JSON devient lent à charger — recommander SQLite.
-- **Open5GS / UERANSIM sont des composants 5G** ; les capacités « 6G » restent émulées par des couches ajoutées (blockchain, contrôleurs, IA).
+- Un seul processus, le collecteur, détient les 5 clés. Une compromission de la VM 6g permet donc de signer pour tous les domaines. Une version répartie placerait chaque clé sur la VM de son domaine (agent RAN sur vmran, agent UPF sur vmupf, RIC sur vmcp).
+- Il n'y a pas de consensus distribué (PBFT, Raft, Hyperledger Fabric) : c'est une chaîne de hachage signée, et non un registre partagé entre organisations.
+- Le HMAC est symétrique : le vérificateur doit connaître la clé. Des signatures asymétriques (Ed25519) permettraient une vérification publique ; elles n'ont pas été mises en œuvre.
+- Aucune alerte de sécurité n'est survenue pendant ces deux scénarios. Le chemin `ALERTE_SECURITE` est codé mais n'a pas été exercé ici (le capteur AT27 a été validé séparément, à l'AT27 v2 et à l'AT28).
 
 ## 7. Incidents
 
 | Incident | Cause | Parade |
-|----------|-------|--------|
-| SSH timeout sur `16.171.171.2` | IP publique AWS changée après redémarrage | Lecture `ip.txt` → nouvelle IP `51.20.191.212` |
-| `tmux send-keys` échoue | Pas de session tmux active au bon moment | Utilisation de `pkill` + `tmux new-session` |
-| `set -euo pipefail` + cmd SSH optionnelle | `ssh kubectl` retourne 1 si indisponible | Ajout `2>/dev/null` + gestion d'exception Python |
-| Collecteur log vide après 5s | Intervalle de 30s, 1ère collecte pas encore faite | Résultat observé après la 1ère collecte (15 blocs) |
+|---|---|---|
+| v1 : clé HMAC unique en dur dans `at21/blockchain.py` | Prototype | v2 : une clé par participant, générée hors dépôt (600) ; la clé v1 est considérée comme publique |
+| v1 : aucune décision enregistrée | Le collecteur ne lisait que des métriques | v2 : lecture de `/xapp/log` du RIC et des changements d'allocation |
+
+## 8. Preuves
+
+`at21v2/captures/` : `collecteur_run{1,2}.log`, `stats_run{1,2}.json`, `valider_run{1,2}.json`, `alteration_run{1,2}.json`, `trace_V2X_run1.txt`, `scenario_run2_ric/`. Les registres sont dans `at21v2/data/`.

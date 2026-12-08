@@ -1,44 +1,78 @@
-# Livrable AT14 : Préparation des datasets 6G
+# Livrable AT14 (v2) : jeu de données 6G multi-slices
 
-## 1. Objectifs de l'atelier
-- Construire un dataset unifié et représentatif des communications 6G (multi-slices, multi-tiers, boucle O-RAN).
-- Collecter, filtrer, nettoyer et formater les métriques produites lors des ateliers de simulation et de mesure réelles (AT5, AT6, AT12, AT13).
-- Produire un schéma de données normalisé prêt pour les ateliers d'apprentissage automatique (AT24 IA prédictive, AT25 détection d'anomalies, AT26 boucle AI-native).
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT14-livrable-v1.md`). L'audit de cohérence (constat C1) a relevé plusieurs défauts dans la v1 :
+> - seulement 3 slices, alors que l'architecture en compte 8 ;
+> - des sources issues des AT5/AT6 sur l'ancien cœur ;
+> - des colonnes constantes écrites en dur (`cpu_usage_pct` 98,5/86,5, `jitter` 0,52) ;
+> - un CPU calculé par une formule (25 + lat×8,5 + perte×15) ;
+> - un label `is_congested` défini par des seuils propres à chaque source, ce qui introduit une fuite d'information.
 
-## 2. Origine et fusion des sources de données
+## 1. Objectif
 
-| Atelier Source | Nature des données | Nombre d'échantillons | Variables extraites |
-|---|---|---|---|
-| **AT5 (QoS dynamique)** | Mesures de latence et throttling `tc` sous charge vidéo | 16 | Latence, seuil QoS, pertes, débit eMBB |
-| **AT6 (Slicing dynamique)** | 3 tranches indépendantes (eMBB, URLLC, mMTC) sous 3 scénarios | 441 (3 runs x 147) | Débit, RTT, pertes UDP, charge CPU, allocation de bande passante |
-| **AT12 (Edge Intelligence)** | Benchmark inférence IA locale (Edge) vs distante (Cloud) | 40 | RTT aller-retour UE, temps de calcul d'inférence (gigue) |
-| **AT13 (O-RAN / RIC)** | Boucle de contrôle Near-RT RIC et métriques E2 Node | 100 | Décisions THROTTLE/HOLD/BOOST, latence E2, régulation |
-| **TOTAL** | **Dataset 6G Telecom complet** | **597 échantillons** | **14 colonnes tabulaires** |
+L'objectif est de produire le jeu de données de référence des ateliers IA (AT24, AT25 et AT12). Ce jeu doit être construit à partir des **mesures réelles** des 8 slices, enrichi par le catalogue et doté de labels définis une seule fois, à partir du SLA du catalogue.
 
-## 3. Structure et caractéristiques du dataset (`dataset_6g_telecom.csv`)
+## 2. Source et construction
 
-- **Répartition équilibrée par tranche de service :**
-  - **eMBB (Haut débit) :** 183 échantillons (30.7%)
-  - **URLLC (Ultra-fiabilité & faible latence) :** 202 échantillons (33.8%)
-  - **mMTC (IoT massif) :** 212 échantillons (35.5%)
+- **Source.** Journaux du jumeau numérique (AT20 v2) `at20v2/data/twin3_2026120{3,4,5}.csv`. Le jumeau enregistre chaque seconde les mesures réelles des agents RAN et UPF pour les 8 slices : RTT, p95, perte, débits offert et servi, sessions, allocation, mode de la cellule.
+- **Script.** `at14v2/build_dataset_v2.py` (paramétré : dossier de sortie, puis fichiers sources).
+- **Nettoyage.**
+  - Exclusion des colonnes de prédiction du jumeau (`pred_*`, `err_*`, `now_rtt`) pour éviter toute fuite d'information.
+  - Suppression des lignes sans RTT.
+  - Dédoublonnage sur le couple (seconde, slice).
+- **Enrichissement depuis `/etc/6g/slices.yaml`** : `sst`, `sd`, `fiveqi`, `arp`, `prio`, `lat_sla_ms`, `ambr_dl_mbps`. CPU réels des agents (`cpu_ran_pct`, `cpu_upf_pct`), mesurés et non calculés par une formule. Variables dérivées : `load_ratio` (offert / allocation), `cell_offered_mbps`, `cell_load_ratio`, `active` (offert > 0,5 Mbit/s).
+- **Labels.**
 
-- **Classes d'état et d'anomalie :**
-  - **Nominal (`is_congested = 0`) :** 405 échantillons (67.8%)
-  - **Congestionné / Anomalie (`is_congested = 1`) :** 192 échantillons (32.2%)
+  | Label | Définition |
+  |---|---|
+  | `sla_violation` | `rtt_p95_ms > lat_sla_ms` |
+  | `loss_event` | perte > 1 % |
+  | `sla_violation_t5` | violation de la même slice 5 s plus tard (cible de prédiction de l'AT24) |
+  | `episode` | coupure de plus de 5 s dans les journaux |
 
-- **Statistiques descriptives clés :**
-  - **Débit utile :** de 0.10 Mbit/s (IoT) à 207.00 Mbit/s (eMBB max), moyenne = 36.59 Mbit/s.
-  - **Latence :** de 0.21 ms à 7.00 ms, moyenne = 2.17 ms (écart-type = 1.32 ms).
-  - **Charge CPU :** de 32.10% à 98.50%, moyenne = 77.04%.
+- **Normalisation** min-max ; paramètres dans `normalisation_minmax.json`.
 
-## 4. Fichiers produits et disponibles
-1. `documentation/datasets/dataset_6g_telecom.csv` : Dataset en unités réelles (ms, Mbit/s, %).
-2. `documentation/datasets/dataset_6g_normalized.csv` : Dataset normalisé Min-Max (0 à 1) prêt pour l'entraînement d'algorithmes ML/DL.
-3. `documentation/datasets/DATASET_SCHEMA.md` : Dictionnaire complet des attributs.
-4. `captures/at14/dataset_summary.txt` : Synthèse statistique descriptive.
+## 3. Résultats mesurés (`at14v2/captures/build_20261208/`)
 
-## 5. Exploitation future dans le projet
-Ce jeu de données constitue la base d'apprentissage pour :
-- **AT24** : Prédiction de séries temporelles de trafic (régression).
-- **AT25** : Détection non supervisée de congestion réseau (Isolation Forest / Autoencoders).
-- **AT26** : Automatisation de la boucle fermée d'orchestration AI-native.
+| Indicateur | Valeur |
+|---|---|
+| Lignes lues | 181 816 |
+| Doublons supprimés / lignes sans RTT | 8 344 / 10 553 |
+| Lignes conservées | 162 919 |
+| Épisodes | 14 |
+| Lignes par slice | de 20 312 à 20 398 (équilibré) |
+| Mode de cellule | sliced 98 603, fifo 4 648, none 59 668 |
+| Lignes actives | 51 261 |
+| Taux de violation parmi les lignes actives | 29,69 % |
+| Événements de perte | 5 908 |
+| RTT des lignes actives | médiane 0,486 ms ; p95 141,066 ms |
+
+**Violations par slice (toutes lignes, 17 432 au total ; `resume.json`, clé `violations_sla`) :**
+
+| eMBB | XR | V2X | ISAC | HDLLC | HMTC | URLLC | mMTC |
+|---|---|---|---|---|---|---|---|
+| 6 782 | 2 550 | 2 364 | 1 747 | 1 218 | 1 156 | 1 148 | 467 |
+
+**Reproductibilité.** Deux exécutions donnent un contenu identique : même empreinte md5 du CSV décompressé pour le jeu brut et pour le jeu normalisé.
+
+## 4. Analyse
+
+- Le jeu couvre les **8 slices** du catalogue, avec les mêmes identifiants (SST/SD, 5QI, ARP) que le cœur, l'UPF et MongoDB. Il est cohérent avec l'architecture.
+- Les labels dépendent d'une seule règle (le SLA du catalogue) : le seuil est identique pour toutes les sources, ce qui supprime la fuite d'information de la v1.
+- **Déséquilibre.** eMBB (TCP élastique, SLA de 20 ms) concentre 38,9 % des violations (6 782 sur 17 432). Les modèles de l'AT24 doivent donc être évalués par slice et sur des métriques adaptées (F1, rappel), et non sur l'exactitude.
+- Les lignes en mode `none` correspondent à la cellule sans partage, au démarrage. Elles sont conservées et marquées par la colonne `mode`.
+
+## 5. Limites
+
+- Les données proviennent d'un banc émulé (UERANSIM, HTB à 100 Mbit/s) ; elles ne représentent pas un canal radio réel.
+- Les crises sont déclenchées par les scénarios des ateliers (AT18, AT19, AT26, AT28) ; elles ne correspondent pas à un trafic d'utilisateurs réels.
+- 3 jours de mesures (du 03 au 05/12) : la saisonnalité n'est pas couverte.
+
+## 6. Incidents
+
+| Incident | Cause | Parade |
+|---|---|---|
+| v1 incohérente avec l'architecture (3 slices, constantes) | Construite avant l'AT6-bis, à partir des AT5/AT6 | Reconstruction à partir des journaux du jumeau, qui couvrent 8 slices |
+
+## 7. Preuves
+
+`at14v2/captures/build_20261208/` : `dataset_6g_v2.csv.gz`, `dataset_6g_v2_normalise.csv.gz`, `normalisation_minmax.json`, `resume.json`. Script : `at14v2/build_dataset_v2.py`.

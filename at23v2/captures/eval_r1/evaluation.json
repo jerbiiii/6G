@@ -1,0 +1,190 @@
+{
+ "n_questions": 8,
+ "scores": {
+  "regles_v1": 1,
+  "regles_v2": 8,
+  "llm_sans_contexte": 0,
+  "llm_avec_contexte": 3
+ },
+ "ollama": true,
+ "analyse": {
+  "eMBB": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "URLLC": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "mMTC": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "V2X": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "HMTC": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "HDLLC": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "XR": {
+   "severite": "OK",
+   "problemes": []
+  },
+  "ISAC": {
+   "severite": "OK",
+   "problemes": []
+  }
+ },
+ "proposition": {
+  "plan_mbps": {
+   "URLLC": 3.0,
+   "V2X": 4.0,
+   "ISAC": 4.0,
+   "HDLLC": 10.0,
+   "HMTC": 4.0,
+   "XR": 11.0,
+   "eMBB": 12.5,
+   "mMTC": 51.5
+  },
+  "verification": {
+   "conforme": true,
+   "erreurs": []
+  }
+ },
+ "reponses": [
+  {
+   "question": "Combien de slices sont configurees ?",
+   "verite": "8",
+   "regles_v2": "8",
+   "regles_v1": "[RULE_BASED] Ce reseau dispose de 3 slices: SST=1 (eMBB, ogstun), SST=2 (URLLC, ogstun2), SST=3 (mMTC, ogstun3). Chaque slice a son UPF dedie configure dans smf.yaml.",
+   "llm_sans_contexte": {
+    "reponse": "Sure, slice options are configured.",
+    "correct": false,
+    "duree_s": 5.6
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le JSON fichier \"capacite_mbps.json\" contient les données de référence pour les slice de capacité de la réseaux AI. Les données de référence sont les valeurs de capacité de la réseaux AI pour chaque slice. Les",
+    "correct": false,
+    "duree_s": 20.3
+   }
+  },
+  {
+   "question": "Quel est le PLMN du reseau ?",
+   "verite": "999/70",
+   "regles_v2": "999/70",
+   "regles_v1": "[RULE_BASED] Je suis l'assistant AT23 du reseau 6G. Je peux repondre sur: latence/URLLC, debit/eMBB, slices/NSSAI, cluster k3s, alertes reseau. Votre question: 'Quel est le PLMN du reseau ?'. Reformulez avec un de ces themes.",
+   "llm_sans_contexte": {
+    "reponse": "Le PLMN (Personne de l'entreprise mobile numérique) du réseau est le numéro de téléphone mobile (ou autre numéro de téléphone) utilisé par les utilisateurs pour se connecter à leur réseau mobile numérique. Dans le cas du réseau mobile de l'",
+    "correct": false,
+    "duree_s": 3.9
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le PLMN du reseau est le numéro 999/70.",
+    "correct": true,
+    "duree_s": 2.1
+   }
+  },
+  {
+   "question": "Quel est le SLA de latence de la slice URLLC ?",
+   "verite": "5",
+   "regles_v2": "5",
+   "regles_v1": "[RULE_BASED] En 6G, la latence URLLC cible est < 1ms (vs 1ms en 5G). Sur ce reseau emule, nous mesurons ~2-5ms sur uesimtun0. Les seuils Open5GS sont configurables dans smf.yaml (QoS Flow descriptor).",
+   "llm_sans_contexte": {
+    "reponse": "La SLAs (Service Level Agreements) de la slice URLLC sont les conditions de service et les garanties de qualité qui sont fixées par le service de l'URLLC (URL Shortened Link) pour garantir la qualité et la disponibilité de l'URL",
+    "correct": false,
+    "duree_s": 3.9
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le SLAT de la slice URLLC est de 5. Il s'agit d'une valeur de 5 qui indique que la slice URLLC est en cours de réception.",
+    "correct": true,
+    "duree_s": 3.8
+   }
+  },
+  {
+   "question": "Quelle est la priorite la plus haute (slice) ?",
+   "verite": "URLLC",
+   "regles_v2": "URLLC",
+   "regles_v1": "[RULE_BASED] Ce reseau dispose de 3 slices: SST=1 (eMBB, ogstun), SST=2 (URLLC, ogstun2), SST=3 (mMTC, ogstun3). Chaque slice a son UPF dedie configure dans smf.yaml.",
+   "llm_sans_contexte": {
+    "reponse": "Sure, here's the answer:  Question: What's the most important thing to prioritize (slice)?  Reply: The most important thing to prioritize is to prioritize the most important thing, which is to prioritize the slice of life",
+    "correct": false,
+    "duree_s": 3.9
+   },
+   "llm_avec_contexte": {
+    "reponse": "La priorité la plus hautement attribuée à une slice (sous-réseau) est la priorité la plus basse (slice_down).",
+    "correct": false,
+    "duree_s": 3.2
+   }
+  },
+  {
+   "question": "Quel SST a la slice V2X ?",
+   "verite": "4",
+   "regles_v2": "4",
+   "regles_v1": "[RULE_BASED] Ce reseau dispose de 3 slices: SST=1 (eMBB, ogstun), SST=2 (URLLC, ogstun2), SST=3 (mMTC, ogstun3). Chaque slice a son UPF dedie configure dans smf.yaml.",
+   "llm_sans_contexte": {
+    "reponse": "Sure, I can summarize the question and provide a response.  Question: What is the SST (Slice V2X) in the SST (Slice Sustainable Transportation)?  Response: The SST (Slice V2X) is a",
+    "correct": false,
+    "duree_s": 3.9
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le SST (Starting System Time) de la slice V2X est le temps de lancement de la slice. Il est défini à 4 secondes de l'heure de l'heure de l'heure de l'heure de l'heure de l'heure de l",
+    "correct": true,
+    "duree_s": 5.1
+   }
+  },
+  {
+   "question": "Combien d'interfaces UE sont actives ?",
+   "verite": "11",
+   "regles_v2": "11",
+   "regles_v1": "[RULE_BASED] Je suis l'assistant AT23 du reseau 6G. Je peux repondre sur: latence/URLLC, debit/eMBB, slices/NSSAI, cluster k3s, alertes reseau. Votre question: 'Combien d'interfaces UE sont actives ?'. Reformulez avec un de ces themes.",
+   "llm_sans_contexte": {
+    "reponse": "Certainement, les interfaces UIs (User Interface) d'une application sont actives.",
+    "correct": false,
+    "duree_s": 1.6
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le contenu du répertoire JSON \"reseau\" (JSON) contient des informations sur les réseaux de communication, les réseaux de communication utilisateurs, les réseaux de communication utilisateurs, les réseaux de communication utilisateurs, les réseaux de communication",
+    "correct": false,
+    "duree_s": 5.2
+   }
+  },
+  {
+   "question": "Quelles slices violent leur SLA maintenant ?",
+   "verite": "aucune",
+   "regles_v2": "aucune",
+   "regles_v1": "[RULE_BASED] Ce reseau dispose de 3 slices: SST=1 (eMBB, ogstun), SST=2 (URLLC, ogstun2), SST=3 (mMTC, ogstun3). Chaque slice a son UPF dedie configure dans smf.yaml.",
+   "llm_sans_contexte": {
+    "reponse": "Respuesta: Que se les ha dado la vuelta a los SLAs de sus clientes violentos?",
+    "correct": false,
+    "duree_s": 1.8
+   },
+   "llm_avec_contexte": {
+    "reponse": "Le JSON fichier contient les informations sur les différentes slices (cellules) du réseau, ainsi que les paramètres de la SLAs (Service Level Agreements) qui sont mis en œuvre pour garantir la qualité de service (QoS) pour les utilisateurs",
+    "correct": false,
+    "duree_s": 5.2
+   }
+  },
+  {
+   "question": "Quelle est la capacite de la cellule en Mbit/s ?",
+   "verite": "100",
+   "regles_v2": "100",
+   "regles_v1": "[RULE_BASED] Je suis l'assistant AT23 du reseau 6G. Je peux repondre sur: latence/URLLC, debit/eMBB, slices/NSSAI, cluster k3s, alertes reseau. Votre question: 'Quelle est la capacite de la cellule en Mbit/s ?'. Reformulez avec un de ces themes.",
+   "llm_sans_contexte": {
+    "reponse": "La capacité de la cellule en Mbit/s (Mega bit/second) est une valeur numérique qui indique la capacité d'accès à une base de données ou à un réseau informatique. La capacité de la cellule en Mbit/s est",
+    "correct": false,
+    "duree_s": 3.9
+   },
+   "llm_avec_contexte": {
+    "reponse": "La capacité de la cellule en Mbit/s est la capacité maximale de transfert de données par une seule connexion entre deux points de terminaison (points de terminaison de communication ou points de terminaison de communication de réseau) dans le réseau informatique",
+    "correct": false,
+    "duree_s": 5.3
+   }
+  }
+ ]
+}

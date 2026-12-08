@@ -1,54 +1,81 @@
-# Livrable AT12 : Edge Intelligence (IA à l'Edge)
+# Livrable AT12 (v2) : IA à l'Edge (MEC) contre IA dans le Cloud
 
-## 1. Objectifs de l'atelier
-- Déployer un modèle d'intelligence artificielle (machine learning) à l'Edge (nœud `vm-ran`) et au Cloud (nœud `vm-cp`) sous Kubernetes k3s.
-- Réaliser l'inférence locale en temps réel pour classifier les profils de qualité de service (QoS 6G : eMBB, URLLC, mMTC) selon les métriques réseau (latence, débit, pertes de paquets).
-- Comparer quantitativement les performances d'inférence et le temps de réponse total (RTT) entre l'exécution Edge (au plus près de l'UE/RAN) et l'exécution Cloud distante.
+> Version 2 du 08/12/2026, qui remplace la v1 (archivée dans `AT12-livrable-v1.md`, avec la remesure de l'audit du 05/12). L'audit de cohérence a relevé deux problèmes :
+> - **C8** : la v1 servait un kNN à 3 classes (eMBB/URLLC/mMTC), entraîné sur des données synthétiques tirées au hasard, et les requêtes `/predict` utilisaient des entrées aléatoires ;
+> - **C13** (nouveau, 08/12) : la mesure « depuis l'UE » du 05/12 liait seulement l'adresse source de l'UE (`source_address`). `ip route get 172.31.47.81 from 10.45.0.7` montre que ce trafic sort par l'interface de la VM (`enp39s0`) et **ne traverse pas le chemin 5G**. Les chiffres « UE » du 05/12 ne mesurent donc pas le chemin UE → gNB → UPF.
 
-## 2. Architecture de déploiement
-- **Namespace Kubernetes :** `at12-edge-ia`
-- **Modèle IA :** Classifieur k-Nearest Neighbors (k=7, 600 points d'entraînement synthétiques normalisés, 3 classes cibles : eMBB=0, URLLC=1, mMTC=2). Implémentation native Python sans dépendance externe pour empreinte minimale (conteneur `python:3.11-alpine`).
-- **Nœud Edge :** `vm-ran` (IP privée 172.31.34.222), Pod `ia-edge`, Service NodePort `30120`.
-- **Nœud Cloud :** `vm-cp` (IP privée 172.31.47.81), Pod `ia-cloud`, Service NodePort `30121`.
-- **Point de mesure UE :** Requêtes générées depuis `vm-ran` simulant un équipement utilisateur accédant à l'Edge en local vs Cloud distant.
+## 1. Objectif
 
-## 3. Procédure et commandes de validation
-1. Déploiement du ConfigMap K8s contenant le serveur HTTP d'inférence Python (`/predict`, `/health`).
-2. Déploiement des pods `ia-edge` et `ia-cloud` avec `nodeSelector` respectif (`kubernetes.io/hostname`).
-3. Vérification de l'état des pods (`kubectl get pods -n at12-edge-ia -o wide`).
-4. Exécution du benchmark automatisé (20 requêtes POST par palier avec charges variables).
-5. Mesure du temps d'inférence algorithmique interne et du RTT global vu du client.
+L'objectif est de servir un vrai modèle de la plateforme à deux emplacements et de comparer leur latence de bout en bout vue par une UE, en passant par le plan utilisateur 5G :
 
-## 4. Résultats des mesures (2 séries de 20 requêtes depuis vm-ran)
+- à l'**Edge** : MEC au point N6 de l'UPF ;
+- dans le **Cloud** : nœud du plan de contrôle.
 
-| Métrique | Série 1 (Edge) | Série 1 (Cloud) | Série 2 (Edge) | Série 2 (Cloud) |
-|---|---|---|---|---|
-| **RTT total moyen** | **6.15 ms** | 6.65 ms | **5.85 ms** | 6.20 ms |
-| **RTT min / max** | 6.00 / 8.00 ms | 6.00 / 7.00 ms | 5.00 / 6.00 ms | 6.00 / 7.00 ms |
-| **Temps inférence moyen** | 0.66 ms | 0.68 ms | 0.62 ms | 0.70 ms |
-| **Gain latence Edge vs Cloud** | **+7.5 %** | référence | **+5.6 %** | référence |
+On vérifie aussi que le modèle servi donne les mêmes résultats que le modèle d'origine.
 
-## 5. Analyse et enseignements
-- **Réduction de latence :** L'inférence à l'Edge apporte un gain systématique de 5.6 % à 7.5 % sur le temps de cycle requête/décision par rapport au Cloud, même au sein d'un même VPC AWS à latence inter-VM faible (~1 ms). En conditions réelles (avec backhaul WAN / satellite / fibre), ce gain serait démultiplié.
-- **Rapidité d'inférence :** L'inférence kNN native s'exécute en moins de 0.7 ms par décision sur 1 vCPU, ce qui est parfaitement compatible avec les contraintes d'ordonnancement quasi temps réel (Near-RT RIC / O-RAN).
-- **Précision de classification :** Les requêtes à faible latence et faible perte sont classifiées à 100% en URLLC ; les requêtes à fort débit en eMBB.
+## 2. Modèle servi
 
-## 6. Limites constatées et incidents résolus
-- **Incident environnement :** Le conteneur Alpine de base n'embarquait pas `scikit-learn` / `gfortran`. Solution : implémentation native vectorisée kNN en Python pur dans le ConfigMap K8s, garantissant un démarrage instantané (< 5 s) et une consommation mémoire ultra-faible (< 25 Mo).
-- **Emplacement des mesures :** Les mesures exécutées depuis la VM de management (`6G-team`) donnaient un RTT identique (~7 ms) car équidistante des deux nœuds. Les mesures ont été reconduites directement depuis `vm-ran` pour refléter la topologie réelle UE → Edge.
+- Il s'agit du modèle AT24 v2 de **prédiction de violation de SLA à t+5 s** sur les **8 slices** : régression logistique standardisée, 28 variables, entraînée sur le jeu AT14 v2 (39 358 lignes, avant le 05/12).
+- `at12v2/export_modele.py` réentraîne le modèle (F1 de test sklearn = 0,8074, identique à l'AT24) et l'exporte en JSON (moyennes, écarts-types, coefficients). Le script extrait aussi **600 lignes réelles** du jeu de test du 05/12 (dont 204 violations), avec la probabilité calculée par sklearn.
+- `server_v2.py` fait l'inférence en Python pur dans `python:3.11-alpine`, sans dépendance : `POST /predict {"x": [28 valeurs]}`.
 
+## 3. Architecture (namespace `at12v2-edge-ia`)
 
-## Audit du 05/12/2026 : remesure depuis une UE réelle
+| Emplacement | Nœud | NodePort | Justification |
+|---|---|---|---|
+| Edge (MEC) | vm-upf | 30122 | Co-localisé avec l'UPF : le trafic de l'UE sort en N6 et atteint le service sans autre saut |
+| Cloud | vm-cp | 30123 | Nœud central (plan de contrôle) |
 
-- **Protocole :** UE eMBB `uesimtun5` (10.45.0.2), découverte par le sous-réseau de la slice. 3 exécutions ; chacune comprend 5 requêtes de chauffe, puis 50 `POST /predict` par niveau, en alternance Edge (NodePort 30120, nœud vm-ran) / Cloud (30121, nœud vm-cp). Référence : les mêmes requêtes depuis l'hôte vmran. 0 erreur. Script et sortie : `audit_20261205/vmran/at12_mesure.{py,json,txt}`.
-- **Mesuré (p50 / moyenne en ms, exécutions 1 ; 2 ; 3) :**
+vm-ran n'a pas été retenu comme Edge (placement de la v1). Ce nœud héberge le gNB et l'UE : un ping depuis `uesimtun1` vers l'IP de vm-ran perd 100 % des paquets, car la réponse est locale et ne repasse pas par l'UPF. Depuis l'UE, vm-upf répond en 0,83 ms en moyenne et vm-cp en 1,09 ms (`ping -I uesimtun1`, 5 paquets). La v1 (`at12-edge-ia`) est laissée intacte.
 
-| Client | Edge (vm-ran) | Cloud (vm-cp) |
+## 4. Protocole de mesure (`mesure_at12v2.py`, sur vmran)
+
+- **Client UE** : socket lié à l'interface de l'UE eMBB (`uesimtun1`, 10.45.0.7, découverte par le sous-réseau de la slice) par **`SO_BINDTODEVICE`** (droits root). Le trafic suit donc le chemin UE → gNB → N3 (GTP-U) → UPF → N6.
+- **Client hôte** : route normale de la VM, pour référence.
+- 600 requêtes réelles par cible, en alternance Edge/Cloud, après 5 requêtes de chauffe. Une connexion TCP est ouverte par requête (le serveur parle HTTP/1.0).
+- Pour chaque requête, on contrôle :
+  - l'écart de probabilité avec sklearn ;
+  - le F1 des prédictions servies ;
+  - le temps d'inférence mesuré dans le pod.
+- 3 exécutions.
+
+## 5. Résultats mesurés (`at12v2/captures/mesure_r{1,2,3}.json`)
+
+| Client → cible | p50 (ms) r1 / r2 / r3 | Moyenne (ms) | p95 (ms) |
+|---|---|---|---|
+| **UE → Edge (UPF)** | **1,220 / 1,206 / 1,235** | 1,261 / 1,248 / 1,304 | 1,56 / 1,55 / 1,68 |
+| UE → Cloud (vm-cp) | 1,315 / 1,305 / 1,322 | 1,384 / 1,372 / 1,398 | 1,78 / 1,79 / 1,82 |
+| Hôte vmran → Edge | 0,646 / 0,663 / 0,645 | 0,686 / 0,697 / 0,674 | 0,91 / 0,94 / 0,87 |
+| Hôte vmran → Cloud | 0,611 / 0,610 / 0,613 | 0,640 / 0,654 / 0,655 | 0,83 / 0,93 / 0,89 |
+
+Valeurs identiques dans toutes les exécutions et pour les deux cibles :
+
+- 0 erreur ;
+- temps d'inférence dans le pod de 0,006 à 0,007 ms ;
+- **écart maximal avec sklearn de 1,2 × 10⁻¹⁵** ;
+- **F1 des prédictions servies = 0,8242** sur les 600 lignes.
+
+## 6. Analyse
+
+- **Mesuré.** Pour l'UE, l'Edge placé à l'UPF est le plus rapide dans les 3 exécutions : environ 0,09 à 0,10 ms de moins au p50 et 0,10 à 0,12 ms de moins en moyenne, soit environ 7 %. Le chemin 5G (GTP-U, UPF) double à peu près la latence par rapport à l'hôte (de 0,65 à 1,2 ms).
+- **Mesuré.** Depuis l'hôte vmran, hors chemin 5G, le Cloud est légèrement plus rapide (0,61 contre 0,65 ms). L'avantage de l'Edge vient donc de sa position sur le chemin de l'UE (N6 local), et non d'une machine plus rapide.
+- **Déduit.** L'écart absolu est faible parce que les 4 VM sont dans le même VPC AWS (moins de 0,5 ms entre elles). Dans un déploiement réel, un Cloud situé à plusieurs dizaines ou centaines de kilomètres ajouterait plusieurs millisecondes, ce qui rendrait l'Edge indispensable aux slices URLLC (SLA de 5 ms) et ISAC (8 ms). Cette distance n'a pas été émulée (pas de `netem` sur le lien vers le Cloud).
+- **Mesuré.** Le modèle servi est mathématiquement identique au modèle d'origine (écart de l'ordre de l'arrondi en double précision). L'inférence coûte moins de 10 µs : la latence est dominée par le réseau.
+- **Comparaison avec le 05/12.** Les valeurs « UE » de l'audit du 05/12 (environ 2 ms) ne sont pas comparables : le chemin aller ne passait pas par le tunnel (constat C13).
+
+## 7. Limites
+
+- Pas d'émulation de la distance vers le Cloud ; il y a un seul pod par emplacement, sans charge concurrente.
+- Le modèle reçoit des vecteurs de variables déjà calculés, tirés du jeu de test : la construction en ligne des variables (historique sur 5 s) n'est pas déployée dans le pod.
+
+## 8. Incidents
+
+| Incident | Cause | Parade |
 |---|---|---|
-| UE (chemin 5G) | 2,078 / 2,143 ; 1,952 / 2,044 ; 2,056 / 2,118 | 2,268 / 3,039 ; 2,087 / 3,079 ; 2,064 / 2,916 |
-| Hôte vmran | 1,078 / 1,117 ; 1,047 / 1,367 ; 1,074 / 1,129 | 1,332 / 3,824 ; 1,226 / 3,010 ; 1,234 / 3,725 |
+| Export interrompu (`FileNotFoundError: ../at14v2/dataset_6g_v2.csv.gz`) | Le jeu AT14 v2 se trouve dans `captures/build_20261208/` | Chemin corrigé (1 échec) |
+| Edge sur vm-ran injoignable par le tunnel de l'UE (ping à 100 % de perte) | Le nœud héberge l'UE : réponse locale, asymétrique | Edge déplacé sur vm-upf (MEC au N6), ce qui est architecturalement correct |
+| Mesure « UE » du 05/12 hors chemin 5G | `source_address` ne force pas l'interface de sortie | `SO_BINDTODEVICE` sur `uesimtun1` |
 
-- **Analyse :**
-  - L'Edge reste le plus rapide, aussi depuis l'UE (écart des p50 de 0,01 à 0,19 ms ; écart des moyennes d'environ 0,9 ms, tiré par les queues côté Cloud).
-  - Le temps d'inférence moyen est de 0,56 à 0,63 ms à l'Edge et de 0,96 à 1,10 ms au Cloud (vm-cp plus chargée).
-  - Les valeurs absolues de la v1 (6,15 / 6,65 ms, mesurées à la milliseconde entière) ne se reproduisent pas : les RTT sont environ 3 fois plus bas aujourd'hui. Le pourcentage de gain de la v1 n'est donc pas à reprendre tel quel.
+## 9. Preuves
+
+`at12v2/captures/export.log`, `mesure_r{1,2,3}.json`, `at12v2/deploy.log` ; code `at12v2/export_modele.py`, `server_v2.py`, `deploy_at12v2.sh`, `mesure_at12v2.py` ; modèle `at12v2/modele.json`, échantillon `echantillon_test.json`.

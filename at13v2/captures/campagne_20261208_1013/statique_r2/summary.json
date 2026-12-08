@@ -1,0 +1,116 @@
+{
+ "mode": "statique",
+ "phases": {
+  "nominal": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 134.0,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.52,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.42,
+     "viol_pct": 0.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.6,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 1.11,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    }
+   }
+  },
+  "crise": {
+   "sla_tenus": 4,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 133.0,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.58,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.55,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 386.0,
+     "viol_pct": 100.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.47,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 1.13,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 141.0,
+     "viol_pct": 100.0
+    },
+    "ISAC": {
+     "p95_med_ms": 386.0,
+     "viol_pct": 100.0
+    }
+   }
+  },
+  "retour": {
+   "sla_tenus": 7,
+   "slices": {
+    "eMBB": {
+     "p95_med_ms": 134.0,
+     "viol_pct": 100.0
+    },
+    "URLLC": {
+     "p95_med_ms": 0.51,
+     "viol_pct": 0.0
+    },
+    "mMTC": {
+     "p95_med_ms": 0.53,
+     "viol_pct": 0.0
+    },
+    "V2X": {
+     "p95_med_ms": 0.49,
+     "viol_pct": 0.0
+    },
+    "HMTC": {
+     "p95_med_ms": 0.49,
+     "viol_pct": 0.0
+    },
+    "HDLLC": {
+     "p95_med_ms": 0.5,
+     "viol_pct": 0.0
+    },
+    "XR": {
+     "p95_med_ms": 1.06,
+     "viol_pct": 0.0
+    },
+    "ISAC": {
+     "p95_med_ms": 0.45,
+     "viol_pct": 0.0
+    }
+   }
+  }
+ }
+}
